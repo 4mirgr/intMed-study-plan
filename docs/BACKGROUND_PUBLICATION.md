@@ -16,6 +16,10 @@ older workflows use a conservative 20-minute script cap. Missing/invalid server
 lifetime fails closed. Integration, Git, response bodies, CI polling and public
 verification all consume the same absolute budget. There is no per-phase reset or
 claim renewal. A realistic 289 + 314 + 314-second CI scenario is covered by tests.
+Only after the conditional result save and exact-token consumption succeed, the
+next FIFO queue wake uses its own bounded service operation rather than inheriting
+the completed publication's expiry. Tests cover the previous expiry crossing the
+next claim, both successful dispatch and explicit dispatch-failure cleanup.
 Expiry/failure keeps existing conditional queue state and retry behavior; a CI
 failure never becomes successful publication. No real draft was published as a test.
 

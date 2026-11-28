@@ -294,6 +294,9 @@ Deno.serve(async req=>{
       const saved=await db('intmed_content_drafts?id=eq.'+draftId+'&status=eq.publishing&publishing_runner=eq.github-actions&select=id,status','PATCH',patch,{'Prefer':'return=representation'}) as Array<Record<string,unknown>>;
       if(saved?.length!==1||saved[0]?.id!==draftId||saved[0]?.status!==patch.status)fail(409,'publication_not_active','Publication changed before its result was saved.');
       await db('intmed_content_publish_tokens?draft_id=eq.'+draftId+'&token_hash=eq.'+tokenHash+'&consumed_at=is.null','PATCH',{consumed_at:now},{'Prefer':'return=minimal'});
+      // This job is saved and its exact capability consumed; the next queue
+      // claim has its own lifetime and retains bounded per-request timeouts.
+      publicationExpiresAt=Infinity;
       try{await startNext();}catch{console.warn('publisher_next_wake_failed');}
       return reply(200,{ok:true,status:patch.status});
     }

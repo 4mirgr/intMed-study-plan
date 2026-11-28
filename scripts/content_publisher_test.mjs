@@ -41,7 +41,7 @@ async function harness(config={}){
       if(options.method==='PATCH'){selected.forEach(row=>Object.assign(row,body));return options.headers?.Prefer==='return=representation'?json(selected):new Response(null,{status:204});}
       return json(selected);
     }
-    if(url.includes('/actions/workflows/publish-content.yml/dispatches')){dispatches.push(body);return new Response(null,{status:204});}
+    if(url.includes('/actions/workflows/publish-content.yml/dispatches')){dispatches.push(body);return config.nextDispatchFailure&&dispatches.length>1?json({message:'synthetic dispatch failure'},503):new Response(null,{status:204});}
     if(url.includes('/actions/workflows/')){
       const root=url.includes('/gerami-website/'),permission=root?config.rootPermission:config.sourcePermission;
       if(permission)return json({message:'token private-pat secret provider response'},permission);
@@ -76,12 +76,12 @@ async function harness(config={}){
     }
     throw Error('Unexpected '+url);
   };
-  vm.runInContext(source,vm.createContext({Deno:{serve:fn=>handler=fn,env:{get:key=>env[key]}},fetch:fetchMock,Request,Response,TextEncoder,TextDecoder,Uint8Array,btoa,atob,crypto:webcrypto,console,AbortSignal:{timeout:ms=>{timeouts.push(ms);return AbortSignal.timeout(ms);}},structuredClone}));
+  vm.runInContext(source,vm.createContext({Deno:{serve:fn=>handler=fn,env:{get:key=>env[key]}},fetch:fetchMock,Request,Response,TextEncoder,TextDecoder,Uint8Array,btoa,atob,crypto:webcrypto,console,Date:config.clock?class extends Date{constructor(...values){super(...(values.length?values:[config.clock.now]));}static now(){return config.clock.now;}}:Date,AbortSignal:{timeout:ms=>{timeouts.push(ms);return AbortSignal.timeout(ms);}},structuredClone}));
   const request=async(body,authorization)=>{const response=await handler(new Request('https://project.supabase.co/publisher',{method:'POST',headers:{'Content-Type':'application/json',...(authorization?{authorization}: {})},body:JSON.stringify(body)}));return {status:response.status,body:await response.json()};};
   await request({action:'dispatch',draftId:ids[0]},'Bearer service');
   const token=dispatches[0].inputs.capability;
   const call=(action,extra={})=>request({action,draftId:ids[0],capability:token,commit:publication,rootBase,hostingCommit:config.noop?rootBase:candidate,...extra});
-  return {request,call,timeouts,rows,dispatches,ciDispatches,hostWrites,tokens,calls,state,getHost:()=>host,getMain:()=>main,setMain:value=>main=value};
+  return {request,call,timeouts,rows,dispatches,ciDispatches,hostWrites,get tokens(){return tokens;},calls,state,getHost:()=>host,getMain:()=>main,setMain:value=>main=value};
 }
 
 // A live 45-minute grant never extends the queue's original 35-minute claim.
@@ -107,6 +107,24 @@ for(const started of [null,'malformed',new Date(Date.now()-35*60*1000-1).toISOSt
     assert.equal(lifetimeResult.status,409,'invalid or expired queue lifetime must reject '+action);
     assert.equal(lifetimeApp.hostWrites.length,0);
   }
+}
+
+// Queue wake owns the next claim, independent of the completed job's expiry.
+for(const nextDispatchFailure of [false,true])for(const ok of [false,true]){
+  const clock={now:Date.now()};
+  const wakeApp=await harness({clock,nextDispatchFailure});
+  if(ok){await wakeApp.call('prepare_deploy');assert.equal((await wakeApp.call('deploy')).status,202);}
+  wakeApp.tokens[0].expires_at=new Date(clock.now+1000).toISOString();
+  wakeApp.state.hook=url=>{if(url.includes('/rpc/claim_intmed_publication'))clock.now+=2000;};
+  const wakeResult=await wakeApp.call('result',{ok,error:'synthetic bounded timeout'});
+  assert.equal(wakeResult.status,200);
+  assert.equal(wakeApp.rows[0].status,ok?'published':'publish_error');
+  assert.ok(wakeApp.tokens.find(token=>token.draft_id===ids[0]).consumed_at);
+  assert.equal(wakeApp.dispatches.length,2,'next claim must attempt dispatch after old grant expires');
+  assert.equal(wakeApp.dispatches[1].inputs.draft_id,ids[1]);
+  assert.equal(wakeApp.rows[1].status,nextDispatchFailure?'publish_error':'publishing','explicit dispatch failure must finish cleanup');
+  assert.ok(wakeApp.tokens.some(token=>token.draft_id===ids[1]));
+  assert.ok(wakeApp.timeouts.slice(nextDispatchFailure?-5:-4).every(ms=>ms===15000),'new queue work retains bounded requests independent of old expiry');
 }
 
 // These four regressions reproduce the old publisher's bypass before the fix.
