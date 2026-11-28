@@ -10,7 +10,7 @@ const publication='c'.repeat(40),oldPin='a'.repeat(40),ausPin='d'.repeat(40),roo
 const sourceRepo='4mirgr/intMed-study-plan',rootRepo='4mirgr/gerami-website';
 const run=(id,repo,sha,conclusion='success',extra={})=>({id,workflow_id:repo===sourceRepo?11:22,head_sha:sha,head_repository:{full_name:repo},event:'workflow_dispatch',head_branch:repo===sourceRepo?'intmed-release-check-'+sha:'intmed-release-check-'+rootBase+'-'+publication,status:conclusion===null?'in_progress':'completed',conclusion,run_attempt:1,html_url:'https://github.com/'+repo+'/actions/runs/'+id,...extra});
 async function harness(config={}){
-  let handler,dispatches=[],ciDispatches=[],hostWrites=[],tokens=[],calls=[],rows=ids.map(id=>({id,title:'Reviewed content',topic_id:'cardio-ph',status:'publish_requested',publishing_runner:null}));
+  let handler,timeouts=[],dispatches=[],ciDispatches=[],hostWrites=[],tokens=[],calls=[],rows=ids.map(id=>({id,title:'Reviewed content',topic_id:'cardio-ph',status:'publish_requested',publishing_runner:null,publishing_started_at:null,intmed_content_ingest:{kind:'text',content_text:'Synthetic reviewed source'}}));
   let host={intmed:{repository:'https://github.com/4mirgr/intMed-study-plan.git',commit:config.noop?publication:oldPin,public_directory:'docs',mount:'intmed'},aus:{repository:'https://github.com/4mirgr/immi-arash-amir.git',commit:ausPin,public_directory:'dist',mount:'aus'},extra:{preserve:true}};
   const baseHost=structuredClone(host);
   let nextHost=null,main=rootBase,branch=null;
@@ -27,13 +27,13 @@ async function harness(config={}){
     if(url.includes('/rest/v1/rpc/claim_intmed_publication')){
       if(rows.some(row=>row.status==='publishing'))return json(null);
       const row=rows.find(row=>row.status==='publish_requested');if(!row)return json(null);
-      Object.assign(row,{status:'publishing',publishing_runner:'github-actions'});return json({id:row.id,title:row.title});
+      Object.assign(row,{status:'publishing',publishing_runner:'github-actions',publishing_started_at:new Date(Date.now()-(config.queueAgeSeconds||0)*1000).toISOString()});return json({id:row.id,title:row.title});
     }
     if(url.includes('/rest/v1/intmed_content_publish_tokens')){
       if(options.method==='DELETE'){tokens=tokens.filter(row=>!url.includes(row.draft_id));return new Response(null,{status:204});}
       if(options.method==='POST'){tokens.push(body);return new Response(null,{status:201});}
       if(options.method==='PATCH'){for(const token of tokens)if(url.includes(token.draft_id)&&(!url.includes('token_hash=eq.')||url.includes(token.token_hash)))Object.assign(token,body);return new Response(null,{status:204});}
-      return json(tokens.filter(row=>url.includes(row.draft_id)&&url.includes(row.token_hash)&&!row.consumed_at&&Date.parse(row.expires_at)>Date.now()).map(row=>({draft_id:row.draft_id})));
+      return json(tokens.filter(row=>url.includes(row.draft_id)&&url.includes(row.token_hash)&&!row.consumed_at&&Date.parse(row.expires_at)>Date.now()).map(row=>({draft_id:row.draft_id,expires_at:row.expires_at})));
     }
     if(url.includes('/rest/v1/intmed_content_drafts?')){
       if(state.reclaimResultPatch&&options.method==='PATCH'&&body?.status==='published')rows[0].status='publish_error';
@@ -76,12 +76,37 @@ async function harness(config={}){
     }
     throw Error('Unexpected '+url);
   };
-  vm.runInContext(source,vm.createContext({Deno:{serve:fn=>handler=fn,env:{get:key=>env[key]}},fetch:fetchMock,Request,Response,TextEncoder,TextDecoder,Uint8Array,btoa,atob,crypto:webcrypto,console,AbortSignal,structuredClone}));
+  vm.runInContext(source,vm.createContext({Deno:{serve:fn=>handler=fn,env:{get:key=>env[key]}},fetch:fetchMock,Request,Response,TextEncoder,TextDecoder,Uint8Array,btoa,atob,crypto:webcrypto,console,AbortSignal:{timeout:ms=>{timeouts.push(ms);return AbortSignal.timeout(ms);}},structuredClone}));
   const request=async(body,authorization)=>{const response=await handler(new Request('https://project.supabase.co/publisher',{method:'POST',headers:{'Content-Type':'application/json',...(authorization?{authorization}: {})},body:JSON.stringify(body)}));return {status:response.status,body:await response.json()};};
   await request({action:'dispatch',draftId:ids[0]},'Bearer service');
   const token=dispatches[0].inputs.capability;
   const call=(action,extra={})=>request({action,draftId:ids[0],capability:token,commit:publication,rootBase,hostingCommit:config.noop?rootBase:candidate,...extra});
-  return {request,call,rows,dispatches,ciDispatches,hostWrites,tokens,calls,state,getHost:()=>host,getMain:()=>main,setMain:value=>main=value};
+  return {request,call,timeouts,rows,dispatches,ciDispatches,hostWrites,tokens,calls,state,getHost:()=>host,getMain:()=>main,setMain:value=>main=value};
+}
+
+// A live 45-minute grant never extends the queue's original 35-minute claim.
+let lifetimeApp=await harness({queueAgeSeconds:34*60});
+let lifetimeResult=await lifetimeApp.call('claim');
+assert.equal(lifetimeResult.status,200);
+assert.ok(Date.parse(lifetimeResult.body.lifetime.expiresAt)-Date.parse(lifetimeResult.body.lifetime.serverNow)<=60*1000);
+assert.ok(Date.parse(lifetimeResult.body.lifetime.expiresAt)-Date.parse(lifetimeResult.body.lifetime.serverNow)>50*1000);
+lifetimeApp=await harness();
+lifetimeApp.tokens[0].expires_at=new Date(Date.now()+90*1000).toISOString();
+lifetimeResult=await lifetimeApp.call('claim');
+assert.equal(lifetimeResult.status,200);
+assert.equal(lifetimeResult.body.lifetime.expiresAt,lifetimeApp.tokens[0].expires_at);
+lifetimeApp=await harness();
+lifetimeApp.tokens[0].expires_at=new Date(Date.now()+1000).toISOString();
+lifetimeResult=await lifetimeApp.call('claim');assert.equal(lifetimeResult.status,200);
+assert.ok(lifetimeApp.timeouts.slice(-3).every(ms=>ms>0&&ms<=1000),'server DB and source work use the actual remaining grant, including body reads');
+
+for(const started of [null,'malformed',new Date(Date.now()-35*60*1000-1).toISOString()]){
+  lifetimeApp=await harness();lifetimeApp.rows[0].publishing_started_at=started;
+  for(const action of ['claim','validate','deploy']){
+    lifetimeResult=await lifetimeApp.call(action);
+    assert.equal(lifetimeResult.status,409,'invalid or expired queue lifetime must reject '+action);
+    assert.equal(lifetimeApp.hostWrites.length,0);
+  }
 }
 
 // These four regressions reproduce the old publisher's bypass before the fix.
@@ -137,10 +162,10 @@ app=await harness({postPushPending:true});await app.call('prepare_deploy');asser
 app=await harness();app.tokens[0].expires_at=new Date(0).toISOString();assert.equal((await app.call('validate')).status,403);assert.equal(app.ciDispatches.length,0);
 app=await harness();app.rows[0].status='publish_error';assert.equal((await app.call('validate')).status,409);assert.equal((await app.call('result',{ok:true})).status,409);
 app=await harness();assert.equal((await app.call('result',{ok:false,error:'bounded CI timeout'})).status,200);assert.equal(app.rows[0].status,'publish_error');assert.equal(app.hostWrites.length,0);
-for(const mutate of ['expire','abandon','changeTopic']){
+for(const mutate of ['expire','abandon','claimExpiry','changeTopic']){
   for(const action of ['deploy','result']){
     app=await harness();await app.call('prepare_deploy');if(action==='result')assert.equal((await app.call('deploy')).status,202);
-    app.state.hook=(url,options,rows,tokens)=>{if(url.includes('/gerami-website/actions/workflows/site-checks.yml/runs?')){if(mutate==='expire')tokens[0].expires_at=new Date(0).toISOString();else if(mutate==='abandon')rows[0].status='publish_error';else rows[0].topic_id='cardio-other';app.state.hook=null;}};
+    app.state.hook=(url,options,rows,tokens)=>{if(url.includes('/gerami-website/actions/workflows/site-checks.yml/runs?')){if(mutate==='expire')tokens[0].expires_at=new Date(0).toISOString();else if(mutate==='abandon')rows[0].status='publish_error';else if(mutate==='claimExpiry')rows[0].publishing_started_at=new Date(Date.now()-35*60*1000-1).toISOString();else rows[0].topic_id='cardio-other';app.state.hook=null;}};
     result=await app.call(action,action==='result'?{ok:true}:{});assert.equal(result.status,mutate==='expire'?403:409,mutate+' before '+action);assert.ok(!app.tokens[0].consumed_at);if(action==='deploy')assert.equal(app.hostWrites.length,0);
   }
 }

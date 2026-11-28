@@ -5,6 +5,20 @@ reviewed draft in Supabase and closes its dialog. It does not immediately mean t
 The manager's queue polls server statuses every eight seconds without changing another open draft.
 Closing the page or the laptop does not terminate GitHub's publisher.
 
+## Bounded publication lifetime — 2026-11-28
+
+Claim responses include `lifetime.serverNow` and `lifetime.expiresAt`. The server
+uses the earlier of token expiry and `publishing_started_at + 35 minutes`, verifies
+active state/authorization again before release writes, and bounds outgoing waits.
+The workflow records its start before checkout/setup. The runner reserves that
+elapsed setup time and a 60-second recovery margin inside the 30-minute job limit;
+older workflows use a conservative 20-minute script cap. Missing/invalid server
+lifetime fails closed. Integration, Git, response bodies, CI polling and public
+verification all consume the same absolute budget. There is no per-phase reset or
+claim renewal. A realistic 289 + 314 + 314-second CI scenario is covered by tests.
+Expiry/failure keeps existing conditional queue state and retry behavior; a CI
+failure never becomes successful publication. No real draft was published as a test.
+
 ## Exact-release validation contract — 2026-11-17
 
 The current publisher must validate both repositories before changing production:

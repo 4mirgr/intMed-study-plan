@@ -11,6 +11,8 @@ import textwrap
 import unittest
 from unittest import mock
 import urllib.error
+import time as real_time
+from datetime import datetime, timezone, timedelta
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 os.environ.setdefault("INTMED_PUBLISH_ENDPOINT", "https://example.test/functions/v1/publisher")
@@ -19,7 +21,22 @@ os.environ.setdefault("INTMED_PUBLISH_CAPABILITY", "a" * 64)
 import publish_reviewed_content as subject
 
 
+def server_lifetime(seconds=35*60):
+    now = datetime.now(timezone.utc)
+    return {"serverNow": now.isoformat(), "expiresAt": (now+timedelta(seconds=seconds)).isoformat()}
+
+
 class LivePublicationTest(unittest.TestCase):
+    def test_api_body_read_has_a_total_deadline(self):
+        class SlowBody:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self):
+                real_time.sleep(0.15)
+                return b'{"ok":true}'
+        with mock.patch.object(subject.urllib.request, "urlopen", return_value=SlowBody()):
+            with self.assertRaisesRegex(subject.RunnerError, "timeout"):
+                subject.api({"action": "claim"}, timeout=0.02)
     def test_api_preserves_only_allowlisted_http_error_codes(self):
         allowed = ["hosting_actions_permission_required", "source_actions_permission_required",
                    "hosting_permission_required", "source_permission_required"]
@@ -60,7 +77,7 @@ class LivePublicationTest(unittest.TestCase):
         passed = {"ok": True, "state": "passed", "afterRunId": 0,
                   "run": {"id": 1, "attempt": 1, "status": "completed", "conclusion": "success"}}
         candidate = {**passed, "rootBase": "b" * 40, "hostingCommit": "c" * 40, "mode": "candidate"}
-        api.side_effect = [{"job": job}, passed, candidate, {"ok": True}, passed, {"ok": True}]
+        api.side_effect = [{"job": job, "lifetime": server_lifetime()}, passed, candidate, {"ok": True}, passed, {"ok": True}]
         run.return_value.returncode = 1
         def git_result(*args):
             if args == ("rev-parse", "HEAD"):
@@ -71,7 +88,7 @@ class LivePublicationTest(unittest.TestCase):
         git.side_effect = git_result
         self.assertEqual(subject.main(), 0)
         integrate.assert_called_once_with({"supabase_url": "https://api.drgerami-md.ir"}, job)
-        verify.assert_called_once_with("test")
+        verify.assert_called_once_with("test", timeout=480)
         self.assertEqual(api.call_args_list[-1].args[0]["commit"], "a" * 40)
         self.assertTrue(api.call_args_list[-1].args[0]["ok"])
         self.assertEqual([call.args[0]["action"] for call in api.call_args_list],
@@ -108,7 +125,9 @@ class LivePublicationTest(unittest.TestCase):
                  mock.patch.object(subject.time, "sleep") as waited:
                 subject.verify_live_topic("test", timeout=1)
             self.assertEqual(opened.call_count, 4)
-            waited.assert_called_once_with(5)
+            waited.assert_called_once()
+            self.assertGreater(waited.call_args.args[0], 0)
+            self.assertLessEqual(waited.call_args.args[0], 1)
             for call in opened.call_args_list:
                 self.assertEqual(call.args[0].get_header("User-agent"), "IntMed-Publisher/1.0")
                 self.assertEqual(call.args[0].get_header("Accept"), "application/json")
@@ -135,6 +154,75 @@ class LivePublicationTest(unittest.TestCase):
             self.assertNotIn("private error body", str(error.exception))
 
 
+class OverallDeadlineTest(unittest.TestCase):
+    def test_workflow_elapsed_setup_and_recovery_margin_are_reserved(self):
+        started = datetime.fromtimestamp(1_000_000-300, timezone.utc).isoformat()
+        with mock.patch.dict(os.environ, {"INTMED_PUBLISH_JOB_STARTED_AT": started}), \
+             mock.patch.object(subject.time, "time", return_value=1_000_000), \
+             mock.patch.object(subject.time, "monotonic", return_value=100):
+            self.assertEqual(subject.workflow_deadline(), 1540)
+        with mock.patch.dict(os.environ, {"INTMED_PUBLISH_JOB_STARTED_AT": ""}), \
+             mock.patch.object(subject.time, "monotonic", return_value=100):
+            self.assertEqual(subject.workflow_deadline(), 1240)
+
+    def test_server_duration_ignores_client_clock_and_includes_claim_roundtrip(self):
+        # Only server timestamps establish the grant's remaining duration.
+        lifetime = {"serverNow": "2038-01-01T00:00:00Z", "expiresAt": "2038-01-01T00:01:20Z"}
+        with mock.patch.object(subject.time, "monotonic", return_value=15):
+            self.assertEqual(subject.publication_deadline({"lifetime": lifetime}, 0, 1140), 20)
+        with self.assertRaisesRegex(subject.RunnerError, "lifetime_missing"):
+            subject.publication_deadline({}, 0, 1140)
+        for lifetime in [{"serverNow": "bad", "expiresAt": "bad"}, server_lifetime(45*60)]:
+            with self.assertRaisesRegex(subject.RunnerError, "lifetime_invalid"):
+                subject.publication_deadline({"lifetime": lifetime}, 0, 1140)
+
+    def test_hung_api_headers_and_git_are_bounded_by_total_lifetime(self):
+        def stuck(*args, **kwargs):
+            real_time.sleep(0.15)
+            raise AssertionError("A hung operation must be interrupted")
+        for target, operation in [("urllib.request.urlopen", lambda: subject.api({"action": "claim"})),
+                                  ("subprocess.run", lambda: subject.git("fetch", "origin"))]:
+            with self.subTest(target=target), mock.patch("publish_reviewed_content."+target, side_effect=stuck):
+                with self.assertRaises(subject.RunnerError):
+                    with subject.work_budget(subject.time.monotonic()+0.02):
+                        operation()
+        self.assertIsNone(subject._active_deadline)
+
+    def test_hung_integration_cannot_swallow_deadline_or_report_success(self):
+        events = []
+        def api(payload, **kwargs):
+            events.append((payload, kwargs))
+            return {"job": {"title": "Synthetic source"}, "lifetime": server_lifetime(60.03), "ok": True}
+        def integrate(*args):
+            try:
+                real_time.sleep(0.15)
+            except Exception:
+                pass  # Legacy helper retries must not swallow the global deadline.
+        with mock.patch.object(subject, "api", side_effect=api), \
+             mock.patch.object(subject, "integrate_publish_job", side_effect=integrate), \
+             mock.patch.object(subject, "git") as git:
+            self.assertEqual(subject.main(), 1)
+        git.assert_not_called()
+        self.assertFalse(events[-1][0]["ok"])
+        self.assertLessEqual(events[-1][1]["timeout"], 30)
+
+    def test_hung_public_body_stops_within_its_remaining_budget(self):
+        class SlowBody:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self):
+                real_time.sleep(0.15)
+                return b'{}'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"docs/content/manifest.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"topics": {"test": {"sha256": "new"}}}))
+            with mock.patch.object(subject, "ROOT", folder), \
+                 mock.patch.object(subject.urllib.request, "urlopen", return_value=SlowBody()):
+                with self.assertRaises(subject.RunnerError):
+                    subject.verify_live_topic("test", timeout=0.02)
+
+
 class WorkflowCapabilityMaskTest(unittest.TestCase):
     def test_capability_is_masked_from_event_before_checkout_or_step_environment(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/publish-content.yml").read_text("utf-8")
@@ -150,18 +238,26 @@ class WorkflowCapabilityMaskTest(unittest.TestCase):
             synthetic = "1234abcd" * 8
             event.write_text(json.dumps({"inputs": {"capability": synthetic}}), "utf-8")
             result = subprocess.run(["bash", "-e", "-c", script], capture_output=True, text=True,
-                env={"PATH": os.environ["PATH"], "GITHUB_EVENT_PATH": str(event)})
+                env={"PATH": os.environ["PATH"], "GITHUB_EVENT_PATH": str(event), "GITHUB_ENV": str(Path(folder)/"github-env")})
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout, "::add-mask::" + synthetic + "\n")
+            exported = (Path(folder)/"github-env").read_text("utf-8").strip()
+            self.assertTrue(exported.startswith("INTMED_PUBLISH_JOB_STARTED_AT="))
+            started = datetime.fromisoformat(exported.split("=", 1)[1])
+            self.assertIsNotNone(started.tzinfo)
+            self.assertLess(abs((datetime.now(timezone.utc)-started).total_seconds()), 30)
             event.write_text(json.dumps({"inputs": {"capability": "malformed\n::warning::injected"}}), "utf-8")
             invalid = subprocess.run(["bash", "-e", "-c", script], capture_output=True, text=True,
-                env={"PATH": os.environ["PATH"], "GITHUB_EVENT_PATH": str(event)})
+                env={"PATH": os.environ["PATH"], "GITHUB_EVENT_PATH": str(event), "GITHUB_ENV": str(Path(folder)/"github-env")})
             self.assertNotEqual(invalid.returncode, 0)
             self.assertNotIn("injected", invalid.stdout + invalid.stderr)
 
 
 class TrustedPublisherTest(unittest.TestCase):
     def setUp(self):
+        patch = mock.patch.dict(os.environ, {"INTMED_PUBLISH_JOB_STARTED_AT": ""})
+        patch.start()
+        self.addCleanup(patch.stop)
         self.commit, self.root_base, self.hosting = "a" * 40, "b" * 40, "c" * 40
         self.events, self.remote_tags = [], {}
         self.now = 0.0
@@ -194,7 +290,7 @@ class TrustedPublisherTest(unittest.TestCase):
         self.events.append(("sleep", seconds))
         self.now += seconds
 
-    def verify(self, topic_id):
+    def verify(self, topic_id, **kwargs):
         self.events.append(("verify", topic_id))
 
     def call_git(self, *args, **kwargs):
@@ -215,7 +311,7 @@ class TrustedPublisherTest(unittest.TestCase):
         self.events.append(("api", dict(payload), kwargs))
         action = payload["action"]
         if action == "claim":
-            return {"job": self.job}
+            return {"job": self.job, "lifetime": server_lifetime()}
         if action == "validate":
             return {"ok": True, "state": "waiting", "afterRunId": 10, "run": None}
         if action == "validation_status":
@@ -264,6 +360,11 @@ class TrustedPublisherTest(unittest.TestCase):
         self.assertEqual(subject.main(), 1)
         self.assert_no_deploy_or_success()
 
+    def test_terminal_not_ok_response_never_reports_success(self):
+        self.source_status[0].update({"ok": False, "state": "failed"})
+        self.assertEqual(subject.main(), 1)
+        self.assert_no_deploy_or_success()
+
     def test_existing_release_tag_at_another_commit_is_never_moved(self):
         tag = "refs/tags/intmed-release-check-" + self.commit
         self.remote_tags[tag] = "d" * 40
@@ -275,21 +376,21 @@ class TrustedPublisherTest(unittest.TestCase):
     def test_source_and_root_waits_share_one_budget(self):
         def delayed_source(payload, **kwargs):
             if payload["action"] == "validation_status":
-                self.now = 719.0
+                self.now = 1139.0
             if payload["action"] == "deployment_status":
                 self.events.append(("api", dict(payload), kwargs))
                 return {"ok": True, "state": "waiting", "afterRunId": 20, "run": None}
             return self.call_api(payload, **kwargs)
         with mock.patch.object(subject, "api", side_effect=delayed_source):
             self.assertEqual(subject.main(), 1)
-        self.assertLessEqual(self.now, 720.0)
+        self.assertLessEqual(self.now, 1140.0)
         self.assert_no_deploy_or_success()
 
     def test_http_timeout_is_bounded_to_fractional_remaining_ci_budget(self):
         self.root_status = [{"ok": True, "state": "passed", "afterRunId": 0, "run": self.ci_run(22)}]
         def nearly_expired_source(payload, **kwargs):
             if payload["action"] == "validation_status":
-                self.now = 719.75
+                self.now = 1139.75
             result = self.call_api(payload, **kwargs)
             if payload["action"] == "prepare_deploy":
                 result.update({"state": "passed", "run": self.ci_run(21)})
@@ -300,30 +401,29 @@ class TrustedPublisherTest(unittest.TestCase):
                         and event[0] == "api" and event[1]["action"] == "prepare_deploy")
         self.assertLessEqual(prepared[2]["timeout"], 0.25)
 
-    def test_immediate_pass_is_accepted_after_ci_budget_expires(self):
-        self.root_status = [{"ok": True, "state": "passed", "afterRunId": 20, "run": self.ci_run(21)},
-                            {"ok": True, "state": "passed", "afterRunId": 0, "run": self.ci_run(22)}]
-        def expire_after_deploy(payload, **kwargs):
-            result = self.call_api(payload, **kwargs)
-            if payload["action"] == "deploy":
-                self.now = 721.0
-            return result
-        with mock.patch.object(subject, "api", side_effect=expire_after_deploy):
-            self.assertEqual(subject.main(), 0)
-        self.assertTrue(self.api_calls("result")[-1]["ok"])
+    def test_immediate_pass_at_ci_boundary_is_valid_but_no_new_work_starts(self):
+        # An already returned terminal success does not need another request.
+        passed = {"ok": True, "state": "passed", "afterRunId": 0, "run": self.ci_run(22)}
+        self.now = 1140
+        subject.wait_for_ci(passed, "deployment_status", {}, 1140)
+        with self.assertRaisesRegex(subject.RunnerError, "ci_wait_timeout"):
+            subject.wait_for_ci({**passed, "state": "waiting"}, "deployment_status", {}, 1140)
+        self.assertEqual(self.api_calls(), [])
 
-    def test_public_propagation_does_not_spend_ci_wait_budget(self):
-        def slow_public(_topic):
-            self.now += 480.0
+    def test_public_propagation_spends_the_same_overall_budget(self):
+        def slow_public(_topic, **kwargs):
+            self.assertLessEqual(kwargs["timeout"], 10)
+            self.now += 11
         def mostly_spent_ci(payload, **kwargs):
             result = self.call_api(payload, **kwargs)
             if payload["action"] == "deploy":
-                self.now = 710.0
+                self.now = 1130
             return result
         with mock.patch.object(subject, "verify_live_topic", side_effect=slow_public), \
              mock.patch.object(subject, "api", side_effect=mostly_spent_ci):
-            self.assertEqual(subject.main(), 0)
-        self.assertTrue(self.api_calls("result")[-1]["ok"])
+            self.assertEqual(subject.main(), 1)
+        self.assertFalse(self.api_calls("result")[-1]["ok"])
+        self.assertEqual([row for row in self.api_calls("deployment_status") if row["afterRunId"] == 0], [])
 
     def test_existing_correct_release_tag_is_reused_without_writing_it(self):
         tag = "refs/tags/intmed-release-check-" + self.commit
@@ -347,12 +447,51 @@ class TrustedPublisherTest(unittest.TestCase):
         def expire_after_deploy(payload, **kwargs):
             result = self.call_api(payload, **kwargs)
             if payload["action"] == "deploy":
-                self.now = 720.0
+                self.now = 1140.0
             return result
         with mock.patch.object(subject, "api", side_effect=expire_after_deploy):
             self.assertEqual(subject.main(), 1)
         self.assertEqual(len(self.api_calls("deploy")), 1)
         self.assertFalse(self.api_calls("result")[-1]["ok"])
+
+    def test_measured_three_stage_ci_durations_fit_the_remaining_publication_lifetime(self):
+        phase = {"source": 0.0, "root": None, "post": None}
+        def measured(payload, **kwargs):
+            action = payload["action"]
+            if action == "validation_status":
+                self.events.append(("api", dict(payload), kwargs))
+                return {"ok": True, "state": "passed" if self.now >= 289 else "waiting",
+                        "afterRunId": 10, "run": self.ci_run(11) if self.now >= 289 else None}
+            if action == "prepare_deploy": phase["root"] = self.now
+            if action == "deploy": phase["post"] = self.now
+            if action == "deployment_status":
+                self.events.append(("api", dict(payload), kwargs))
+                start = phase["post"] if phase["post"] is not None else phase["root"]
+                passed = self.now >= start + 314
+                floor = 0 if phase["post"] is not None else 20
+                return {"ok": True, "state": "passed" if passed else "waiting", "afterRunId": floor,
+                        "run": self.ci_run(22) if passed else None}
+            return self.call_api(payload, **kwargs)
+        with mock.patch.object(subject, "api", side_effect=measured), \
+             mock.patch.object(subject, "verify_live_topic", side_effect=lambda *args, **kwargs: self.sleep(60)):
+            self.assertEqual(subject.main(), 0)
+        self.assertGreater(self.now, 720)
+        self.assertTrue(self.api_calls("result")[-1]["ok"])
+
+    def test_exhausted_server_lifetime_rejects_before_integration_or_git(self):
+        def almost_expired(payload, **kwargs):
+            result = self.call_api(payload, **kwargs)
+            if payload["action"] == "claim":
+                now = datetime.now(timezone.utc)
+                result["lifetime"] = {"serverNow": now.isoformat(), "expiresAt": (now+timedelta(seconds=20)).isoformat()}
+            return result
+        with mock.patch.object(subject, "api", side_effect=almost_expired):
+            self.assertEqual(subject.main(), 1)
+        failure = [event for event in self.events if isinstance(event, tuple) and event[0] == "api" and event[1]["action"] == "result"][-1]
+        self.assertLessEqual(failure[2]["timeout"], 20)
+        self.assertNotIn("integrate", self.events)
+        self.assertFalse(any(event[0] == "git" for event in self.events if isinstance(event, tuple)))
+        self.assert_no_deploy_or_success()
 
 
 if __name__ == "__main__":

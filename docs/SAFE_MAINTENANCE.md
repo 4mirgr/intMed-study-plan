@@ -49,6 +49,24 @@ vulnerability or license clearance.
   New providers, paid scans/models, live migrations, access/DNS changes, private
   book-image publication and destructive changes need separate decisions.
 
+## Incremental quality and internal ACL checkpoint — 2026-11-28
+
+The full source CI now runs `content_quality_gate_test.py`, the incremental quality
+gate and `internal_trigger_permissions_test.mjs`. The baseline's 7,392 stable
+subjects retain 12,565 existing audit/paragraph/draft-surface findings without
+rewriting content. Changed units/assets and new units must meet current publication
+rules; private intake is outside this gate. The checksum detects accidental drift,
+not a malicious repository administrator. CI cannot write/refresh the baseline.
+An explicit reviewed repository change with a reason is required to replace it.
+This records legacy exceptions, never medical approval or license clearance.
+
+The atomic ACL SQL targets only four exact internal trigger functions and checks
+their expected owner, security mode and return type before revoking public execute.
+It does not alter function definitions, trigger bindings, RLS policies or rows.
+Live application follows exact-source CI; record before/after metadata. Rollback
+is a separately reviewed restoration of the previously captured function ACLs,
+not a database/data restore. Never broaden other-app functions or admin RPC grants.
+
 ## Release and rollback
 
 For coordinator releases, verify the exact source commit's CI, then change only

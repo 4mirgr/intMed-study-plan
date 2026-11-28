@@ -37,6 +37,9 @@ jobs:
       - run: python3 scripts/content_pipeline.py validate
       - run: python3 scripts/content_pipeline.py check
       - run: python3 scripts/content_quality_audit_test.py
+      - run: python3 scripts/content_quality_gate_test.py
+      - name: Prevent new publication-quality regressions without deleting legacy content
+        run: python3 scripts/content_quality_gate.py
       - run: python3 scripts/release_preflight_test.py
       - run: node scripts/check_inline_js.mjs
       - run: npm run test:auth
@@ -44,6 +47,7 @@ jobs:
       - run: node scripts/backend_state_test.mjs
       - run: node scripts/exams_unit_test.mjs
       - run: node scripts/security_hardening_test.mjs
+      - run: node scripts/internal_trigger_permissions_test.mjs
       - run: python3 scripts/build_services_setup.py --check
       - run: node scripts/recovery_support_test.mjs
       - run: node scripts/admin_user_function_test.mjs

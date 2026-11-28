@@ -36,8 +36,14 @@ Deno.serve(async req=>{
   const base=Deno.env.get('SUPABASE_URL'),service=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   if(!base||!service)return reply(503,{message:'Publisher configuration missing'});
   const server={apikey:service,Authorization:'Bearer '+service,'Content-Type':'application/json'};
+  let publicationExpiresAt=Infinity;
+  function boundedSignal(){
+    const remaining=Math.min(15000,publicationExpiresAt-Date.now());
+    if(remaining<=0)fail(409,'publication_lifetime_exhausted');
+    return AbortSignal.timeout(Math.max(1,Math.floor(remaining)));
+  }
   async function db(path:string,method='GET',value?:unknown,extra:Record<string,string>={}){
-    const response=await fetch(base+'/rest/v1/'+path,{signal:AbortSignal.timeout(15000),method,headers:{...server,...extra},...(value===undefined?{}:{body:JSON.stringify(value)})});
+    const response=await fetch(base+'/rest/v1/'+path,{signal:boundedSignal(),method,headers:{...server,...extra},...(value===undefined?{}:{body:JSON.stringify(value)})});
     const raw=await response.text();let parsed:unknown=null;try{parsed=raw?JSON.parse(raw):null;}catch{}
     if(!response.ok)throw new Error('database_'+response.status);
     return parsed;
@@ -63,7 +69,7 @@ Deno.serve(async req=>{
   async function github(path:string,method='GET',body?:unknown){
     const token=Deno.env.get('INTMED_GITHUB_ACTIONS_TOKEN');if(!token)fail(503,'github_token_missing');
     try{
-      const response=await fetch('https://api.github.com/repos/4mirgr/'+path,{signal:AbortSignal.timeout(15000),redirect:'error',method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
+      const response=await fetch('https://api.github.com/repos/4mirgr/'+path,{signal:boundedSignal(),redirect:'error',method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
       const limit=4*1024*1024;
       if(Number(response.headers.get('content-length')||0)>limit){await response.body?.cancel();fail(503,'github_response_invalid');}
       const reader=response.body?.getReader(),chunks:Uint8Array[]=[];let size=0;
@@ -202,14 +208,26 @@ Deno.serve(async req=>{
     }
     const token=clean(input.capability,80),tokenHash=await digest(token);
     if(!hex.test(token)||!hex.test(tokenHash))return reply(403,{message:'Invalid capability'});
+    let grantExpiresAt=0;
     async function activeGrant(){
-      const grants=await db('intmed_content_publish_tokens?draft_id=eq.'+draftId+'&token_hash=eq.'+tokenHash+'&consumed_at=is.null&expires_at=gt.'+encode(new Date().toISOString())+'&select=draft_id&limit=1') as Array<Record<string,unknown>>;
-      if(!grants[0])fail(403,'publication_capability_invalid','Capability expired or invalid.');
+      const grants=await db('intmed_content_publish_tokens?draft_id=eq.'+draftId+'&token_hash=eq.'+tokenHash+'&consumed_at=is.null&expires_at=gt.'+encode(new Date().toISOString())+'&select=draft_id,expires_at&limit=1') as Array<Record<string,unknown>>;
+      grantExpiresAt=Date.parse(String(grants[0]?.expires_at||''));
+      if(!grants[0]||!Number.isFinite(grantExpiresAt)||grantExpiresAt<=Date.now())fail(403,'publication_capability_invalid','Capability expired or invalid.');
+      publicationExpiresAt=Math.min(publicationExpiresAt,grantExpiresAt);
+    }
+    function publicationLifetime(row:Record<string,unknown>){
+      // The queue sweeper abandons 35 minutes after claim, never after updated_at.
+      const now=Date.now(),started=Date.parse(String(row.publishing_started_at||''));
+      const expires=Math.min(grantExpiresAt,started+35*60*1000);
+      if(!Number.isFinite(started)||started>now+5000||!Number.isFinite(expires)||expires<=now)fail(409,'publication_lifetime_exhausted','Publication claim expired or has invalid lifetime metadata.');
+      publicationExpiresAt=Math.min(publicationExpiresAt,expires);
+      return {serverNow:new Date(now).toISOString(),expiresAt:new Date(expires).toISOString()};
     }
     async function activePublication(recheckGrant=true){
       if(recheckGrant)await activeGrant();
-      const rows=await db('intmed_content_drafts?id=eq.'+draftId+'&status=eq.publishing&publishing_runner=eq.github-actions&select=topic_id&limit=1') as Array<Record<string,unknown>>;
+      const rows=await db('intmed_content_drafts?id=eq.'+draftId+'&status=eq.publishing&publishing_runner=eq.github-actions&select=topic_id,publishing_started_at&limit=1') as Array<Record<string,unknown>>;
       const topicId=String(rows[0]?.topic_id||'');if(!/^[a-z0-9][a-z0-9-]{1,79}$/.test(topicId))fail(409,'publication_not_active','Publication is not active.');
+      publicationLifetime(rows[0]);
       return topicId;
     }
     await activeGrant();
@@ -253,16 +271,20 @@ Deno.serve(async req=>{
       if(await activePublication()!==topicId)fail(409,'publication_changed');
     }
     if(action==='claim'){
-      const rows=await db('intmed_content_drafts?id=eq.'+draftId+'&status=eq.publishing&publishing_runner=eq.github-actions&select=id,ingest_id,topic_id,title,source_summary,draft_json,target_category_id,target_topic_label,target_topic_is_new,target_content_kind,target_source_class,target_rights_note,intmed_content_ingest(kind,mime_type,original_filename,storage_path,content_text,caption,sha256,source_type,source_name)&limit=1') as Array<Record<string,unknown>>;
+      const rows=await db('intmed_content_drafts?id=eq.'+draftId+'&status=eq.publishing&publishing_runner=eq.github-actions&select=id,ingest_id,topic_id,publishing_started_at,title,source_summary,draft_json,target_category_id,target_topic_label,target_topic_is_new,target_content_kind,target_source_class,target_rights_note,intmed_content_ingest(kind,mime_type,original_filename,storage_path,content_text,caption,sha256,source_type,source_name)&limit=1') as Array<Record<string,unknown>>;
       const draft=rows[0];if(!draft)return reply(409,{message:'Draft is not assigned to GitHub Actions'});
+      publicationLifetime(draft);
       const item=(draft.intmed_content_ingest||{}) as Record<string,unknown>;let downloadUrl:string|null=null;
       if(item.kind!=='text'){
         const path=String(item.storage_path||'');if(!path)return reply(409,{message:'Source unavailable'});
-        const signed=await fetch(base+'/storage/v1/object/sign/intmed-content-inbox/'+path.split('/').map(encode).join('/'),{signal:AbortSignal.timeout(15000),method:'POST',headers:server,body:JSON.stringify({expiresIn:2700})});
+        const signed=await fetch(base+'/storage/v1/object/sign/intmed-content-inbox/'+path.split('/').map(encode).join('/'),{signal:boundedSignal(),method:'POST',headers:server,body:JSON.stringify({expiresIn:2700})});
         if(!signed.ok)return reply(503,{message:'Could not sign source'});
         const value=await signed.json(),relative=String(value.signedURL||value.signedUrl||'');downloadUrl=relative.startsWith('http')?relative:base+'/storage/v1'+(relative.startsWith('/')?'':'/')+relative;
       }
-      return reply(200,{ok:true,job:{draftId:draft.id,ingestId:draft.ingest_id,title:draft.title,sourceSummary:draft.source_summary,draft:draft.draft_json,target:{categoryId:draft.target_category_id,topicId:draft.topic_id,topicLabel:draft.target_topic_label,isNew:!!draft.target_topic_is_new,kind:draft.target_content_kind,sourceClass:draft.target_source_class,rightsNote:draft.target_rights_note},source:{kind:item.kind,mimeType:item.mime_type,filename:clean(item.original_filename,180),sha256:item.sha256||null,contentText:item.kind==='text'?String(item.content_text||''):null,downloadUrl,sourceType:item.source_type||null,sourceName:clean(item.source_name,300)}}});
+      // Signing a source can take time; recheck the original grant and claim now.
+      if(await activePublication()!==String(draft.topic_id))fail(409,'publication_changed');
+      const lifetime=publicationLifetime(draft);
+      return reply(200,{ok:true,lifetime,job:{draftId:draft.id,ingestId:draft.ingest_id,title:draft.title,sourceSummary:draft.source_summary,draft:draft.draft_json,target:{categoryId:draft.target_category_id,topicId:draft.topic_id,topicLabel:draft.target_topic_label,isNew:!!draft.target_topic_is_new,kind:draft.target_content_kind,sourceClass:draft.target_source_class,rightsNote:draft.target_rights_note},source:{kind:item.kind,mimeType:item.mime_type,filename:clean(item.original_filename,180),sha256:item.sha256||null,contentText:item.kind==='text'?String(item.content_text||''):null,downloadUrl,sourceType:item.source_type||null,sourceName:clean(item.source_name,300)}}});
     }
     if(action==='result'){
       const ok=input.ok===true,now=new Date().toISOString();

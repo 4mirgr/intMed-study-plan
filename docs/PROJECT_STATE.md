@@ -3,6 +3,29 @@
 This is the short, canonical handoff. Update it in the same commit when a decision, production
 dependency, or backlog item changes. Do not copy chat transcripts here.
 
+## Maintenance checkpoint — 2026-11-28
+
+- The unattended publisher shares one absolute deadline across integration, three
+  exact-commit CI stages and public verification. Its server-derived limit is the
+  earlier of the capability expiry and the original 35-minute claim; the 30-minute
+  workflow reserves setup time and a 60-second recovery margin. No claim extension,
+  weakened verification or real-draft test publication is part of this repair.
+- `content_quality_gate.py` blocks new publication-quality regressions in CI while
+  retaining unchanged legacy content by stable ID, source metadata and asset-byte
+  fingerprints. The explicit baseline records existing findings, not clinical
+  approval. New canonical teaching drafts stay private until reviewed; images
+  visibly marked draft may retain pending clinical review, but still need provenance,
+  rights and valid assets. Reviewed source-bank MCQs may keep their original answer
+  key without invented rationales. Private intake remains available.
+- `internal_trigger_permissions.sql` restricts only four inspected internal trigger
+  signatures. Definitions, owners, signup/email/notification bindings and user data
+  stay intact; a PostgreSQL regression verifies trigger execution and atomic rollback
+  on unexpected drift. Apply only after the exact source CI succeeds, then verify
+  live ACLs and unchanged definitions/bindings.
+- Weekly quality-audit Actions use immutable official Node 24 release commits.
+  Hosted source CI, backend deployment and the independently tested root pin release
+  remain required; source files alone do not prove a live release.
+
 ## Current system review — 2026-11-17
 
 - Authentication race and stable source-question identity repairs are documented
@@ -519,39 +542,3 @@ written above. Local-only edits or a green Pages job with a failed validation jo
   and unknown server strings. Live Chromium/WebKit Pages.dev probes and exact
   origin regression tests are included in production/validation workflows.
 - Evidence and scope: `docs/pwa-login-origin-repair-2026-11-14.md`.
-
-## Website editorial callback integration — 2026-11-20 checkpoint
-
-Owner selected this existing Telegram bot for private website post review. The new
-`webpost:` namespace forwards only callbacks from the configured private chat and
-same sender to the separate `gerami-editorial/callback` function, using existing
-server-only service authorization. Dispatch occurs before topic-hint state, so it
-cannot consume an IntMed intake hint. Existing commands, webhook secret, Gemini
-configuration, educational approvals and publication pipeline stay intact.
-Canonical website backend/UI/publisher source belongs to `4mirgr/gerami-website`
-`backend/editorial/`; this repo owns only its bot extension and regression test.
-Live v18 bot source was compared to canonical source (identical excluding trailing
-newline). Telegram intake regression and core/auth suites passed locally. Live deployment confirmed2026-11-20: existing intmed-telegram-bot is version19;
-PR5 merged as5d91b7fc8754eb620b6e977838fb2236f0eadc95. A real website preview
-and a revised plain-language version were delivered through the configured private
-chat; do not commit unpublished copy or Telegram identifiers to this public repo.
-Website editorial functionv4 and private daily09:00 Tehran scheduling are active.
-Its signed main-workflow queue preflight passed; no doctor approval was simulated.
-The website owns article publication, private editor/media and live role checks.
-Its service-only boolean Auth helper preserves denial of direct Auth-table reads.
-
-## Website Telegram controls repair — 2026-11-21
-
-Bot acknowledges `webpost:` callbacks immediately before forwarding in an Edge
-background task; forwarding failure gets persistent guidance. Payload includes update
-ID and acknowledgment state for private website deduplication. Owner replies to
-website photo/body/prompt markers, or active/expired website edit sessions, go to
-website editorial before IntMed topic-hint intake. Keep historical prompt replies out
-of medical source ingestion. Editing itself requires exact ForceReply/session/revision
-binding in the website backend. Existing menu, alerts, intake and webhook remain.
-
-Core/auth and Telegram ingest regression pass, including early-ack order, wrong sender,
-late photo/prompt replies and preservation of pending IntMed topic hints. Canonical
-live botv19 matched repository base before deployment. Website owns deployment SQL,
-selected-cover upload, saved-preview approval, fixed GitHub wake and signed publisher.
-No content/public-asset changes or website IntMed content pin advance are needed.

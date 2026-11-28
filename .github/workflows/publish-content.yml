@@ -30,12 +30,15 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, re
+          from datetime import datetime, timezone
           with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as handle:
               capability = json.load(handle).get("inputs", {}).get("capability", "")
           if not isinstance(capability, str) or not re.fullmatch(r"[0-9a-f]{64}", capability):
               raise SystemExit("Invalid publication capability.")
           masked = capability.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
           print("::add-mask::" + masked, flush=True)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as handle:
+              handle.write("INTMED_PUBLISH_JOB_STARTED_AT=" + datetime.now(timezone.utc).isoformat() + "\n")
           PY
 
       - uses: actions/checkout@v4
