@@ -30,6 +30,9 @@ try{
  const row=page.locator('.topic-item').filter({hasText:'خواندن و تفسیر ECG'});
  await row.evaluate(el=>el.closest('.topic-cat').classList.add('open'));
  const heart=row.locator('.topic-favorite');
+ assert.equal(await heart.locator('svg').isVisible(),true,'Restore the original outlined heart');
+ assert.equal(await heart.evaluate(el=>getComputedStyle(el,'::before').backgroundImage),'none','Favorite control must not use the generated symbol');
+ for(const control of ['.topic-pill','.topic-tag-pill'])assert(await row.locator(control).evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=10&&getComputedStyle(el,'::before').backgroundImage==='none'),'Restore readable status/tag labels');
  assert.equal(await heart.getAttribute('aria-pressed'),'false','Other user favorite leaked');
  await heart.click();assert.equal(await heart.getAttribute('aria-pressed'),'true');assert.equal(await row.evaluate(e=>e.classList.contains('open')),false,'Liking opened topic');
  await page.waitForFunction(()=>document.getElementById('connStatus').textContent.includes('آنلاین'));
