@@ -675,7 +675,6 @@ VT پلی‌مورفیک، VF، و سندرم‌های کانالوپاتی ژن
 ارسال به حداکثر ۲۰ مشترک بعدی\tSend to the next 20 eligible subscribers
 اعلان ثبت‌نام در تلگرام\tTelegram registration notifications
 الان اینجام\tI am here now
-اگر جای مبحثی اشتباه است یا زیرشاخه‌ای کم دارد، از بخش پیام‌ها به مدیریت اطلاع دهید.\tIf a topic is misplaced or a subtopic is missing, contact the administrator through Messages.
 این توکن فقط در همین مرورگر (localStorage) ذخیره می‌شه، نه جای دیگه. قفل ورود این سایت امنیت واقعی نیست؛ اگه کسی به این دستگاه دسترسی فیزیکی پیدا کنه می‌تونه این توکن رو از devtools بخونه — برای همین توکن رو فقط به همین یک ریپو (نه کل حسابت) محدود کن.\tThis token is stored only in this browser's localStorage. Someone with access to the device can inspect it, so restrict it to this repository rather than your entire account.
 با انتخاب متن می‌توانید هایلایت یا یادداشت بسازید؛ فهرست این دو زیر همان مبحث و در دفتر شخصی شما جداست.\tSelect text to create a highlight or note. They are listed separately under the topic and in your notebook.
 برای تلگرام، توکن ساخته‌شده با BotFather را با نام\tFor Telegram, save the BotFather token under the name
