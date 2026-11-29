@@ -16,10 +16,10 @@ const owner='11111111-1111-4111-8111-111111111111',other='22222222-2222-4222-822
 const courseKey='classroom:course:'+course.id,sessionKey='classroom:session:'+course.id+':'+session.id;
 const states={[owner]:{itemState:{[courseKey]:course,[sessionKey]:session,'nephro-aki':{note:'یادداشت محفوظ'}},highlights:{},meta:{}},[other]:{itemState:{privateMarker:{text:'unrelated user'}},highlights:{},meta:{}}};
 const originalSession=JSON.stringify(session),otherBefore=JSON.stringify(states[other]);
-const {chromium}=createRequire(import.meta.url)('playwright'),exe=process.env.PLAYWRIGHT_EXECUTABLE_PATH;
-const browser=await chromium.launch({headless:true,...(exe?{executablePath:exe}:{})});
+const playwright=createRequire(import.meta.url)('playwright'),engine=process.env.PLAYWRIGHT_BROWSER||'chromium',exe=process.env.PLAYWRIGHT_EXECUTABLE_PATH;
+const browser=await playwright[engine].launch({headless:true,...(exe?{executablePath:exe}:{})});
 const base=process.env.INTMED_BASE_URL||'http://127.0.0.1:8765';
-const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+const context=await browser.newContext({ignoreHTTPSErrors:process.env.INTMED_SELF_SIGNED_TEST==='1',viewport:{width:390,height:844},acceptDownloads:true});
 await context.addInitScript(id=>localStorage.setItem('intmed_supabase_session',JSON.stringify({access_token:id,user:{id}})),owner);
 const requests=[],unexpected=[],errors=[];let writes=0;
 context.on('request',r=>requests.push(r.url()));
@@ -69,26 +69,57 @@ try{
  const answerEntries=Object.entries(states[owner].itemState).filter(([key])=>key.startsWith('classroom-answer:'));assert.equal(answerEntries.length,2);
  assert.equal(answerEntries.find(([,v])=>v.questionId==='q2')[1].selectedIndex,2);
  await root.locator('.cr-notes button').click();await flush();assert.equal(states[owner].itemState['classroom-note:'+course.id+':unit-1'].text,'یادداشت پیش‌نویس محفوظ');
- await root.locator('.cr-settings > summary').click();await page.locator('#classroomExamDate').fill('2026-12-16');await page.locator('#classroomDailyMinutes').fill('180');await page.locator('#classroomStartTime').fill('18:30');
+ await root.locator('.cr-settings > summary').click();
+ const exam=page.locator('#classroomExamDate'), calendar=page.locator('#classroomExamDateCalendar');
+ const hour=page.locator('#classroomStartTimeHour'),minute=page.locator('#classroomStartTimeMinute');
+ assert.equal(await exam.inputValue(),'1405/09/24','Older Gregorian date should render in the Persian calendar');
+ await exam.press('Enter');
+ assert.equal(await exam.getAttribute('aria-expanded'),'true');
+ assert.equal(await calendar.locator('.selected').getAttribute('data-date'),'2026-12-15');
+ await calendar.getByRole('combobox',{name:'Month'}).selectOption('10');
+ assert.equal(await calendar.locator('.persian-calendar-day').first().getAttribute('data-date'),'2026-12-22');
+ await calendar.getByRole('combobox',{name:'Year'}).selectOption('1406');
+ assert.equal(await calendar.locator('.persian-calendar-day').first().getAttribute('data-date'),'2027-12-22');
+ await calendar.getByRole('combobox',{name:'Year'}).selectOption('1405');
+ await calendar.getByRole('button',{name:'Previous month'}).click();
+ await calendar.locator('[data-date="2026-12-16"]').click();
+ assert.equal(await exam.getAttribute('aria-expanded'),'false');
+ assert.equal(await exam.evaluate(input=>document.activeElement===input),true);
+ await page.locator('#classroomDailyMinutes').fill('180');
+ await hour.selectOption('18');await minute.selectOption('30');
  for(const language of ['fa','en']){
   await page.evaluate(lang=>window.IntMedI18n.setLanguage(lang),language);
-  assert.equal(await page.locator('#classroomExamDate').inputValue(),'2026-12-16','Language changes preserve unsaved date');
-  assert.equal(await page.locator('#classroomStartTime').inputValue(),'18:30','Language changes preserve unsaved time');
+  assert.equal(await exam.inputValue(),language==='fa'?'۱۴۰۵/۰۹/۲۵':'1405/09/25','Language changes preserve unsaved date');
+  assert.equal(await hour.inputValue(),'18','Language changes preserve unsaved hour');
+  assert.equal(await minute.inputValue(),'30','Language changes preserve unsaved minute');
+  assert.equal(await hour.locator('option:checked').textContent(),language==='fa'?'۱۸':'18');
   assert.match(await page.locator('#classroomExamDate-help').textContent(),language==='en'?/1405/:/۱۴۰۵/,'Full Jalali date includes its year');
   assert.match(await page.locator('#classroomDailyMinutes-help').textContent(),language==='en'?/3 h/:/۳ ساعت/);
   if(language==='en')assert(!/[\u0600-\u06ff]/.test(await root.locator('.cr-settings').innerText()),'Plan settings must be fully English');
   for(const width of [1440,900,390,320]){
    await page.setViewportSize({width,height:1000});
-   const geometry=await page.locator('.cr-settings-form input,.cr-settings-form button[type="submit"]').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {y:r.y,h:r.height,w:r.width,font:getComputedStyle(n).fontFamily}}));
+   const geometry=await page.locator('.cr-setting-control,.cr-settings-form button[type="submit"]').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,h:r.height,w:r.width,font:getComputedStyle(n).fontFamily}}));
    assert.equal(geometry.length,4);assert(geometry.every(r=>Math.abs(r.h-48)<1&&/Vazirmatn/.test(r.font)),'Consistent control height/font '+JSON.stringify({width,language,geometry}));
    if(width>=1100)assert(geometry.every(r=>Math.abs(r.y-geometry[0].y)<1),'Four controls aligned on desktop '+JSON.stringify(geometry));
    else if(width>=681){assert(Math.abs(geometry[0].y-geometry[1].y)<1);assert(Math.abs(geometry[2].y-geometry[3].y)<1);}
+   else{assert(geometry.every(r=>Math.abs(r.x-geometry[0].x)<1&&Math.abs(r.w-geometry[0].w)<1),'Mobile boxes share both edges');}
+   await exam.press('Enter');
+   const bounds=await calendar.boundingBox();assert(bounds.x>=11&&bounds.x+bounds.width<=width-11,'Calendar fits viewport '+JSON.stringify(bounds));
+   assert.equal(await calendar.locator('.persian-calendar-day[tabindex="0"]').count(),1);
+   await page.keyboard.press(language==='fa'?'ArrowLeft':'ArrowRight');
+   assert.equal(await calendar.locator('.persian-calendar-day:focus').getAttribute('data-date'),'2026-12-17');
+   await page.keyboard.press('Escape');assert.equal(await exam.getAttribute('aria-expanded'),'false');
    await noOverflow('Plan settings '+language+' '+width);
+   if(language==='fa'&&width===390&&process.env.INTMED_SETTINGS_SCREENSHOT){
+    const previousTheme=await page.evaluate(()=>{const root=document.documentElement,theme=root.dataset.theme;root.dataset.theme='dark';document.activeElement.blur();return theme;});
+    await root.locator('.cr-settings').screenshot({path:process.env.INTMED_SETTINGS_SCREENSHOT});
+    await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;},previousTheme);
+   }
   }
   await page.setViewportSize({width:1440,height:1000});await root.locator('.cr-settings').scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/intmed-plan-settings-'+language+'-desktop.png'});
  }
  await page.setViewportSize({width:390,height:844});
- await root.locator('.cr-settings-form button[type="submit"]').click();await page.waitForFunction(()=>document.getElementById('classroomStartTime').value==='18:30');await flush();
+ await root.locator('.cr-settings-form button[type="submit"]').click();await page.waitForFunction(()=>document.getElementById('classroomStartTimeHour').value==='18'&&document.getElementById('classroomStartTimeMinute').value==='30');await flush();
  assert.equal(await root.locator('.cr-sync-retry:visible').count(),0,'Successful sync must not suggest retry');
  const saved=states[owner].itemState[courseKey];assert.equal(saved.examDate,'2026-12-16');assert.equal(saved.dailyMinutes,180);assert.equal(saved.startTime,'18:30');assert.equal(saved.planRevision,1);assert.equal(saved.days.length,17);assert.equal(saved.days.at(-1).date,'2026-12-15');
  assert.equal(JSON.stringify(states[owner].itemState[sessionKey]),originalSession,'Replanning/translation modified lesson source');assert.equal(states[owner].itemState['nephro-aki'].note,'یادداشت محفوظ');

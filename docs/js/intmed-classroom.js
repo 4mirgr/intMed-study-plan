@@ -62,7 +62,7 @@
   'زمان‌های لازم برآورد برنامه‌ریزی هستند؛ تخصیص مبحث به یک روز به معنی مطالعه‌شدن یا تسلط بر آن نیست.':'Required times are planning estimates. Assigning a topic to a day does not mean it has been studied or mastered.',
   'کمتر از دو روز برای مرور نهایی باقی می‌ماند؛ پوشش برنامه به تنهایی آمادگی آزمون را تضمین نمی‌کند.':'Fewer than two days remain for final review. Completing the schedule alone does not guarantee exam readiness.'
  };
- Object.assign(labels,{'تاریخ فعلی آزمون موقت است؛ تاریخ دقیق را در تنظیمات ثبت کنید.':'The current exam date is provisional. Confirm the exact date in settings.','تنظیم برنامه مطالعه':'Study plan settings','تاریخ آزمون (میلادی)':'Exam date (Gregorian)','زمان روزانه (دقیقه)':'Daily study time (minutes)','ساعت شروع (تهران)':'Start time (Tehran)','برای زمان‌بندی در تقویم':'Used for calendar sessions','تاریخ آزمون را انتخاب کنید.':'Choose your exam date.','روزانه ۵ تا ۷۲۰ دقیقه':'5–720 minutes per day','محاسبه و ذخیره برنامه':'Update study plan','دور اول تا ۱۰ روز برنامه‌ریزی می‌شود؛ زمان‌ها برآوردی‌اند و سوابق مطالعه حفظ می‌شوند.':'The first pass targets up to 10 days. Times are estimates; your study history is kept.','تکمیل منابع درس':'Expand lesson sources','برای تکمیل این درس، عکس یا PDF منابع را در گفت‌وگوی پروژه بفرستید.':'Send source images or PDFs in the project conversation to expand this lesson.'});
+ Object.assign(labels,{'تاریخ فعلی آزمون موقت است؛ تاریخ دقیق را در تنظیمات ثبت کنید.':'The current exam date is provisional. Confirm the exact date in settings.','تنظیم برنامه مطالعه':'Study plan settings','تاریخ آزمون (شمسی)':'Exam date (Jalali)','زمان روزانه (دقیقه)':'Daily study time (minutes)','ساعت شروع (تهران)':'Start time (Tehran)','برای زمان‌بندی در تقویم':'Used for calendar sessions','تاریخ آزمون را انتخاب کنید.':'Choose your exam date.','روزانه ۵ تا ۷۲۰ دقیقه':'5–720 minutes per day','محاسبه و ذخیره برنامه':'Update study plan','دور اول تا ۱۰ روز برنامه‌ریزی می‌شود؛ زمان‌ها برآوردی‌اند و سوابق مطالعه حفظ می‌شوند.':'The first pass targets up to 10 days. Times are estimates; your study history is kept.','تکمیل منابع درس':'Expand lesson sources','برای تکمیل این درس، عکس یا PDF منابع را در گفت‌وگوی پروژه بفرستید.':'Send source images or PDFs in the project conversation to expand this lesson.'});
  function ui(value){
   value=text(value);if(!english())return value;if(Object.prototype.hasOwnProperty.call(labels,value))return labels[value];
   var patterns=[
@@ -158,20 +158,52 @@
  }
  function renderSettings(host,course){
   var fold=el('details',null,'cr-card cr-settings'),draft=settingsDrafts[course.id];fold.open=settingsExpanded;fold.ontoggle=function(){if(root.contains(fold))settingsExpanded=fold.open;};fold.append(el('summary','تنظیم برنامه مطالعه'));
-  var form=el('form',null,'cr-settings-form'),exam=el('input'),minutes=el('input'),start=el('input');
-  function field(caption,input,id){var label=el('label',null,'cr-setting-field'),title=el('span',caption,'cr-setting-label'),help=el('small',null,'cr-setting-help');input.id=id;title.id=id+'-label';help.id=id+'-help';label.htmlFor=id;input.setAttribute('aria-labelledby',title.id);input.setAttribute('aria-describedby',help.id);label.append(title,input,help);return {label:label,help:help};}
-  exam.type='date';exam.required=true;exam.dir='ltr';exam.value=draft?draft.examDate:dayNumber(course.examDate)==null?'':course.examDate;
+  var dates=global.IntMedDateTime;
+  if(!dates){fold.append(el('p','ابزار تقویم هنوز بارگیری نشده است. با باز کردن دوباره بخش آموزش می‌توانید تلاش کنید.'));host.append(fold);return;}
+  var form=el('form',null,'cr-settings-form'),exam=el('input'),dateBox=el('div',null,'persian-date-field'),openDate=el('button','▦','persian-date-open'),minutes=el('input'),start=el('div');
+  function field(caption,control,input,id){
+   var host=el('div',null,'cr-setting-field'),title=el(input?'label':'span',caption,'cr-setting-label'),help=el('small',null,'cr-setting-help');
+   title.id=id+'-label';help.id=id+'-help';if(input){input.id=id;title.htmlFor=id;}var labelled=input||control;
+   labelled.setAttribute('aria-labelledby',title.id);labelled.setAttribute('aria-describedby',help.id);
+   control.classList.add('cr-setting-control');host.append(title,control,help);return {host:host,help:help};
+  }
+  exam.type='text';exam.readOnly=true;exam.dir='ltr';openDate.type='button';dateBox.append(exam,openDate);
+  var savedExam=draft?draft.examDate:course.examDate;
+  exam.value=dates.inputDate(dayNumber(savedExam)==null?dates.dayKey():savedExam);
   minutes.type='number';minutes.min='5';minutes.max='720';minutes.step='5';minutes.required=true;minutes.inputMode='numeric';minutes.dir='ltr';minutes.value=draft?draft.dailyMinutes:String(course.dailyMinutes||210);
-  start.type='time';start.required=true;start.dir='ltr';start.value=draft&&typeof draft.startTime==='string'?draft.startTime:validTime(course.startTime)?course.startTime:'09:00';
-  var examField=field('تاریخ آزمون (میلادی)',exam,'classroomExamDate'),minutesField=field('زمان روزانه (دقیقه)',minutes,'classroomDailyMinutes'),startField=field('ساعت شروع (تهران)',start,'classroomStartTime');
+  start.id='classroomStartTime';
+  var examField=field('تاریخ آزمون (شمسی)',dateBox,exam,'classroomExamDate'),minutesField=field('زمان روزانه (دقیقه)',minutes,minutes,'classroomDailyMinutes'),startField=field('ساعت شروع (تهران)',start,null,start.id);
+  dates.attachPersianDatePicker(exam,openDate);
+  var clock=dates.clockPicker(start,draft?draft.startTime:course.startTime);
   minutesField.help.setAttribute('aria-live','polite');examField.help.setAttribute('aria-live','polite');startField.help.textContent=ui('برای زمان‌بندی در تقویم');
-  function hints(){
-   if(dayNumber(exam.value)==null)examField.help.textContent=ui('تاریخ آزمون را انتخاب کنید.');else examField.help.textContent=(english()?'Jalali: ':'شمسی: ')+new Intl.DateTimeFormat(english()?'en-US-u-ca-persian':'fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Tehran'}).format(new Date(exam.value+'T12:00:00Z'));
+  function hints(examDate){
+   examField.help.textContent=examDate?dates.formatDate(examDate,{calendar:'persian'}):ui('تاریخ آزمون را انتخاب کنید.');
    var total=Number(minutes.value);if(!Number.isInteger(total)||total<5||total>720){minutesField.help.textContent=ui('روزانه ۵ تا ۷۲۰ دقیقه');return;}var h=Math.floor(total/60),m=total%60,parts=[];if(h)parts.push(number.format(h)+(english()?' h':' ساعت'));if(m)parts.push(number.format(m)+(english()?' min':' دقیقه'));minutesField.help.textContent=parts.join(english()?' · ':' و ')+(english()?' per day':' در روز');
   }
-  function keepSettings(){settingsDrafts[course.id]={examDate:exam.value,dailyMinutes:minutes.value,startTime:start.value};hints();}[exam,minutes,start].forEach(function(input){input.addEventListener('input',keepSettings);input.addEventListener('change',keepSettings);});hints();
-  var submit=el('button','محاسبه و ذخیره برنامه','cr-button'),actions=el('div',null,'cr-settings-actions');submit.type='submit';actions.append(submit);var feedback=el('p','','cr-plan-feedback');feedback.setAttribute('role','status');form.append(examField.label,minutesField.label,startField.label,actions,feedback);
-  form.addEventListener('submit',function(event){event.preventDefault();if(!api.ready())return;var planner=global.IntMedClassroomPlan;if(!planner||typeof planner.compute!=='function'){feedback.textContent=ui('محاسبه‌گر برنامه هنوز بارگیری نشده است؛ دوباره این بخش را باز کنید.');return;}try{keepSettings();if(!validTime(start.value))throw Error('ساعت شروع معتبر به وقت تهران انتخاب کنید.');var entered={examDate:exam.value,dailyMinutes:minutes.value,startTime:start.value},result=planner.compute({startDate:today(),examDate:exam.value,dailyMinutes:Number(minutes.value),targetFirstPassDays:10,units:list(original(course).units),timeZone:'Asia/Tehran'}),next=Object.assign({},original(course),{startDate:today(),examDate:exam.value,examDateBasis:'confirmed',dailyMinutes:Number(minutes.value),startTime:start.value,timeZone:'Asia/Tehran',targetFirstPassDays:10,days:result.days,planWarnings:list(result.warnings),planningNote:text(result.planningNote),planFeasible:result.feasible,recommendedDailyMinutes:result.recommendedDailyMinutes,planRevision:Math.min(2147483647,Math.max(0,Math.floor(Number(course.planRevision)||0))+1),updatedAt:stamp()});if(!Array.isArray(result.days)||!result.days.length)throw Error('برنامه‌ای قابل محاسبه نیست.');save([[prefix+'course:'+course.id,next]]).then(function(ok){if(ok){var current=settingsDrafts[course.id];if(current&&current.examDate===entered.examDate&&current.dailyMinutes===entered.dailyMinutes&&current.startTime===entered.startTime)delete settingsDrafts[course.id];dayId='';selectedSession='';settingsExpanded=true;render();}});feedback.textContent=ui('برنامه تازه در حال ثبت است؛ درس‌ها، یادداشت‌ها و دورهای قبلی حذف نمی‌شوند.');}catch(error){feedback.textContent=ui(error&&error.message||'تاریخ و زمان مطالعه را بررسی کنید.');}});
+  function keepSettings(){
+   var entered={examDate:dates.parsePersianDate(exam.value),dailyMinutes:minutes.value,startTime:clock.value()};
+   settingsDrafts[course.id]=entered;hints(entered.examDate);return entered;
+  }
+  exam.addEventListener('change',keepSettings);minutes.addEventListener('input',keepSettings);start.addEventListener('change',keepSettings);hints(dates.parsePersianDate(exam.value));
+  var submit=el('button','محاسبه و ذخیره برنامه','cr-button'),actions=el('div',null,'cr-settings-actions');submit.type='submit';actions.append(submit);
+  var feedback=el('p','','cr-plan-feedback');feedback.setAttribute('role','status');form.append(examField.host,minutesField.host,startField.host,actions,feedback);
+  form.addEventListener('submit',function(event){
+   event.preventDefault();if(!api.ready())return;
+   var planner=global.IntMedClassroomPlan;if(!planner||typeof planner.compute!=='function'){feedback.textContent=ui('محاسبه‌گر برنامه هنوز بارگیری نشده است؛ دوباره این بخش را باز کنید.');return;}
+   try{
+    var entered=keepSettings(),startDate=today(),dailyMinutes=Number(entered.dailyMinutes);
+    var result=planner.compute({startDate:startDate,examDate:entered.examDate,dailyMinutes:dailyMinutes,targetFirstPassDays:10,units:list(original(course).units),timeZone:dates.TIME_ZONE});
+    if(!Array.isArray(result.days)||!result.days.length)throw Error('برنامه‌ای قابل محاسبه نیست.');
+    var next=Object.assign({},original(course),{startDate:startDate,examDate:entered.examDate,examDateBasis:'confirmed',dailyMinutes:dailyMinutes,startTime:entered.startTime,timeZone:dates.TIME_ZONE,targetFirstPassDays:10,days:result.days,planWarnings:list(result.warnings),planningNote:text(result.planningNote),planFeasible:result.feasible,recommendedDailyMinutes:result.recommendedDailyMinutes,planRevision:Math.min(2147483647,Math.max(0,Math.floor(Number(course.planRevision)||0))+1),updatedAt:stamp()});
+    save([[prefix+'course:'+course.id,next]]).then(function(ok){
+     if(!ok)return;
+     var current=settingsDrafts[course.id];
+     if(current&&current.examDate===entered.examDate&&current.dailyMinutes===entered.dailyMinutes&&current.startTime===entered.startTime)delete settingsDrafts[course.id];
+     dayId='';selectedSession='';settingsExpanded=true;render();
+    });
+    feedback.textContent=ui('برنامه تازه در حال ثبت است؛ درس‌ها، یادداشت‌ها و دورهای قبلی حذف نمی‌شوند.');
+   }catch(error){feedback.textContent=ui(error&&error.message||'تاریخ و زمان مطالعه را بررسی کنید.');}
+  });
   fold.append(form,el('p','دور اول تا ۱۰ روز برنامه‌ریزی می‌شود؛ زمان‌ها برآوردی‌اند و سوابق مطالعه حفظ می‌شوند.','cr-settings-note'));
   list(course.planWarnings).forEach(function(warning){fold.append(el('p',typeof warning==='string'?warning:warning.message||'ظرفیت برنامه را بررسی کنید.','cr-plan-warning'));});host.append(fold);
  }
@@ -230,7 +262,7 @@
   var user=api.user(),changedOwner=owner!==user;if(changedOwner){owner=user;courseId='';dayId='';selectedSession='';section='review';draftNotes=Object.create(null);choices=Object.create(null);settingsDrafts=Object.create(null);settingsExpanded=false;syncMessage='';syncError=false;}
   if(!api.ready()||!user){root.replaceChildren(el('p','برای دیدن آموزش شخصی، ورود و بارگیری اطلاعات حساب باید کامل شود.','cr-empty'));return;}
   if(pendingOpen){if(pendingOpen.owner===user){courseId=pendingOpen.courseId||courseId;dayId=pendingOpen.dayId||'';selectedSession='';section='review';if(pendingOpen.settings===true)settingsExpanded=true;}pendingOpen=null;}
-  var focused=changedOwner?null:document.activeElement,focusKey=focused&&focused.dataset&&focused.dataset.classroomNote,settingsFocus=focused&&['classroomExamDate','classroomDailyMinutes','classroomStartTime'].includes(focused.id)?focused.id:'',selectionStart=focusKey?focused.selectionStart:0,selectionEnd=focusKey?focused.selectionEnd:0;
+  var focused=changedOwner?null:document.activeElement,focusKey=focused&&focused.dataset&&focused.dataset.classroomNote,settingsFocus=focused&&['classroomExamDate','classroomDailyMinutes','classroomStartTimeHour','classroomStartTimeMinute'].includes(focused.id)?focused.id:'',selectionStart=focusKey?focused.selectionStart:0,selectionEnd=focusKey?focused.selectionEnd:0;
   if(focusKey)draftNotes[focusKey]=focused.value;
   var catalogue=courses(items()).map(viewCourse),course=catalogue.find(function(c){return c.id===courseId;})||catalogue[0];root.replaceChildren();root.classList.add('intmed-classroom');root.setAttribute('data-i18n-content','');root.dir=english()?'ltr':'rtl';root.lang=language();
   if(!course){var empty=sectionCard('آموزش شما آماده شروع است');empty.append(el('p','هنوز برنامه شخصی در حساب شما ثبت نشده است. با آماده‌شدن دوره، درس‌ها و تمرین‌های همان دوره اینجا دیده می‌شوند.'));root.append(empty);return;}

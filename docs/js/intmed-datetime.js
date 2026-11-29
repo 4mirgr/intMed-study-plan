@@ -2,6 +2,7 @@
   'use strict';
   var TIME_ZONE='Asia/Tehran';
   var DAY=86400000;
+  var activeCalendar=null,partFormatters={};
   function english(){return global.IntMedI18n?global.IntMedI18n.language()==='en':global.document&&global.document.documentElement.lang==='en';}
   function displayLocale(){return english()?'en-GB':'fa-IR-u-ca-persian';}
   function latin(value){return String(value==null?'':value).replace(/[۰-۹]/g,function(d){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d));}).replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));});}
@@ -9,7 +10,8 @@
   function faText(value){if(english())return String(value);return String(value).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[Number(d)];});}
   function parts(date,calendar){
     var values={};
-    new Intl.DateTimeFormat('en-CA-u-ca-'+(calendar||'gregory'),{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).forEach(function(part){if(part.type!=='literal')values[part.type]=Number(part.value);});
+    var formatter=partFormatters[calendar]||(partFormatters[calendar]=new Intl.DateTimeFormat('en-CA-u-ca-'+calendar,{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}));
+    formatter.formatToParts(date).forEach(function(part){if(part.type!=='literal')values[part.type]=Number(part.value);});
     return values;
   }
   function dayKey(value){
@@ -56,8 +58,7 @@
   }
   function persianMonth(year,month){
     var first=parsePersianDate(year+'/'+month+'/1');if(!first)return null;
-    var next=shiftPersianMonth(year,month,1),nextFirst=parsePersianDate(next.year+'/'+next.month+'/1');if(!nextFirst)return null;
-    var count=Math.round((Date.parse(nextFirst+'T12:00:00Z')-Date.parse(first+'T12:00:00Z'))/DAY);
+    var count=month<7?31:month<12?30:parsePersianDate(year+'/12/30')?30:29;
     return {year:year,month:month,first:first,days:count,offset:(new Date(first+'T12:00:00Z').getUTCDay()+1)%7};
   }
   function currentWeekKeys(value){
@@ -96,33 +97,98 @@
     var data=ics(plan,title);if(!data)return false;
     var url=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='intmed-study.ics';a.click();setTimeout(function(){URL.revokeObjectURL(url);},1000);return true;
   }
+  function clockPicker(host,value){
+    var doc=host.ownerDocument,match=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(value),hour=doc.createElement('select'),minute=doc.createElement('select'),separator=doc.createElement('span');
+    host.classList.add('tehran-clock');host.dir='ltr';host.setAttribute('role','group');
+    hour.id=host.id+'Hour';minute.id=host.id+'Minute';separator.textContent=':';separator.setAttribute('aria-hidden','true');
+    [hour,minute].forEach(function(select,index){
+      for(var i=0;i<(index?60:24);i++){
+        var option=doc.createElement('option');option.value=String(i).padStart(2,'0');select.appendChild(option);
+      }
+    });
+    hour.value=match?match[1]:'09';minute.value=match?match[2]:'00';host.replaceChildren(hour,separator,minute);
+    function refresh(){
+      hour.setAttribute('aria-label',english()?'Hour (Tehran)':'ساعت (تهران)');minute.setAttribute('aria-label',english()?'Minute (Tehran)':'دقیقه (تهران)');
+      [hour,minute].forEach(function(select){Array.from(select.options).forEach(function(option){option.textContent=faText(option.value);});});
+    }
+    refresh();
+    return {value:function(){return hour.value+':'+minute.value;},refresh:refresh};
+  }
   function attachPersianDatePicker(input,openButton){
     if(!input||input.dataset.persianPickerReady==='true'||!global.document)return null;
     input.dataset.persianPickerReady='true';
-    var selected=parsePersianDate(input.value)||dayKey(),view=persianParts(selected),doc=global.document;
-    var popup=doc.createElement('div');popup.id=input.getAttribute('aria-controls')||input.id+'Calendar';popup.className='persian-calendar';popup.hidden=true;popup.setAttribute('role','dialog');popup.setAttribute('aria-modal','false');popup.setAttribute('aria-label','انتخاب تاریخ شمسی');popup.dir='rtl';
+    var doc=input.ownerDocument,container=input.parentNode,trigger=input,selected,view;
+    var popup=doc.createElement('div');popup.id=input.id+'Calendar';popup.className='persian-calendar';popup.hidden=true;popup.setAttribute('role','dialog');
     var header=doc.createElement('div');header.className='persian-calendar-head';
-    var previous=doc.createElement('button');previous.type='button';previous.className='persian-calendar-nav';previous.textContent='ماه قبل';previous.setAttribute('aria-label','ماه قبل');
-    var title=doc.createElement('strong');title.id=popup.id+'Title';popup.setAttribute('aria-labelledby',title.id);
-    var next=doc.createElement('button');next.type='button';next.className='persian-calendar-nav';next.textContent='ماه بعد';next.setAttribute('aria-label','ماه بعد');header.append(previous,title,next);
-    var weekdays=doc.createElement('div');weekdays.className='persian-calendar-weekdays';['ش','ی','د','س','چ','پ','ج'].forEach(function(label,index){var day=doc.createElement('span');day.textContent=label;day.title=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'][index];day.setAttribute('aria-hidden','true');weekdays.appendChild(day);});
-    var grid=doc.createElement('div');grid.className='persian-calendar-grid';grid.setAttribute('role','grid');popup.append(header,weekdays,grid);input.parentNode.appendChild(popup);
-    function close(focus){popup.hidden=true;input.setAttribute('aria-expanded','false');if(focus)(openButton||input).focus();}
-    function render(){
-      var data=persianMonth(view.year,view.month);if(!data)return;grid.replaceChildren();
-      title.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:TIME_ZONE,year:'numeric',month:'long'}).format(new Date(data.first+'T12:00:00Z'));
-      for(var blank=0;blank<data.offset;blank++){var spacer=doc.createElement('span');spacer.className='persian-calendar-blank';spacer.setAttribute('aria-hidden','true');grid.appendChild(spacer);}
-      var today=dayKey();
-      for(var number=1;number<=data.days;number++)(function(dayNumber){
-        var iso=parsePersianDate(view.year+'/'+view.month+'/'+dayNumber),button=doc.createElement('button');button.type='button';button.className='persian-calendar-day';button.textContent=fa(dayNumber);button.dataset.date=iso;button.setAttribute('role','gridcell');button.setAttribute('aria-label',formatDate(iso,{weekday:'long'}));button.classList.toggle('today',iso===today);button.classList.toggle('selected',iso===selected);button.setAttribute('aria-selected',String(iso===selected));
-        button.addEventListener('click',function(){selected=iso;input.value=inputDate(iso);input.dataset.isoDate=iso;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));close(true);});grid.appendChild(button);
-      })(number);
+    function button(className){var node=doc.createElement('button');node.type='button';node.className=className;return node;}
+    var previous=button('persian-calendar-nav'),next=button('persian-calendar-nav'),todayButton=button('persian-calendar-today');
+    var month=doc.createElement('select'),year=doc.createElement('select');header.append(previous,month,year,next);
+    var weekdays=doc.createElement('div');weekdays.className='persian-calendar-weekdays';weekdays.setAttribute('aria-hidden','true');
+    var grid=doc.createElement('div');grid.className='persian-calendar-grid';grid.setAttribute('role','group');popup.append(header,weekdays,grid,todayButton);container.appendChild(popup);
+    var triggers=[input];if(openButton)triggers.push(openButton);
+    triggers.forEach(function(node){node.setAttribute('aria-controls',popup.id);node.setAttribute('aria-haspopup','dialog');node.setAttribute('aria-expanded','false');});
+    function close(focus){
+      popup.hidden=true;triggers.forEach(function(node){node.setAttribute('aria-expanded','false');});
+      if(activeCalendar===calendar){doc.removeEventListener('pointerdown',outside);global.removeEventListener('resize',position);activeCalendar=null;}
+      if(focus)trigger.focus();
     }
-    function open(){selected=parsePersianDate(input.value)||input.dataset.isoDate||dayKey();view=persianParts(selected);render();popup.hidden=false;input.setAttribute('aria-expanded','true');var active=grid.querySelector('.selected')||grid.querySelector('.today')||grid.querySelector('button');if(active)active.focus();}
+    function choose(iso){
+      input.value=inputDate(iso);input.dispatchEvent(new global.Event('input',{bubbles:true}));input.dispatchEvent(new global.Event('change',{bubbles:true}));close(true);
+    }
+    function render(){
+      var data=persianMonth(view.year,view.month);if(!data)return;grid.replaceChildren();month.value=String(view.month);year.value=String(view.year);
+      previous.disabled=view.year===1300&&view.month===1;next.disabled=view.year===1500&&view.month===12;
+      grid.setAttribute('aria-label',formatDate(data.first,{year:'numeric',month:'long',day:undefined,calendar:'persian'}));
+      for(var blank=0;blank<data.offset;blank++){var spacer=doc.createElement('span');spacer.className='persian-calendar-blank';spacer.setAttribute('aria-hidden','true');grid.appendChild(spacer);}
+      var today=dayKey(),first=Date.parse(data.first+'T12:00:00Z');
+      for(var number=1;number<=data.days;number++){
+        var iso=dayKey(first+(number-1)*DAY),day=button('persian-calendar-day');day.textContent=fa(number);day.dataset.date=iso;day.tabIndex=-1;day.setAttribute('aria-label',formatDate(iso,{weekday:'long',calendar:'persian'}));day.classList.toggle('today',iso===today);day.classList.toggle('selected',iso===selected);day.setAttribute('aria-pressed',String(iso===selected));if(iso===today)day.setAttribute('aria-current','date');grid.appendChild(day);
+      }
+      (grid.querySelector('.selected')||grid.querySelector('.today')||grid.querySelector('button')).tabIndex=0;
+    }
+    function refresh(){
+      var en=english(),iso=parsePersianDate(input.value);if(iso)input.value=inputDate(iso);
+      popup.dir=en?'ltr':'rtl';popup.setAttribute('aria-label',en?'Choose a Persian calendar date':'انتخاب تاریخ شمسی');
+      input.placeholder=en?'Choose a date':'انتخاب از تقویم';
+      previous.textContent=en?'‹':'›';next.textContent=en?'›':'‹';previous.setAttribute('aria-label',en?'Previous month':'ماه قبل');next.setAttribute('aria-label',en?'Next month':'ماه بعد');
+      todayButton.textContent=en?'Today in Tehran':'امروز تهران';month.setAttribute('aria-label',en?'Month':'ماه');year.setAttribute('aria-label',en?'Year':'سال');
+      if(openButton)openButton.setAttribute('aria-label',en?'Open Persian calendar':'بازکردن تقویم شمسی');
+      var names=en?['Sat','Sun','Mon','Tue','Wed','Thu','Fri']:['ش','ی','د','س','چ','پ','ج'];
+      weekdays.replaceChildren();names.forEach(function(name){var day=doc.createElement('span');day.textContent=name;weekdays.appendChild(day);});
+      month.replaceChildren();year.replaceChildren();
+      for(var i=1;i<=12;i++)month.add(new global.Option(formatDate(parsePersianDate('1405/'+i+'/1'),{year:undefined,month:'long',day:undefined,calendar:'persian'}),i));
+      for(var y=1300;y<=1500;y++)year.add(new global.Option(faText(y),y));
+      if(!popup.hidden)render();
+    }
+    function outside(event){if(!container.contains(event.target))close(false);}
+    function position(){
+      if(!container.isConnected){close(false);return;}
+      popup.style.removeProperty('--calendar-shift');
+      var bounds=popup.getBoundingClientRect(),right=doc.documentElement.clientWidth-12;
+      var shift=bounds.left<12?12-bounds.left:bounds.right>right?right-bounds.right:0;
+      if(shift)popup.style.setProperty('--calendar-shift',shift+'px');
+    }
+    function open(source){
+      if(activeCalendar)activeCalendar.close(false);
+      trigger=source||input;selected=parsePersianDate(input.value)||dayKey();view=persianParts(selected);render();popup.hidden=false;
+      activeCalendar=calendar;doc.addEventListener('pointerdown',outside);global.addEventListener('resize',position);position();triggers.forEach(function(node){node.setAttribute('aria-expanded','true');});
+      var active=grid.querySelector('[tabindex="0"]');if(active)active.focus({preventScroll:true});
+    }
     previous.addEventListener('click',function(){view=shiftPersianMonth(view.year,view.month,-1);render();});next.addEventListener('click',function(){view=shiftPersianMonth(view.year,view.month,1);render();});
-    input.addEventListener('click',open);input.addEventListener('keydown',function(event){if(['Enter',' ','ArrowDown'].includes(event.key)){event.preventDefault();open();}});if(openButton)openButton.addEventListener('click',function(){popup.hidden?open():close(true);});
-    popup.addEventListener('keydown',function(event){if(event.key==='Escape'){event.preventDefault();close(true);}});doc.addEventListener('pointerdown',function(event){if(!popup.hidden&&!input.parentNode.contains(event.target))close(false);});
-    return {open:open,close:close,render:render};
+    month.addEventListener('change',function(){view.month=Number(month.value);render();});year.addEventListener('change',function(){view.year=Number(year.value);render();});
+    input.addEventListener('keydown',function(event){if(['Enter',' ','ArrowDown'].includes(event.key)){event.preventDefault();open(input);}});
+    triggers.forEach(function(node){node.addEventListener('click',function(){popup.hidden?open(node):close(true);});});
+    grid.addEventListener('click',function(event){if(event.target.dataset.date)choose(event.target.dataset.date);});todayButton.addEventListener('click',function(){choose(dayKey());});
+    grid.addEventListener('keydown',function(event){
+      var horizontal=popup.dir==='rtl'?-1:1,steps={ArrowRight:horizontal,ArrowLeft:-horizontal,ArrowDown:7,ArrowUp:-7};
+      if(!steps[event.key]||!event.target.dataset.date)return;
+      event.preventDefault();var days=Array.from(grid.querySelectorAll('button')),index=days.indexOf(event.target),nextDay=days[index+steps[event.key]];
+      if(!nextDay)return;
+      grid.querySelector('[tabindex="0"]').tabIndex=-1;nextDay.tabIndex=0;nextDay.focus();
+    });
+    popup.addEventListener('keydown',function(event){if(event.key==='Escape'){event.preventDefault();close(true);}});
+    container.addEventListener('focusout',function(event){if(!popup.hidden&&event.relatedTarget&&!container.contains(event.relatedTarget))close(false);});
+    var calendar={open:open,close:close,refresh:refresh};refresh();return calendar;
   }
-  global.IntMedDateTime={TIME_ZONE:TIME_ZONE,latin:latin,dayKey:dayKey,formatDate:formatDate,formatDateTime:formatDateTime,inputDate:inputDate,parsePersianDate:parsePersianDate,persianParts:persianParts,persianMonth:persianMonth,currentWeekKeys:currentWeekKeys,googleCalendarUrl:googleCalendarUrl,ics:ics,downloadIcs:downloadIcs,attachPersianDatePicker:attachPersianDatePicker};
+  global.IntMedDateTime={TIME_ZONE:TIME_ZONE,latin:latin,dayKey:dayKey,formatDate:formatDate,formatDateTime:formatDateTime,inputDate:inputDate,parsePersianDate:parsePersianDate,persianParts:persianParts,persianMonth:persianMonth,currentWeekKeys:currentWeekKeys,googleCalendarUrl:googleCalendarUrl,ics:ics,downloadIcs:downloadIcs,attachPersianDatePicker:attachPersianDatePicker,clockPicker:clockPicker};
 })(window);
