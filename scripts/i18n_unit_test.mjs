@@ -79,4 +79,30 @@ for(const match of html.matchAll(/>([^<>]+)</g)){const s=match[1].trim();if(/[\u
 for(const match of html.matchAll(/(?:placeholder|aria-label|title|alt)="([^"<>]+)"/g)){if(/[\u0620-\u064a\u066e-\u06d3]/.test(match[1]))staticStrings.push(match[1]);}
 i.setLanguage('en');const missing=[...new Set(staticStrings)].filter(s=>/[\u0620-\u064a\u066e-\u06d3]/.test(i.t(s)));
 assert.deepEqual(missing,[],'static UI translation gaps: '+JSON.stringify(missing));
+
+// Regression cases taken from actual synthetic dashboard/account/admin/library audit.
+for(const [fa,en] of [
+ ['۱۴۹ مبحث آموزشی در دسترس است.','149 study topics are available.'],
+ ['۰/۱۵ خوب','0/15 confident'],['۵۰۴ مورد پیدا شد.','504 items found.'],
+ ['نمایش ۴۸ مورد دیگر','Show 48 more items'],['0 پیش‌نویس نمایش داده می‌شود.','0 drafts shown.'],
+ ['۰ مشترک فعال با رضایت ثبت‌شده و ایمیل منطبق با حساب فعلی','0 active subscribers with recorded consent and an email matching their current account'],
+ ['۰ درست · ۰ نادرست · ۰ ناقص · ۰ در انتظار ارزیابی','0 correct · 0 incorrect · 0 partial · 0 awaiting assessment'],
+ ['۰ مبحث بازشده · ۰ ثانیه فعال · ۰ مطالعه‌شده · ۰ هایلایت · ۰ از ۰ پاسخ درست نخستین','0 topics opened · 0 active seconds · 0 completed · 0 highlights · 0 of 0 first answers correct'],
+ ['آزمون: 15 Dec 2026 · روزانه ۲۱۰ دقیقه','Exam: 15 Dec 2026 · 210 minutes daily'],
+ ['2026-11-29، ۰ ثانیه','2026-11-29, 0 seconds'],
+ ['علاقه‌مندی‌های من ۰','My favorites 0'],
+ ['رفتن به آسیب حاد کلیه (AKI)، یادداشت مبحث','Open Acute kidney injury (AKI), topic note'],
+ ['مثلاً: علی رضایی','Example: Alex Smith'],['پیامت رو اینجا بنویس...','Write your message here…'],
+ ['سلام، نام شخصی','Hello, نام شخصی'],['ارسال پیام به نام شخصی:','Send a message to نام شخصی:']
+])assert.equal(i.t(fa),en,fa);
+const privateName=element('span',{class:'admin-user-name'},'ورود');f.root.children[0].append(privateName);i.refresh();assert.equal(privateName.children[0].data,'ورود','personal names that match UI dictionary entries remain unchanged');
+const appSource=fs.readFileSync(new URL('../docs/js/intmed-app.js',import.meta.url),'utf8');
+const phaseStart=appSource.indexOf('var PHASES = ['),phaseEnd=appSource.indexOf('  // ---------------------------------------------------------------',phaseStart);
+const phaseScope=vm.runInNewContext(appSource.slice(phaseStart,phaseEnd)+';PHASES');
+for(const phase of phaseScope)for(const fa of [phase.badge,phase.title,phase.when,phase.goal,...phase.items.map(item=>item.text)])assert(!/[\u0600-\u06ff]/.test(i.t(fa)),'Untranslated built-in study strategy: '+fa);
+
+assert.equal(i.t('نشان‌کردن متن بالینی ناشناخته'),'Bookmark متن بالینی ناشناخته');
+assert.equal(i.t('بازکردن متن بالینی ناشناخته'),'Open متن بالینی ناشناخته');
+
+const namedGreeting=element('h2',{id:'studyGreeting'},'سلام، نام شخصی');f.root.children[0].append(namedGreeting);i.refresh();assert.equal(namedGreeting.children[0].data,'Hello, نام شخصی');i.setLanguage('fa');assert.equal(namedGreeting.children[0].data,'سلام، نام شخصی');assert.equal(privateName.children[0].data,'ورود');i.setLanguage('en');assert.equal(namedGreeting.children[0].data,'Hello, نام شخصی');
 console.log('IntMed i18n passed: static UI coverage, FA/EN round trips, dynamic nodes/attributes, select wire values, private inputs/notes, clinical opt-outs/audit, shared preference, role/depth/date patterns and observer stability.');
