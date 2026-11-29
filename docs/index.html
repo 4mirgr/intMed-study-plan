@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
-<link rel="stylesheet" href="intmed.css?v=b65a85f3219fbfe0">
+<link rel="stylesheet" href="intmed.css?v=8d983457263b1e2a">
 <link rel="stylesheet" href="content-review.css?v=71a4d7459c108de2">
 <link rel="stylesheet" href="pwa.css?v=fd05bfbc6b4b22fc">
 
@@ -160,7 +160,7 @@
         <span class="header-quick-actions" aria-label="دسترسی سریع">
           <span class="header-quick-user" id="userLabel" aria-label="کاربر فعلی"></span>
           <button type="button" class="header-icon-btn" id="accountQuickBtn" aria-label="پنل کاربری" title="پنل کاربری"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
-          <button type="button" class="header-icon-btn" id="tabBtnClassroom" aria-label="آموزش" title="آموزش" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c4-2 6-2 9 0 3-2 5-2 9 0v15c-4-2-6-2-9 0-3-2-5-2-9 0Z"/><path d="M12 5v15M6 9h3M15 9h3"/></svg></button>
+
           <button type="button" class="header-icon-btn" id="messagesQuickBtn" aria-label="پیام‌ها" title="پیام‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4Z"/><path d="M8 9h8M8 13h5"/></svg><span id="messagesBadge" class="quick-badge" role="status" aria-live="polite" hidden></span></button>
           <span class="conn num header-sync-status" id="connStatus" aria-live="polite" title="وضعیت اتصال و همگام‌سازی">در حال اتصال...</span>
         </span>
@@ -180,9 +180,11 @@
         <div class="progress-pct num" id="barPct">۰٪</div>
       </div>
       <div class="tabbar">
-        <button type="button" class="tab-btn" id="tabBtnDashboard">داشبورد</button>
+        <button type="button" class="tab-btn" id="tabBtnClassroom" aria-pressed="false"><svg class="tab-nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c4-2 6-2 9 0 3-2 5-2 9 0v15c-4-2-6-2-9 0-3-2-5-2-9 0Z"/><path d="M12 5v15M6 9h3M15 9h3"/></svg><span>آموزش</span></button>
         <button type="button" class="tab-btn active" id="tabBtnEducation">کتابخانه و کارگاه</button>
-        <button type="button" class="tab-btn" id="tabBtnLibrary">تصاویر و الگوریتم‌ها</button><button type="button" class="tab-btn" id="tabBtnManagement" hidden>مدیریت <span id="managementBadge" class="management-badge" hidden></span></button>
+        <button type="button" class="tab-btn" id="tabBtnLibrary">تصاویر و الگوریتم‌ها</button>
+        <button type="button" class="tab-btn" id="tabBtnDashboard">داشبورد</button>
+        <button type="button" class="tab-btn" id="tabBtnManagement" hidden>مدیریت <span id="managementBadge" class="management-badge" hidden></span></button>
       </div>
     </div>
   </header>
@@ -434,7 +436,7 @@
   <div class="tab-panel" id="tabPanelClassroom" aria-label="آموزش شخصی"><div id="classroomRoot"></div></div>
   <template id="learningProfileAssets"><link rel="stylesheet" href="learning-profile.css?v=b4148deeb93eebb1"><link data-module-script href="js/intmed-learning-profile.js?v=6f9bb83331e7468e"></template>
   <template id="languageAssets"><link data-module-script href="js/intmed-i18n.js?v=e81bdd93b2328449"></template>
-  <template id="classroomAssets"><link rel="stylesheet" href="intmed-classroom.css?v=2538b28176279e93"><link data-classroom-script href="js/intmed-classroom-plan.js?v=c5091331a1ed22db"><link data-classroom-script href="js/intmed-classroom-calendar.js?v=e075b775b8305612"><link data-classroom-script href="js/intmed-classroom.js?v=ef4a088cbbfe25c8"></template>
+  <template id="classroomAssets"><link rel="stylesheet" href="intmed-classroom.css?v=a26d7723023a1192"><link data-classroom-script href="js/intmed-classroom-plan.js?v=c5091331a1ed22db"><link data-classroom-script href="js/intmed-classroom-calendar.js?v=e075b775b8305612"><link data-classroom-script href="js/intmed-classroom.js?v=1ff18791c342858c"></template>
   <div class="tab-panel active" id="tabPanelEducation">
     <h2 class="section-title">کتابخانه و کارگاه</h2>
     <details class="education-guide">
@@ -466,5 +468,5 @@
 <script src="js/intmed-dashboard.js?v=7a27c6e8d7542457"></script>
 <script src="js/intmed-support.js?v=00ff7ed16170eee9"></script>
 <script src="js/intmed-motion.js?v=5185491e3eeace42"></script>
-<script src="js/intmed-app.js?v=32a76d7f5d64b8be"></script>
+<script src="js/intmed-app.js?v=b52b20404ffd9886"></script>
 <script src="js/intmed-pwa.js?v=824f130f71f1e9ce"></script>

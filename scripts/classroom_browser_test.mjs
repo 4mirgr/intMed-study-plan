@@ -45,7 +45,10 @@ async function noOverflow(label){assert(await page.evaluate(()=>document.documen
 try{
  await page.goto(base);await flush();
  assert(!requests.some(url=>/\/(?:intmed-classroom\.css|js\/intmed-classroom(?:-plan|-calendar)?\.js)(?:\?|$)/.test(url)),'Learning assets fetched before opening the panel');
- await header();const icon=page.locator('#tabBtnClassroom');assert(await icon.locator('svg').count());const box=await icon.boundingBox();assert(box&&box.width<=64&&box.height<=64,'Learning navigation should remain a small header icon');
+ await header();const icon=page.locator('#tabBtnClassroom');assert(await icon.locator('svg').count());assert.equal(await page.locator('.header-quick-actions #tabBtnClassroom').count(),0,'Learning must leave the upper quick controls');assert.equal(await page.locator('.tabbar > #tabBtnClassroom').count(),1);assert.deepEqual(await page.locator('.tabbar > button').evaluateAll(nodes=>nodes.map(n=>n.id)),['tabBtnClassroom','tabBtnEducation','tabBtnLibrary','tabBtnDashboard','tabBtnManagement'],'Learning first; dashboard immediately before management');
+ await page.evaluate(()=>document.getElementById('tabBtnManagement').hidden=false);
+ for(const width of [1440,390,320]){await page.setViewportSize({width,height:1000});await noOverflow('Five-tab menu '+width);assert((await page.locator('header.top').boundingBox()).height<340,'Expanded five-tab menu must stay compact');}
+ await page.evaluate(()=>document.getElementById('tabBtnManagement').hidden=true);await page.setViewportSize({width:390,height:844});
  for(const id of ['headerClock','connStatus'])assert.match(await page.locator('#'+id).evaluate(e=>getComputedStyle(e).fontFamily),/Vazirmatn/,'Header clock/status font');
  await page.screenshot({path:'/tmp/intmed-learning-topbar-mobile.png'});
  let downloads=0;page.on('download',()=>downloads++);await icon.click();await root.locator('.cr-hero').waitFor();
@@ -67,7 +70,26 @@ try{
  assert.equal(answerEntries.find(([,v])=>v.questionId==='q2')[1].selectedIndex,2);
  await root.locator('.cr-notes button').click();await flush();assert.equal(states[owner].itemState['classroom-note:'+course.id+':unit-1'].text,'یادداشت پیش‌نویس محفوظ');
  await root.locator('.cr-settings > summary').click();await page.locator('#classroomExamDate').fill('2026-12-16');await page.locator('#classroomDailyMinutes').fill('180');await page.locator('#classroomStartTime').fill('18:30');
+ for(const language of ['fa','en']){
+  await page.evaluate(lang=>window.IntMedI18n.setLanguage(lang),language);
+  assert.equal(await page.locator('#classroomExamDate').inputValue(),'2026-12-16','Language changes preserve unsaved date');
+  assert.equal(await page.locator('#classroomStartTime').inputValue(),'18:30','Language changes preserve unsaved time');
+  assert.match(await page.locator('#classroomExamDate-help').textContent(),language==='en'?/1405/:/۱۴۰۵/,'Full Jalali date includes its year');
+  assert.match(await page.locator('#classroomDailyMinutes-help').textContent(),language==='en'?/3 h/:/۳ ساعت/);
+  if(language==='en')assert(!/[\u0600-\u06ff]/.test(await root.locator('.cr-settings').innerText()),'Plan settings must be fully English');
+  for(const width of [1440,900,390,320]){
+   await page.setViewportSize({width,height:1000});
+   const geometry=await page.locator('.cr-settings-form input,.cr-settings-form button[type="submit"]').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {y:r.y,h:r.height,w:r.width,font:getComputedStyle(n).fontFamily}}));
+   assert.equal(geometry.length,4);assert(geometry.every(r=>Math.abs(r.h-48)<1&&/Vazirmatn/.test(r.font)),'Consistent control height/font '+JSON.stringify({width,language,geometry}));
+   if(width>=1100)assert(geometry.every(r=>Math.abs(r.y-geometry[0].y)<1),'Four controls aligned on desktop '+JSON.stringify(geometry));
+   else if(width>=681){assert(Math.abs(geometry[0].y-geometry[1].y)<1);assert(Math.abs(geometry[2].y-geometry[3].y)<1);}
+   await noOverflow('Plan settings '+language+' '+width);
+  }
+  await page.setViewportSize({width:1440,height:1000});await root.locator('.cr-settings').scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/intmed-plan-settings-'+language+'-desktop.png'});
+ }
+ await page.setViewportSize({width:390,height:844});
  await root.locator('.cr-settings-form button[type="submit"]').click();await page.waitForFunction(()=>document.getElementById('classroomStartTime').value==='18:30');await flush();
+ assert.equal(await root.locator('.cr-sync-retry:visible').count(),0,'Successful sync must not suggest retry');
  const saved=states[owner].itemState[courseKey];assert.equal(saved.examDate,'2026-12-16');assert.equal(saved.dailyMinutes,180);assert.equal(saved.startTime,'18:30');assert.equal(saved.planRevision,1);assert.equal(saved.days.length,17);assert.equal(saved.days.at(-1).date,'2026-12-15');
  assert.equal(JSON.stringify(states[owner].itemState[sessionKey]),originalSession,'Replanning/translation modified lesson source');assert.equal(states[owner].itemState['nephro-aki'].note,'یادداشت محفوظ');
  const google=new URL(await root.locator('.cr-calendar-link').getAttribute('href'));assert.equal(google.hostname,'calendar.google.com');assert.equal(google.searchParams.get('ctz'),'Asia/Tehran');assert.match(google.searchParams.get('dates'),/^20261129T150000Z\//);assert.equal(downloads,0);
@@ -82,5 +104,5 @@ try{
  await header();await page.locator('#languageToggleButton').click();await page.waitForFunction(()=>window.IntMedI18n.language()==='fa');await header();await page.locator('#tabBtnClassroom').click();await root.locator('.cr-hero').waitFor({state:'visible'});assert.match(await root.textContent(),/دوره آزمایشی/);
  await header();await page.locator('#tabBtnEducation').click();const gi=page.locator('.topic-item').filter({has:page.locator('[data-lc="gi-cirrhosis-mcq"]')});await gi.evaluate(e=>e.closest('.topic-cat').classList.add('open'));if(!await gi.evaluate(e=>e.classList.contains('open')))await gi.locator('.topic-open-btn').click();await gi.scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/intmed-learning-gi-controls-mobile.png'});await noOverflow('Library compact topic controls');
  assert.equal(JSON.stringify(states[other]),otherBefore,'Unrelated account changed');assert(writes>=4);assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);assert.deepEqual(audit,[],'Untranslated visible UI: '+JSON.stringify(audit));
- console.log('Learning browser passed: lazy assets, compact header, five bilingual questions and preserved choices, saved notes, replan/calendar export, dashboard links, profile controls, 320/390px layout and private source preservation.');
+ console.log('Learning browser passed: lazy assets, lower navigation, aligned bilingual plan fields/fonts, five bilingual questions and preserved choices, saved notes, replan/calendar export, dashboard links, profile controls, 320/390px layout and private source preservation.');
 }catch(error){console.error('Synthetic browser failure:',{url:page.url(),status:await page.locator('#connStatus').textContent(),unexpected,errors,apiRequests:requests.filter(url=>/supabase|api\.drgerami/.test(url)).slice(-8)});throw error;}finally{await browser.close();}
