@@ -1,0 +1,86 @@
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+
+// Entirely synthetic private fixtures: no resident's lessons, answers or timetable.
+const plannerWindow={};
+vm.runInNewContext(await fs.readFile(new URL('../docs/js/intmed-classroom-plan.js',import.meta.url),'utf8'),{window:plannerWindow});
+const units=Array.from({length:9},(_,i)=>({id:'unit-'+(i+1),sessionId:'unit-'+(i+1),title:'بخش آزمایشی '+(i+1),topicIds:['nephro-aki'],chapters:[i+1],objectives:['هدف ساختگی '+(i+1)],estimatedMinutes:180}));
+const planning={startDate:'2026-11-29',examDate:'2026-12-15',dailyMinutes:210,targetFirstPassDays:10,timeZone:'Asia/Tehran',units};
+const result=JSON.parse(JSON.stringify(plannerWindow.IntMedClassroomPlan.compute(planning)));
+const course={...planning,id:'fixture-course',title:'دوره آزمایشی',startTime:'09:00',days:result.days,updatedAt:'2026-11-29T06:00:00Z',planRevision:0,i18n:{en:{title:'Synthetic study course',units:units.map((u,i)=>({id:u.id,title:'Study unit '+(i+1),objectives:['Synthetic objective '+(i+1)]}))}}};
+const questions=Array.from({length:5},(_,i)=>({id:'q'+(i+1),stem:'سناریوی ساختگی '+(i+1),options:['الف','ب','ج','د'],correctIndex:i%4,explanation:'توضیح ساختگی '+(i+1),optionExplanations:['دلیل الف','دلیل ب','دلیل ج','دلیل د'],sourceIds:['source']}));
+const session={id:'unit-1',courseId:course.id,title:'درس آزمایشی',revision:1,reviewStatus:'draft',alignmentNote:'این متن فقط برای آزمایش رابط کاربری است.',review:[{id:'review',heading:'مرور ساختگی',paragraphs:['متن ساختگی بدون اطلاعات شخصی.'],sourceIds:['source']}],algorithms:[{id:'algorithm',title:'مسیر ساختگی',steps:['قدم اول'],sourceIds:['source']}],flashcards:[{id:'card',front:'پرسش ساختگی',back:'پاسخ ساختگی',sourceIds:['source']}],updates:[{id:'update',title:'خبر ساختگی',text:'متن ساختگی.',sourceIds:['source']}],sources:[{id:'source',title:'منبع ساختگی',url:'https://example.test/synthetic-source',status:'reference'}],mcq:questions,i18n:{en:{title:'Synthetic lesson',alignmentNote:'Synthetic interface test only.',review:[{id:'review',heading:'Synthetic review',paragraphs:['Synthetic text with no personal information.'],sourceIds:['source']}],algorithms:[{id:'algorithm',title:'Synthetic algorithm',steps:['First synthetic step'],sourceIds:['source']}],flashcards:[{id:'card',front:'Synthetic prompt',back:'Synthetic answer',sourceIds:['source']}],updates:[{id:'update',title:'Synthetic update',text:'Synthetic update text.',sourceIds:['source']}],sources:[{id:'source',title:'Synthetic reference',status:'reference'}],mcq:questions.map((q,i)=>({...q,stem:'Synthetic scenario '+(i+1),options:['Alpha','Bravo','Charlie','Delta'],explanation:'Synthetic explanation '+(i+1),optionExplanations:['Reason Alpha','Reason Bravo','Reason Charlie','Reason Delta']}))}}};
+const owner='11111111-1111-4111-8111-111111111111',other='22222222-2222-4222-8222-222222222222';
+const courseKey='classroom:course:'+course.id,sessionKey='classroom:session:'+course.id+':'+session.id;
+const states={[owner]:{itemState:{[courseKey]:course,[sessionKey]:session,'nephro-aki':{note:'یادداشت محفوظ'}},highlights:{},meta:{}},[other]:{itemState:{privateMarker:{text:'unrelated user'}},highlights:{},meta:{}}};
+const originalSession=JSON.stringify(session),otherBefore=JSON.stringify(states[other]);
+const {chromium}=createRequire(import.meta.url)('playwright'),exe=process.env.PLAYWRIGHT_EXECUTABLE_PATH;
+const browser=await chromium.launch({headless:true,...(exe?{executablePath:exe}:{})});
+const base=process.env.INTMED_BASE_URL||'http://127.0.0.1:8765';
+const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+await context.addInitScript(id=>localStorage.setItem('intmed_supabase_session',JSON.stringify({access_token:id,user:{id}})),owner);
+const requests=[],unexpected=[],errors=[];let writes=0;
+context.on('request',r=>requests.push(r.url()));
+await context.route(/https:\/\/(?:[^/]+\.supabase\.co|api\.drgerami-md\.ir)\//,async route=>{
+ const req=route.request(),url=new URL(req.url()),uid=(req.headers().authorization||'').replace('Bearer ','')||owner;
+ if(url.pathname==='/rest/v1/profiles'){const profile={id:uid,username:'synthetic',full_name:'کاربر ساختگی',role:'user',approved:true};return route.fulfill({json:url.searchParams.has('id')?profile:[profile]});}
+ if(url.pathname==='/rest/v1/study_state'){
+  if(req.method()==='PATCH'){const body=req.postDataJSON();states[uid]=body.state;writes++;return route.fulfill({json:[{user_id:uid,...body}]});}
+  return route.fulfill({json:[{user_id:uid,state:states[uid],updated_at:'2026-10-21T10:00:00Z'}]});
+ }
+ if(['/rest/v1/tickets','/rest/v1/intmed_conversations','/rest/v1/intmed_recovery_tickets'].includes(url.pathname))return route.fulfill({json:[]});
+ if(url.pathname==='/functions/v1/intmed-content-review')return route.fulfill({json:{items:[],counts:{}}});
+ if(url.pathname==='/functions/v1/intmed-study-event')return route.fulfill({json:{sent:true}});
+ if(url.pathname==='/functions/v1/intmed-telegram-bot')return route.fulfill({json:{ok:true}});
+ unexpected.push(url.pathname);return route.fulfill({status:500,json:{error:'Unexpected synthetic fixture request'}});
+});
+const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+await page.clock.setFixedTime(new Date('2026-11-29T07:00:00Z'));
+const root=page.locator('#classroomRoot');
+async function header(){if(await page.locator('#headerCollapseBtn').getAttribute('aria-expanded')==='false')await page.locator('#headerCollapseBtn').click();}
+async function flush(){await page.waitForFunction(()=>/آنلاین|Online/.test(document.getElementById('connStatus').textContent));await page.waitForTimeout(850);}
+async function noOverflow(label){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+' horizontal overflow');}
+try{
+ await page.goto(base);await flush();
+ assert(!requests.some(url=>/\/(?:intmed-classroom\.css|js\/intmed-classroom(?:-plan|-calendar)?\.js)(?:\?|$)/.test(url)),'Learning assets fetched before opening the panel');
+ await header();const icon=page.locator('#tabBtnClassroom');assert(await icon.locator('svg').count());const box=await icon.boundingBox();assert(box&&box.width<=64&&box.height<=64,'Learning navigation should remain a small header icon');
+ for(const id of ['headerClock','connStatus'])assert.match(await page.locator('#'+id).evaluate(e=>getComputedStyle(e).fontFamily),/Vazirmatn/,'Header clock/status font');
+ await page.screenshot({path:'/tmp/intmed-learning-topbar-mobile.png'});
+ let downloads=0;page.on('download',()=>downloads++);await icon.click();await root.locator('.cr-hero').waitFor();
+ assert.equal(await root.locator('.cr-day').count(),16);assert.match(await root.textContent(),/دوره آزمایشی/);assert.equal(downloads,0);
+ await root.locator('.cr-section-button').nth(2).click();assert.equal(await root.locator('.cr-question').count(),5);assert.equal(await root.locator('.cr-feedback').count(),0);
+ await root.locator('.cr-question').nth(0).locator('input[value="0"]').check();await root.locator('.cr-question').nth(0).locator('button').click();
+ await root.locator('.cr-question').nth(1).locator('input[value="2"]').check();
+ assert.equal(await root.locator('.cr-question').nth(0).locator('input').first().isDisabled(),true);assert.equal(await root.locator('.cr-feedback').count(),1);
+ await root.locator('[data-classroom-note]').fill('یادداشت پیش‌نویس محفوظ');
+ await header();await page.locator('#languageToggleButton').click();await page.waitForFunction(()=>window.IntMedI18n?.language()==='en');
+ assert.equal(await root.getAttribute('dir'),'ltr');assert.match(await root.locator('.cr-question-stem').first().textContent(),/Synthetic scenario 1/);
+ assert.equal(await root.locator('.cr-question').nth(0).locator('input[value="0"]').isChecked(),true);assert.equal(await root.locator('.cr-question').nth(0).locator('input').first().isDisabled(),true);
+ assert.equal(await root.locator('.cr-question').nth(1).locator('input[value="2"]').isChecked(),true,'Unsubmitted choice lost during language switch');
+ assert.equal(await root.locator('[data-classroom-note]').inputValue(),'یادداشت پیش‌نویس محفوظ');
+ assert(!/[\u0600-\u06ff]/.test(await root.locator('.cr-section-nav').textContent()),'Persian section controls in English mode');
+ const audit=await page.evaluate(()=>window.IntMedI18n.audit());
+ await root.locator('.cr-question').nth(1).locator('button').click();await flush();
+ const answerEntries=Object.entries(states[owner].itemState).filter(([key])=>key.startsWith('classroom-answer:'));assert.equal(answerEntries.length,2);
+ assert.equal(answerEntries.find(([,v])=>v.questionId==='q2')[1].selectedIndex,2);
+ await root.locator('.cr-notes button').click();await flush();assert.equal(states[owner].itemState['classroom-note:'+course.id+':unit-1'].text,'یادداشت پیش‌نویس محفوظ');
+ await root.locator('.cr-settings > summary').click();await page.locator('#classroomExamDate').fill('2026-12-16');await page.locator('#classroomDailyMinutes').fill('180');await page.locator('#classroomStartTime').fill('18:30');
+ await root.locator('.cr-settings-form button[type="submit"]').click();await page.waitForFunction(()=>document.getElementById('classroomStartTime').value==='18:30');await flush();
+ const saved=states[owner].itemState[courseKey];assert.equal(saved.examDate,'2026-12-16');assert.equal(saved.dailyMinutes,180);assert.equal(saved.startTime,'18:30');assert.equal(saved.planRevision,1);assert.equal(saved.days.length,17);assert.equal(saved.days.at(-1).date,'2026-12-15');
+ assert.equal(JSON.stringify(states[owner].itemState[sessionKey]),originalSession,'Replanning/translation modified lesson source');assert.equal(states[owner].itemState['nephro-aki'].note,'یادداشت محفوظ');
+ const google=new URL(await root.locator('.cr-calendar-link').getAttribute('href'));assert.equal(google.hostname,'calendar.google.com');assert.equal(google.searchParams.get('ctz'),'Asia/Tehran');assert.match(google.searchParams.get('dates'),/^20261129T150000Z\//);assert.equal(downloads,0);
+ const downloadPromise=page.waitForEvent('download');await root.locator('.cr-calendar-actions button').click();const download=await downloadPromise;assert.match(download.suggestedFilename(),/^intmed-.*\.ics$/);const content=await fs.readFile(await download.path(),'utf8');assert.equal((content.match(/BEGIN:VEVENT/g)||[]).length,17);assert.match(content,/DTSTART:20261129T150000Z/);assert(!content.includes('یادداشت پیش‌نویس محفوظ'));assert(!content.includes('Synthetic scenario'));assert(!content.includes(owner));assert.equal(downloads,1);
+ for(const width of [320,390]){await page.setViewportSize({width,height:844});await noOverflow('Learning '+width);}
+ await header();await page.locator('#tabBtnDashboard').click();await page.locator('#classroomDashboardPlans').waitFor();assert.match(await page.locator('#classroomDashboardPlans').textContent(),/Synthetic study course/);
+ await page.locator('#classroomDashboardPlans .secondary-action').first().click();await root.locator('.cr-hero').waitFor({state:'visible'});
+ await header();await page.locator('#tabBtnDashboard').click();await page.locator('#classroomDashboardPlans .profile-save-btn').click();assert.equal(await root.locator('.cr-settings').getAttribute('open'),'');
+ await header();await page.locator('#accountQuickBtn').click();await page.locator('#learningProfession').waitFor({state:'visible'});assert.equal(await page.locator('#learningResidentYear option').count(),5);assert.equal(await page.locator('#learningProfession option[value="nurse"]').count(),1);
+ await page.locator('#learningProfession').selectOption('other');assert.equal(await page.locator('#learningField').getAttribute('required'),'');assert.equal(await page.locator('#learningKnowledgeLevel').getAttribute('max'),'6');
+ for(const width of [320,390]){await page.setViewportSize({width,height:844});await noOverflow('Profile '+width);}
+ await header();await page.locator('#languageToggleButton').click();await page.waitForFunction(()=>window.IntMedI18n.language()==='fa');await header();await page.locator('#tabBtnClassroom').click();await root.locator('.cr-hero').waitFor({state:'visible'});assert.match(await root.textContent(),/دوره آزمایشی/);
+ await header();await page.locator('#tabBtnEducation').click();const gi=page.locator('.topic-item').filter({has:page.locator('[data-lc="gi-cirrhosis-mcq"]')});await gi.evaluate(e=>e.closest('.topic-cat').classList.add('open'));if(!await gi.evaluate(e=>e.classList.contains('open')))await gi.locator('.topic-open-btn').click();await gi.scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/intmed-learning-gi-controls-mobile.png'});await noOverflow('Library compact topic controls');
+ assert.equal(JSON.stringify(states[other]),otherBefore,'Unrelated account changed');assert(writes>=4);assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);assert.deepEqual(audit,[],'Untranslated visible UI: '+JSON.stringify(audit));
+ console.log('Learning browser passed: lazy assets, compact header, five bilingual questions and preserved choices, saved notes, replan/calendar export, dashboard links, profile controls, 320/390px layout and private source preservation.');
+}catch(error){console.error('Synthetic browser failure:',{url:page.url(),status:await page.locator('#connStatus').textContent(),unexpected,errors,apiRequests:requests.filter(url=>/supabase|api\.drgerami/.test(url)).slice(-8)});throw error;}finally{await browser.close();}

@@ -1,0 +1,24 @@
+{
+  "kind": "generated-ui-icons",
+  "created": "2026-11-29",
+  "tool": "image_gen",
+  "layout": {
+    "columns": 5,
+    "rows": 2
+  },
+  "symbols": [
+    "lesson",
+    "flashcards",
+    "quiz",
+    "clinical-algorithms",
+    "images",
+    "tables",
+    "favorite",
+    "tags",
+    "study-status",
+    "expand"
+  ],
+  "sha256": "b9289cbf0510618881c4a3b19e17c0b6c137efc60e4260d5fa08f5efafca88fc",
+  "bytes": 27534,
+  "notes": "Decorative UI symbols, not clinical source images. The original generated PNG is retained outside the public repository."
+}

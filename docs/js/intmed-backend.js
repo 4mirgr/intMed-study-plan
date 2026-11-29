@@ -447,7 +447,8 @@
     Object.keys(after.itemState||{}).forEach(function(key){
       var latest=(remote.itemState||{})[key],next=after.itemState[key],prior=(before.itemState||{})[key];
       if(!latest||!next||equal(prior,next))return;
-      if(key.indexOf("exam-answer:")===0&&latest.answeredAt&&next.answeredAt&&latest.answeredAt<=next.answeredAt)result.itemState[key]=latest;
+      if((key.indexOf("exam-answer:")===0||key.indexOf("classroom-answer:")===0)&&latest.answeredAt&&next.answeredAt&&latest.answeredAt<=next.answeredAt)result.itemState[key]=latest;
+      if(key.indexOf("classroom-note:")===0&&latest.updatedAt&&next.updatedAt&&latest.updatedAt>next.updatedAt)result.itemState[key]=latest;
       if(key.indexOf("exam-grade:")===0&&latest.gradedAt&&next.gradedAt&&latest.gradedAt<=next.gradedAt)result.itemState[key]=latest;
       if(key.indexOf("exam-draft:")===0&&latest.updatedAt&&next.updatedAt&&latest.updatedAt>next.updatedAt)result.itemState[key]=latest;
     });

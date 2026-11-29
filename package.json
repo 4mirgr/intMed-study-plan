@@ -8,8 +8,9 @@
     "test:browser": "node scripts/browser_smoke.mjs",
     "test:browser:auth": "node scripts/auth_browser_test.mjs && node scripts/login_resume_browser_test.mjs && node scripts/registration_browser_test.mjs && node scripts/delete_user_browser_test.mjs && node scripts/recovery_browser_test.mjs && node scripts/recovery_support_browser_test.mjs && node scripts/auth_route_browser_test.mjs && node scripts/pwa_login_diagnostics_browser_test.mjs",
     "test:browser:content": "node scripts/browser_smoke.mjs && node scripts/heme_content_browser_test.mjs && node scripts/library_browser_test.mjs && node scripts/content_loading_browser_test.mjs && node scripts/pdf_ecg_browser_test.mjs && node scripts/content_review_browser_test.mjs",
-    "test:browser:workspace": "node scripts/favorites_browser_test.mjs && node scripts/dashboard_browser_test.mjs && node scripts/annotations_theme_browser_test.mjs && node scripts/study_workspace_browser_test.mjs",
-    "test:browser:all": "npm run test:browser:auth && npm run test:browser:content && npm run test:browser:workspace"
+    "test:browser:workspace": "node scripts/favorites_browser_test.mjs && node scripts/dashboard_browser_test.mjs && node scripts/annotations_theme_browser_test.mjs && node scripts/study_workspace_browser_test.mjs && node scripts/classroom_browser_test.mjs",
+    "test:browser:all": "npm run test:browser:auth && npm run test:browser:content && npm run test:browser:workspace",
+    "test:classroom": "node scripts/classroom_plan_test.mjs && node scripts/classroom_calendar_test.mjs && node scripts/classroom_unit_test.mjs && node scripts/i18n_unit_test.mjs && node scripts/learning_profile_test.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.10",

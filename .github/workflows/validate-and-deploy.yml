@@ -46,6 +46,9 @@ jobs:
       - run: node scripts/pwa_test.mjs
       - run: node scripts/backend_state_test.mjs
       - run: node scripts/exams_unit_test.mjs
+      - run: npm run test:classroom
+      - run: node scripts/learning_profile_sql_test.mjs
+      - run: node scripts/learning_profile_test.mjs --browser
       - run: node scripts/security_hardening_test.mjs
       - run: node scripts/internal_trigger_permissions_test.mjs
       - run: python3 scripts/build_services_setup.py --check

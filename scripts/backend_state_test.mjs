@@ -55,4 +55,15 @@ assert.equal(remote.state.itemState['exam-answer:attempt-one:q1'].correct,true);
 assert.ok(remote.state.itemState['exam-close:attempt-one']);assert.ok(remote.state.itemState['exam-attempt:attempt-two']);
 console.log('Exam CAS regression passed: first answer, parallel questions/attempts and reset history survive stale-device saves.');
 
+state.users[owner].itemState['classroom-answer:lesson-attempt:q1']={selectedIndex:2,correct:false,answeredAt:'2026-11-29T10:00:02Z'};
+remote.state.itemState['classroom-answer:lesson-attempt:q1']={selectedIndex:0,correct:true,answeredAt:'2026-11-29T10:00:01Z'};
+state.users[owner].itemState['classroom-note:course:day1']={text:'older local note',updatedAt:'2026-11-29T10:00:00Z'};
+remote.state.itemState['classroom-note:course:day1']={text:'newer device note',updatedAt:'2026-11-29T10:00:03Z'};
+remote.state.itemState['classroom:session:course:day2']={revision:1,title:'New private lesson from another client'};
+await window.IntMedBackend.saveLegacyState(state);
+assert.equal(remote.state.itemState['classroom-answer:lesson-attempt:q1'].selectedIndex,0);
+assert.equal(remote.state.itemState['classroom-note:course:day1'].text,'newer device note');
+assert.equal(remote.state.itemState['classroom:session:course:day2'].revision,1);
+console.log('Classroom CAS preserves first answers, newer notes and independently delivered private lessons.');
+
 missingState=true;vm.runInContext(fs.readFileSync(new URL('../docs/js/intmed-backend.js',import.meta.url),'utf8'),context);const freshState=await window.IntMedBackend.loadLegacyState();freshState.users[owner].itemState['exam-answer:first:q1']={attemptId:'first',questionId:'q1',selectedIndex:1,correct:true,answeredAt:'2026-10-21T12:30:00Z'};freshState.users[owner].itemState['activity:cardio-ecg:2026-10-21']={opens:1,seconds:10,types:{mcq:1}};await window.IntMedBackend.saveLegacyState(freshState);assert.equal(remote.state.itemState['exam-answer:first:q1'].correct,true);assert.equal(remote.state.itemState['activity:cardio-ecg:2026-10-21'].opens,1);console.log('Fresh-account state creation preserves the first exam/activity without an existing study row.');

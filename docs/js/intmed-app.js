@@ -1,7 +1,22 @@
 (function(){
   "use strict";
 
+  function language(){return window.IntMedI18n?window.IntMedI18n.language():document.documentElement.lang==='en'?'en':'fa';}
+  function tr(value){return window.IntMedI18n?window.IntMedI18n.t(value):value;}
+  var languageLoading=null;
+  function loadLanguage(){
+    if(window.IntMedI18n)return Promise.resolve(window.IntMedI18n);
+    if(languageLoading)return languageLoading;
+    var source=document.getElementById('languageAssets').content.querySelector('link').getAttribute('href');
+    languageLoading=classroomAsset('script',source,'language').then(function(){return window.IntMedI18n;}).finally(function(){languageLoading=null;});return languageLoading;
+  }
+  function languageButtons(){['languageToggleButton','loginLanguageToggle'].forEach(function(id){var button=document.getElementById(id);if(button){button.textContent=language()==='en'?'FA':'EN';button.setAttribute('aria-label',language()==='en'?'Switch to Persian':'Switch to English');button.title=button.getAttribute('aria-label');}});}
+  ['languageToggleButton','loginLanguageToggle'].forEach(function(id){var button=document.getElementById(id);if(button)button.addEventListener('click',function(){button.disabled=true;loadLanguage().then(function(engine){engine.setLanguage(engine.language()==='en'?'fa':'en');languageButtons();}).catch(function(){button.title='Language loading failed. Please retry.';}).finally(function(){button.disabled=false;});});});
+  window.addEventListener('intmed-languagechange',function(){languageButtons();updateHeaderClock();if(window.IntMedDashboard)renderStudyDashboard();});
+  loadLanguage().then(function(){languageButtons();updateHeaderClock();if(window.IntMedDashboard)renderStudyDashboard();}).catch(function(){});
+
   function faDigits(n){
+    if(language()==='en')return String(n);
     var map=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
     return String(n).replace(/[0-9]/g,function(d){ return map[d]; });
   }
@@ -16,6 +31,7 @@
     if(!el) return;
     try{
       var now = new Date();
+      if(language()==='en'){el.textContent=new Intl.DateTimeFormat('en-GB',{weekday:'long',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tehran'}).format(now)+' · Tehran';return;}
       var weekday = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {weekday:"long",timeZone:"Asia/Tehran"}).format(now);
       var dateStr = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {year:"numeric", month:"long", day:"numeric",timeZone:"Asia/Tehran"}).format(now);
       var timeStr = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {hour:"2-digit", minute:"2-digit",timeZone:"Asia/Tehran"}).format(now);
@@ -336,6 +352,7 @@
       pill.type = "button";
       pill.className = "topic-pill st-نامشخص";
       pill.textContent = "نامشخص";
+      pill.title="وضعیت مطالعه: نامشخص";pill.setAttribute("aria-label",pill.title);
       pill.addEventListener("click", function(e){
         e.stopPropagation();
         var current = topicEls[sub.id].status || "نامشخص";
@@ -344,6 +361,7 @@
         topicEls[sub.id].status = next;
         pill.className = "topic-pill st-" + next;
         pill.textContent = next;
+        pill.title="وضعیت مطالعه: "+next;pill.setAttribute("aria-label",pill.title);
         writeTopicState(sub.id, {status: next, note: note.value});
         updateCatStat(cat);renderStudyDashboard();
       });
@@ -360,6 +378,7 @@
       favorite.innerHTML=HEART_ICON;
       favorite.setAttribute("aria-label","افزودن «"+sub.label+"» به علاقه‌مندی‌ها");
       favorite.setAttribute("aria-pressed","false");
+      favorite.title="علاقه‌مندی";
       favorite.addEventListener("click",function(e){
         e.stopPropagation();
         var key="favorite:"+sub.id;
@@ -405,12 +424,15 @@
         var b = document.createElement("button");
         b.type = "button";
         b.className = "learn-btn";
+        b.dataset.learnKind=lt.key;
+        b.title=lt.label;
+        b.setAttribute("aria-label",lt.label);
         var personalNotesIcon = lt.key === "highlights"
           ? '<svg class="learn-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 15 9-9 5 5-9 9H4Z"/><path d="m11 8 5 5M3 21h18"/></svg>'
           : lt.key === "notes"
           ? '<svg class="learn-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 12h6M9 16h4"/></svg>'
           : '';
-        b.innerHTML = personalNotesIcon + '<span class="learn-btn-label">' + lt.label + '</span><span class="cnt" data-lc="'+sub.id+'-'+lt.key+'"></span>';
+        b.innerHTML = (lt.personal?personalNotesIcon:'<span class="learning-symbol symbol-'+lt.key+'" aria-hidden="true"></span>') + '<span class="learn-btn-label">' + lt.label + '</span><span class="cnt" data-lc="'+sub.id+'-'+lt.key+'"></span>';
         if(lt.personal) b.setAttribute("aria-label", "نمایش "+lt.label+" در این مبحث");
         b.addEventListener("click", function(e){
           e.stopPropagation();
@@ -540,6 +562,7 @@
       return;
     }
     t.contentBadge.textContent = has ? "حاوی مطلب" : "ناقص";
+    t.contentBadge.title=t.contentBadge.textContent;
     t.contentBadge.className = "content-badge " + (has ? "has" : "empty");
   }
 
@@ -870,10 +893,13 @@
         t.status = status;
         t.pill.className = "topic-pill st-" + status;
         t.pill.textContent = status;
+        t.pill.title="وضعیت مطالعه: "+status;t.pill.setAttribute("aria-label",t.pill.title);
         if(document.activeElement !== t.note) t.note.value = data.note || "";
       }
     }
     TOPICS.forEach(updateCatStat);
+    if(window.IntMedClassroom)window.IntMedClassroom.render();
+    if(window.IntMedLearningProfile)window.IntMedLearningProfile.render();
     currentOverride = (bucket.meta && bucket.meta.currentPhaseOverride) || null;
     refreshAll();
     allTopicIds.forEach(function(tid){
@@ -1208,7 +1234,7 @@
       PROFILE_FIELDS.forEach(function(f){var input=document.getElementById("profileInput-"+f.key);if(input && f.key!=="email")p[f.key]=input.value.trim();});
       if(!p.fullName){profileSavedNote.textContent="نام و نام خانوادگی را وارد کنید.";return;}
       var lists=window.IntMedRegistration;
-      if(lists && ((p.province && !lists.provinces.includes(p.province)) || (p.specialty && !lists.specialties.includes(p.specialty)))){profileSavedNote.textContent="رشته و استان را از فهرست انتخاب کنید.";return;}
+      if(lists&&p.degree){var education=lists.validEducation(p.degree,p.specialty,p.province,{allowLegacyResident:true});if(!education.valid){profileSavedNote.textContent=education.errors[0];return;}p.degree=education.degree;p.specialty=education.specialty;}
       profileSaveBtn.disabled=true;profileSavedNote.textContent="در حال ذخیره…";
       waitForPendingWrites().then(function(){return window.IntMedBackend.updateProfile(p);}).then(function(){
         // Same UUID, separate profile PATCH: never replace study_state/highlights.
@@ -1435,7 +1461,7 @@
         var lists=window.IntMedRegistration;
         if(!p.fullName){note.textContent="نام و نام خانوادگی الزامی است.";return;}
         if(!/^[a-z0-9_.-]{3,64}$/.test(username)){note.textContent="نام کاربری نامعتبر است.";return;}
-        if(lists&&((p.province&&!lists.provinces.includes(p.province))||(p.specialty&&!lists.specialties.includes(p.specialty)))){note.textContent="رشته و استان را از فهرست انتخاب کنید.";return;}
+        if(lists&&p.degree){var education=lists.validEducation(p.degree,p.specialty,p.province,{allowLegacyResident:true});if(!education.valid){note.textContent=education.errors[0];return;}p.degree=education.degree;p.specialty=education.specialty;}
         var emailInput=document.getElementById("adminEdit-"+id+"-email");if(emailInput&&!emailInput.reportValidity())return;
         btn.disabled=true;note.textContent="در حال ذخیره…";
         window.IntMedBackend.adminUpdateUser(id,p,username,p.email).then(function(result){
@@ -2706,10 +2732,40 @@
   var tabBtnEducation = document.getElementById("tabBtnEducation");
   var tabPanelDashboard = document.getElementById("tabPanelDashboard");
   var tabPanelEducation = document.getElementById("tabPanelEducation");
+  var classroomLoading=null,classroomLoaded=false,classroomInitialized=false;
+  function classroomAsset(kind,path,group){
+    return new Promise(function(resolve,reject){
+      var node=document.createElement(kind),timer=setTimeout(function(){node.remove();reject(new Error('classroom_timeout'));},12000);
+      node.dataset.classroomAsset=group||'classroom';
+      if(kind==='link'){node.rel='stylesheet';node.href=path;}else{node.src=path;node.async=false;}
+      node.onload=function(){clearTimeout(timer);resolve();};node.onerror=function(){clearTimeout(timer);node.remove();reject(new Error('classroom_asset'));};document.head.appendChild(node);
+    });
+  }
+  function loadClassroom(){
+    if(classroomLoaded)return Promise.resolve();if(classroomLoading)return classroomLoading;
+    var template=document.getElementById('classroomAssets').content,css=template.querySelector('link[rel="stylesheet"]').getAttribute('href'),scripts=Array.from(template.querySelectorAll('[data-classroom-script]')).map(function(node){return node.getAttribute('href');});
+    classroomLoading=Promise.all([classroomAsset('link',css),scripts.reduce(function(chain,path){return chain.then(function(){return classroomAsset('script',path);});},Promise.resolve())]).then(function(){classroomLoaded=true;}).catch(function(error){document.querySelectorAll('[data-classroom-asset="classroom"]').forEach(function(node){node.remove();});throw error;}).finally(function(){classroomLoading=null;});return classroomLoading;
+  }
+  function showClassroom(){
+    var host=document.getElementById('classroomRoot');if(!classroomLoaded)host.textContent='در حال آماده‌کردن آموزش…';
+    return loadClassroom().then(function(){
+      if(!classroomInitialized){window.IntMedClassroom.init({state:function(){return STATE;},user:function(){return CURRENT_USER_ID;},ready:function(){return stateLoaded;},save:function(key,value){myBucket().itemState[key]=value;scheduleFlush(400);},flush:function(){doFlush();return waitForPendingWrites();},wait:waitForPendingWrites,topics:function(){return topicEls;},goto:goToTopic,openIntake:function(){if(myBucket().backendRole==='admin'){setTab('management');var review=document.getElementById('contentReviewPanel');if(review){review.open=true;review.scrollIntoView({block:'start'});}}}});classroomInitialized=true;}
+      if(document.getElementById('tabPanelClassroom').classList.contains('active'))window.IntMedClassroom.show();
+    }).catch(function(){if(!document.getElementById('tabPanelClassroom').classList.contains('active'))return;host.replaceChildren();var message=document.createElement('p');message.textContent='بارگیری آموزش کامل نشد؛ اطلاعات قبلی شما محفوظ است.';var retry=document.createElement('button');retry.type='button';retry.className='secondary-action';retry.textContent='تلاش دوباره';retry.addEventListener('click',showClassroom);host.append(message,retry);});
+  }
+  var learningProfileLoading=null,learningProfileInitialized=false;
+  function showLearningProfile(){
+    if(learningProfileInitialized){window.IntMedLearningProfile.render();return Promise.resolve();}
+    if(learningProfileLoading)return learningProfileLoading;
+    var template=document.getElementById('learningProfileAssets').content;
+    learningProfileLoading=Promise.all([classroomAsset('link',template.querySelector('link[rel="stylesheet"]').getAttribute('href'),'learning-profile'),classroomAsset('script',template.querySelector('[data-module-script]').getAttribute('href'),'learning-profile')]).then(function(){
+      window.IntMedLearningProfile.init({state:function(){return STATE;},user:function(){return CURRENT_USER_ID;},ready:function(){return stateLoaded;},save:function(key,value){myBucket().itemState[key]=value;scheduleFlush(400);},flush:function(){doFlush();return waitForPendingWrites();},wait:waitForPendingWrites});learningProfileInitialized=true;window.IntMedLearningProfile.render();
+    }).catch(function(){document.getElementById('learningProfileRoot').textContent=language()==='en'?'Learning preferences could not load. Reopen your account to retry.':'تنظیمات آموزش بارگیری نشد؛ پنل کاربری را دوباره باز کنید.';}).finally(function(){learningProfileLoading=null;});return learningProfileLoading;
+  }
   function setTab(name){
     if(name==='management' && (usesPrivateBackend()?myBucket().backendRole!=='admin':CURRENT_USER_ID!=='amir'))name='dashboard';
     if(name!=='education' && window.IntMedDashboard)window.IntMedDashboard.stop();
-    ['dashboard','education','library','account','messages','management'].forEach(function(key){
+    ['dashboard','education','classroom','library','account','messages','management'].forEach(function(key){
       var suffix=key[0].toUpperCase()+key.slice(1),button=document.getElementById('tabBtn'+suffix),panel=document.getElementById('tabPanel'+suffix);
       if(button){button.classList.toggle('active',key===name);button.setAttribute('aria-pressed',String(key===name));}
       if(panel)panel.classList.toggle('active',key===name);
@@ -2718,6 +2774,8 @@
     if(accountQuickState){accountQuickState.classList.toggle('active',name==='account');accountQuickState.setAttribute('aria-pressed',String(name==='account'));}
     if(messagesQuickState){messagesQuickState.classList.toggle('active',name==='messages'||(name==='management'&&adminTicketsPanel&&adminTicketsPanel.style.display!=='none'));messagesQuickState.setAttribute('aria-pressed',String(name==='messages'));}
     if(name==='dashboard')renderStudyDashboard();
+    if(name==='classroom')showClassroom();
+    if(name==='account')showLearningProfile();
     if(name==='library'&&window.IntMedLibrary)window.IntMedLibrary.show().catch(function(){});
     if(name==='account'){
       renderUserPanel();
@@ -2750,6 +2808,7 @@
   }
   tabBtnDashboard.addEventListener("click", function(){ setTab("dashboard"); });
   tabBtnEducation.addEventListener("click", function(){ setTab("education"); });
+  document.getElementById('tabBtnClassroom').addEventListener('click',function(){setTab('classroom');});
   document.getElementById('tabBtnLibrary').addEventListener('click',function(){setTab('library');});
   var accountQuick=document.getElementById('accountQuickBtn'),messagesQuick=document.getElementById('messagesQuickBtn');
   if(accountQuick)accountQuick.addEventListener('click',function(){setTab('account');});
@@ -2780,7 +2839,7 @@
   }});
   if(window.IntMedDashboard)window.IntMedDashboard.init({
     state:function(){return STATE;},user:function(){return CURRENT_USER_ID;},topics:function(){return topicEls;},
-    ready:function(){return stateLoaded;},goto:goToTopic,annotation:openAnnotation,phases:function(){return PHASES;},save:function(key,value){myBucket().itemState[key]=value;scheduleFlush(400);},
+    ready:function(){return stateLoaded;},goto:goToTopic,annotation:openAnnotation,phases:function(){return PHASES;},save:function(key,value){myBucket().itemState[key]=value;scheduleFlush(400);},openClassroom:function(options){setTab('classroom');return showClassroom().then(function(){if(window.IntMedClassroom.open)window.IntMedClassroom.open(options||{});});},
     flush:doFlush,wait:waitForPendingWrites
   });
   if(window.IntMedExams)window.IntMedExams.init({state:function(){return STATE;},user:function(){return CURRENT_USER_ID;},topics:function(){return topicEls;},ready:function(){return stateLoaded;},save:function(key,value){myBucket().itemState[key]=value;scheduleFlush(400);},flush:doFlush,load:ensureTopicLoaded,dashboard:renderStudyDashboard,open:function(id,type){goToTopic(id);return ensureTopicLoaded(id,type).then(function(){var t=topicEls[id];t.openType=type;Object.keys(t.learnBtns).forEach(function(key){t.learnBtns[key].classList.toggle("active",key===type);});t.learnPanel.classList.add("open");renderLearnPanel(id,type);window.IntMedDashboard.open(id,type);}).catch(function(){document.getElementById("examReportStatus").textContent="بارگذاری آزمون انجام نشد؛ دوباره تلاش کنید.";});},refresh:function(id,type){var t=topicEls[id];if(t&&t.openType===type)renderLearnPanel(id,type);}});

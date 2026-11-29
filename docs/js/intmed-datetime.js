@@ -2,9 +2,11 @@
   'use strict';
   var TIME_ZONE='Asia/Tehran';
   var DAY=86400000;
+  function english(){return global.IntMedI18n?global.IntMedI18n.language()==='en':global.document&&global.document.documentElement.lang==='en';}
+  function displayLocale(){return english()?'en-GB':'fa-IR-u-ca-persian';}
   function latin(value){return String(value==null?'':value).replace(/[۰-۹]/g,function(d){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d));}).replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));});}
-  function fa(value){return new Intl.NumberFormat('fa-IR',{useGrouping:false}).format(Number(value));}
-  function faText(value){return String(value).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[Number(d)];});}
+  function fa(value){return new Intl.NumberFormat(english()?'en-GB':'fa-IR',{useGrouping:false}).format(Number(value));}
+  function faText(value){if(english())return String(value);return String(value).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[Number(d)];});}
   function parts(date,calendar){
     var values={};
     new Intl.DateTimeFormat('en-CA-u-ca-'+(calendar||'gregory'),{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).forEach(function(part){if(part.type!=='literal')values[part.type]=Number(part.value);});
@@ -17,11 +19,11 @@
   function formatDate(value,options){
     if(!value)return '';
     var d=/^\d{4}-\d{2}-\d{2}$/.test(String(value))?new Date(String(value)+'T12:00:00Z'):new Date(value);
-    return new Intl.DateTimeFormat('fa-IR-u-ca-persian',Object.assign({timeZone:TIME_ZONE,year:'numeric',month:'long',day:'numeric'},options||{})).format(d);
+    return new Intl.DateTimeFormat(displayLocale(),Object.assign({timeZone:TIME_ZONE,year:'numeric',month:'long',day:'numeric'},options||{})).format(d);
   }
   function formatDateTime(value){
     if(!value)return '';
-    return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:TIME_ZONE,year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(value));
+    return new Intl.DateTimeFormat(displayLocale(),{timeZone:TIME_ZONE,year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(value));
   }
   function inputDate(value){
     if(!value)return '';

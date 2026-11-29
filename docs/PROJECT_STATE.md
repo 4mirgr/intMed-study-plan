@@ -1,3 +1,7 @@
+## Classroom and English UI checkpoint — 2026-11-29
+
+Private Classroom now has a compact header entry, dashboard plan management, an exam-date/daily-budget calculator, frozen practice rounds, explicit Google Calendar links and phone .ics export. Personal learning preferences support Nurse, resident years1–4, required named Other field and depth1–6 without changing account authorization. Authored lessons require complete FA/EN display overlays; the new shared-language engine covers static UI and taxonomy and audits unknown dynamic/clinical strings. Legacy clinical prose is preserved and is not claimed fully translated. See CLASSROOM_AND_LANGUAGE.md. No public clinical approval is automated. Native education SQL needs its guarded PostgreSQL test before application; Google provider setup remains an external configuration step on the website.
+
 # IntMed project state
 
 This is the short, canonical handoff. Update it in the same commit when a decision, production

@@ -9,11 +9,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
-<link rel="stylesheet" href="intmed.css?v=be8b572f64388278">
+<link rel="stylesheet" href="intmed.css?v=b65a85f3219fbfe0">
 <link rel="stylesheet" href="content-review.css?v=71a4d7459c108de2">
 <link rel="stylesheet" href="pwa.css?v=fd05bfbc6b4b22fc">
 
 <div class="login-gate" id="loginGate" dir="rtl" lang="fa">
+  <button type="button" id="loginLanguageToggle" class="language-login-toggle" aria-label="Switch to English">EN</button>
   <form class="login-card" id="loginForm">
     <span class="brand">
       <span class="logo-badge logo-badge-lg"><img src="assets/logo.png" draggable="false" alt="" width="108" height="108"></span>
@@ -159,10 +160,12 @@
         <span class="header-quick-actions" aria-label="دسترسی سریع">
           <span class="header-quick-user" id="userLabel" aria-label="کاربر فعلی"></span>
           <button type="button" class="header-icon-btn" id="accountQuickBtn" aria-label="پنل کاربری" title="پنل کاربری"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+          <button type="button" class="header-icon-btn" id="tabBtnClassroom" aria-label="آموزش" title="آموزش" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c4-2 6-2 9 0 3-2 5-2 9 0v15c-4-2-6-2-9 0-3-2-5-2-9 0Z"/><path d="M12 5v15M6 9h3M15 9h3"/></svg></button>
           <button type="button" class="header-icon-btn" id="messagesQuickBtn" aria-label="پیام‌ها" title="پیام‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4Z"/><path d="M8 9h8M8 13h5"/></svg><span id="messagesBadge" class="quick-badge" role="status" aria-live="polite" hidden></span></button>
           <span class="conn num header-sync-status" id="connStatus" aria-live="polite" title="وضعیت اتصال و همگام‌سازی">در حال اتصال...</span>
         </span>
         <span class="title-row-extras" id="titleRowExtras">
+          <button type="button" id="languageToggleButton" class="header-icon-btn" aria-label="Switch to English" title="Switch to English">EN</button>
           <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="تغییر حالت تاریک/روشن" title="تغییر حالت تاریک/روشن">🌙</button>
           <button type="button" class="gh-connect-btn" id="ghConnectBtn">اتصال برای ذخیره‌سازی</button>
           <button type="button" class="gh-connect-btn" id="logoutBtn">خروج</button>
@@ -178,7 +181,7 @@
       </div>
       <div class="tabbar">
         <button type="button" class="tab-btn" id="tabBtnDashboard">داشبورد</button>
-        <button type="button" class="tab-btn active" id="tabBtnEducation">بخش آموزشی</button>
+        <button type="button" class="tab-btn active" id="tabBtnEducation">کتابخانه و کارگاه</button>
         <button type="button" class="tab-btn" id="tabBtnLibrary">تصاویر و الگوریتم‌ها</button><button type="button" class="tab-btn" id="tabBtnManagement" hidden>مدیریت <span id="managementBadge" class="management-badge" hidden></span></button>
       </div>
     </div>
@@ -238,6 +241,7 @@
       <p style="margin:0 0 12px">این مشخصات فقط برای خودتان و مدیر سایت قابل مشاهده است.</p>
       <p style="margin:0 0 12px;font-size:.76rem">مشخصات را تکمیل یا ویرایش کنید؛ تغییر مشخصات، شناسهٔ حساب، هایلایت‌ها، یادداشت‌ها و سوابق مطالعه را تغییر نمی‌دهد. ایمیل بازیابی از بخش امنیت حساب و پس از تأیید لینک تغییر می‌کند.</p>
       <div class="profile-grid" id="myProfileGrid"></div>
+      <div id="learningProfileRoot" data-i18n-content></div>
       <button type="button" class="profile-save-btn" id="profileSaveBtn">ذخیره اطلاعات</button>
       <span class="profile-saved-note" id="profileSavedNote"></span>
       <details class="account-security"><summary>نام کاربری و امنیت حساب</summary>
@@ -426,14 +430,18 @@
     <div class="library-viewer-actions"><button type="button" id="libraryViewerFavorite" class="secondary-action"></button><button type="button" id="libraryViewerTopic" class="profile-save-btn">رفتن به مبحث</button></div>
   </dialog>
 
+  <div class="tab-panel" id="tabPanelClassroom" aria-label="آموزش شخصی"><div id="classroomRoot"></div></div>
+  <template id="learningProfileAssets"><link rel="stylesheet" href="learning-profile.css?v=b4148deeb93eebb1"><link data-module-script href="js/intmed-learning-profile.js?v=6f9bb83331e7468e"></template>
+  <template id="languageAssets"><link data-module-script href="js/intmed-i18n.js?v=2fb1d6c6fa618911"></template>
+  <template id="classroomAssets"><link rel="stylesheet" href="intmed-classroom.css?v=2538b28176279e93"><link data-classroom-script href="js/intmed-classroom-plan.js?v=c5091331a1ed22db"><link data-classroom-script href="js/intmed-classroom-calendar.js?v=e075b775b8305612"><link data-classroom-script href="js/intmed-classroom.js?v=ba8e528ad406757e"></template>
   <div class="tab-panel active" id="tabPanelEducation">
-    <h2 class="section-title">بخش آموزشی</h2>
+    <h2 class="section-title">کتابخانه و کارگاه</h2>
     <details class="education-guide">
-      <summary><span class="education-guide-icon" aria-hidden="true">✦</span><span><strong>راهنمای استفاده از بخش آموزشی</strong><small>جست‌وجو، مطالعه، تست، هایلایت و یادداشت شخصی</small></span><span class="fold-chevron" aria-hidden="true">⌄</span></summary>
+      <summary><span class="education-guide-icon" aria-hidden="true">✦</span><span><strong>راهنمای استفاده از کتابخانه و کارگاه</strong><small>جست‌وجو، مطالعه، تست، هایلایت و یادداشت شخصی</small></span><span class="fold-chevron" aria-hidden="true">⌄</span></summary>
       <div class="education-guide-body"><ul><li>نام مبحث، نشانهٔ بالینی، درمان یا عبارت داخل درس را در جست‌وجوی زیر بنویسید.</li><li>هر سرفصل را باز کنید و بین درسنامه، فلش‌کارت، آزمون، KF/PMP، تصاویر و جداول جابه‌جا شوید.</li><li>با انتخاب متن می‌توانید هایلایت یا یادداشت بسازید؛ فهرست این دو زیر همان مبحث و در دفتر شخصی شما جداست.</li><li>قلب، مبحث را به علاقه‌مندی‌ها می‌افزاید و برچسب وضعیت مسیر مرور شما را مشخص می‌کند.</li></ul><p>اگر جای مبحثی اشتباه است یا زیرشاخه‌ای کم دارد، از بخش پیام‌ها به مدیریت اطلاع دهید.</p></div>
     </details>
     <div class="education-search" role="search">
-      <label for="educationSearch"><span aria-hidden="true">⌕</span><span class="sr-only">جست‌وجو در بخش آموزشی</span><input type="search" id="educationSearch" placeholder="جست‌وجو در نام مباحث و محتوای آموزشی؛ مثلاً انسفالیت یا آبسه مغزی" autocomplete="off"></label>
+      <label for="educationSearch"><span aria-hidden="true">⌕</span><span class="sr-only">جست‌وجو در کتابخانه و کارگاه</span><input type="search" id="educationSearch" placeholder="جست‌وجو در نام مباحث و محتوای آموزشی؛ مثلاً انسفالیت یا آبسه مغزی" autocomplete="off"></label>
       <button type="button" id="educationSearchClear" class="education-search-clear" hidden>پاک‌کردن</button>
       <p id="educationSearchStatus" role="status" aria-live="polite">همهٔ مباحث نمایش داده می‌شوند.</p>
     </div>
@@ -446,16 +454,16 @@
 </div>
 
 <script src="config.js?v=066d4f9726ed485f"></script>
-<script src="js/intmed-backend.js?v=180f6aa121528e52"></script>
+<script src="js/intmed-backend.js?v=887ac9154864166b"></script>
 <script src="js/intmed-content-review.js?v=ec53ba9a935b051c"></script>
 <script src="js/intmed-theme.js?v=f593546dd99ba332"></script>
-<script src="js/intmed-registration.js?v=5115d87c275f66f1"></script>
+<script src="js/intmed-registration.js?v=8dc807d2d91c5771"></script>
 <script src="js/intmed-login.js?v=1ef28dcd45672d19"></script>
-<script src="js/intmed-datetime.js?v=c2fdd8f88580b533"></script>
+<script src="js/intmed-datetime.js?v=220f5045f252a0aa"></script>
 <script src="js/intmed-exams.js?v=ca47a29078613b9c"></script>
 <script src="js/intmed-library.js?v=7a83b7128011b22b"></script>
-<script src="js/intmed-dashboard.js?v=399f81cf9834a562"></script>
+<script src="js/intmed-dashboard.js?v=3bc4698e283bb692"></script>
 <script src="js/intmed-support.js?v=00ff7ed16170eee9"></script>
 <script src="js/intmed-motion.js?v=5185491e3eeace42"></script>
-<script src="js/intmed-app.js?v=42639a414e8a277a"></script>
+<script src="js/intmed-app.js?v=32a76d7f5d64b8be"></script>
 <script src="js/intmed-pwa.js?v=824f130f71f1e9ce"></script>
