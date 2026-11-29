@@ -160,6 +160,7 @@
 انتخاب از تقویم\tChoose a date
 بازکردن تقویم شمسی\tOpen the Persian calendar
 ساعت شروع\tStart time
+ساعت شروع (تهران)\tStart time (Tehran)
 مدت (دقیقه)\tDuration (minutes)
 ثبت برنامه و ارسال یادآوری\tSave plan and send reminder
 یادداشت‌ها و هایلایت‌ها\tNotes and highlights
