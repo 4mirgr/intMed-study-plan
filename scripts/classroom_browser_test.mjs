@@ -47,7 +47,21 @@ try{
  assert(!requests.some(url=>/\/(?:intmed-classroom\.css|js\/intmed-classroom(?:-plan|-calendar)?\.js)(?:\?|$)/.test(url)),'Learning assets fetched before opening the panel');
  await header();const icon=page.locator('#tabBtnClassroom');assert(await icon.locator('svg').count());assert.equal(await page.locator('.header-quick-actions #tabBtnClassroom').count(),0,'Learning must leave the upper quick controls');assert.equal(await page.locator('.tabbar > #tabBtnClassroom').count(),1);assert.deepEqual(await page.locator('.tabbar > button').evaluateAll(nodes=>nodes.map(n=>n.id)),['tabBtnClassroom','tabBtnEducation','tabBtnLibrary','tabBtnDashboard','tabBtnManagement'],'Learning first; dashboard immediately before management');
  await page.evaluate(()=>document.getElementById('tabBtnManagement').hidden=false);
- for(const width of [1440,390,320]){await page.setViewportSize({width,height:1000});await noOverflow('Five-tab menu '+width);assert((await page.locator('header.top').boundingBox()).height<340,'Expanded five-tab menu must stay compact');}
+ for(const language of ['fa','en']){
+  await page.evaluate(lang=>window.IntMedI18n.setLanguage(lang),language);
+  for(const management of [false,true]){
+   await page.evaluate(show=>document.getElementById('tabBtnManagement').hidden=!show,management);
+   for(const width of [1440,900,390,320]){
+    await page.setViewportSize({width,height:1000});await noOverflow('Classic navigation '+language+' '+width);
+    assert((await page.locator('header.top').boundingBox()).height<340,'Expanded five-tab menu must stay compact');
+    const layout=await page.locator('.tabbar').evaluate(nav=>{const r=nav.getBoundingClientRect(),s=getComputedStyle(nav);return{left:r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft),right:r.right-parseFloat(s.borderRightWidth)-parseFloat(s.paddingRight),buttons:[...nav.querySelectorAll('button')].filter(b=>!b.hidden).map(b=>{const q=b.getBoundingClientRect(),c=getComputedStyle(b);return{x:q.left,right:q.right,y:q.top,w:q.width,h:q.height,radius:parseFloat(c.borderRadius),shadow:c.boxShadow};})};});
+    const rows=[];for(const button of layout.buttons){let row=rows.find(row=>Math.abs(row[0].y-button.y)<1);if(!row){row=[];rows.push(row);}row.push(button);assert(button.h>=44&&button.radius<=16&&button.shadow!=='none','Classic button shape/height');}
+    assert.equal(rows.length,width>600?1:management?3:2);
+    for(const row of rows){assert(Math.abs(Math.min(...row.map(b=>b.x))-layout.left)<1&&Math.abs(Math.max(...row.map(b=>b.right))-layout.right)<1,'Every navigation row fills the box '+JSON.stringify({language,width,layout}));assert(row.every(b=>Math.abs(b.w-row[0].w)<1),'Equal-width buttons within each row');}
+   }
+  }
+ }
+ await page.evaluate(()=>window.IntMedI18n.setLanguage('fa'));
  await page.evaluate(()=>document.getElementById('tabBtnManagement').hidden=true);await page.setViewportSize({width:390,height:844});
  for(const id of ['headerClock','connStatus'])assert.match(await page.locator('#'+id).evaluate(e=>getComputedStyle(e).fontFamily),/Vazirmatn/,'Header clock/status font');
  await page.screenshot({path:'/tmp/intmed-learning-topbar-mobile.png'});

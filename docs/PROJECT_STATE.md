@@ -1,3 +1,15 @@
+## Classic command-deck controls and restored topic actions — 2026-11-29
+
+The owner requested raised, classic blue-header buttons filling the navigation
+box, with equal-width desktop columns and two full-width mobile columns (the
+authorized administrator's fifth tab spans the last row). Learning remains in
+the lower navigation. The original outlined heart, text tag pill and labeled
+mastery pill are restored by removing their generated-symbol overrides; lesson
+content-type symbols remain compact. Existing favorite/tag/mastery state and
+events are unchanged. Mobile topic titles occupy their own row so the restored
+controls fit without truncation. Source and host release gates remain required;
+production evidence belongs in `release/intmed-classic-controls-2026-11-29`.
+
 ## Classroom and English UI checkpoint — 2026-11-29
 
 Private Classroom now has a compact header entry, dashboard plan management, an exam-date/daily-budget calculator, frozen practice rounds, explicit Google Calendar links and phone .ics export. Personal learning preferences support Nurse, resident years1–4, required named Other field and depth1–6 without changing account authorization. Authored lessons require complete FA/EN display overlays; the new shared-language engine covers static UI and taxonomy and audits unknown dynamic/clinical strings. Legacy clinical prose is preserved and is not claimed fully translated. See CLASSROOM_AND_LANGUAGE.md. No public clinical approval is automated. Native education SQL needs its guarded PostgreSQL test before application; Google provider setup remains an external configuration step on the website.
