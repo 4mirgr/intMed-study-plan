@@ -7,6 +7,8 @@ on desktop, three on tablets and two on phones; any final partial row grows to
 fill its width. Personal highlights/notes use matching full-width half-row
 buttons. Full labels wrap instead of truncating. Icons, routes, active panels,
 saved attempts and the restored heart/tag/mastery controls remain unchanged.
+The Library/workshop, Images/algorithms and Dashboard navigation tabs also have
+matching 18px line icons: books, an image with a flow path, and dashboard panels.
 Production evidence belongs in `release/intmed-lesson-buttons-2026-11-30` after
 the exact-source and host gates and live asset verification succeed.
 

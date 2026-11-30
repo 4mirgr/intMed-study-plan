@@ -46,6 +46,7 @@ try{
  await page.goto(base);await flush();
  assert(!requests.some(url=>/\/(?:intmed-classroom\.css|js\/intmed-classroom(?:-plan|-calendar)?\.js)(?:\?|$)/.test(url)),'Learning assets fetched before opening the panel');
  await header();const icon=page.locator('#tabBtnClassroom');assert(await icon.locator('svg').count());assert.equal(await page.locator('.header-quick-actions #tabBtnClassroom').count(),0,'Learning must leave the upper quick controls');assert.equal(await page.locator('.tabbar > #tabBtnClassroom').count(),1);assert.deepEqual(await page.locator('.tabbar > button').evaluateAll(nodes=>nodes.map(n=>n.id)),['tabBtnClassroom','tabBtnEducation','tabBtnLibrary','tabBtnDashboard','tabBtnManagement'],'Learning first; dashboard immediately before management');
+ for(const id of ['tabBtnEducation','tabBtnLibrary','tabBtnDashboard']){const symbol=page.locator('#'+id+' .tab-nav-icon');assert.equal(await symbol.count(),1,'Related compact navigation icon '+id);assert.equal(await symbol.getAttribute('aria-hidden'),'true');assert.equal(await symbol.evaluate(svg=>getComputedStyle(svg).width),'18px');}
  await page.evaluate(()=>document.getElementById('tabBtnManagement').hidden=false);
  for(const language of ['fa','en']){
   await page.evaluate(lang=>window.IntMedI18n.setLanguage(lang),language);
