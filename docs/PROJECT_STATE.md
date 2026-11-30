@@ -1,3 +1,15 @@
+## Full-width raised lesson actions — 2026-11-30
+
+The lesson, flashcard, MCQ, KF/PMP, image and table controls now use the same
+raised blue surfaces as the command deck, with readable Vazirmatn labels and
+separate count badges. Flexible equal-width rows fill the topic box: six columns
+on desktop, three on tablets and two on phones; any final partial row grows to
+fill its width. Personal highlights/notes use matching full-width half-row
+buttons. Full labels wrap instead of truncating. Icons, routes, active panels,
+saved attempts and the restored heart/tag/mastery controls remain unchanged.
+Production evidence belongs in `release/intmed-lesson-buttons-2026-11-30` after
+the exact-source and host gates and live asset verification succeed.
+
 ## Classic command-deck controls and restored topic actions — 2026-11-29
 
 The owner requested raised, classic blue-header buttons filling the navigation

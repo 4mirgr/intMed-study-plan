@@ -148,6 +148,29 @@ try{
  for(const width of [320,390]){await page.setViewportSize({width,height:844});await noOverflow('Profile '+width);}
  await header();await page.locator('#languageToggleButton').click();await page.waitForFunction(()=>window.IntMedI18n.language()==='fa');await header();await page.locator('#tabBtnClassroom').click();await root.locator('.cr-hero').waitFor({state:'visible'});assert.match(await root.textContent(),/دوره آزمایشی/);
  await header();await page.locator('#tabBtnEducation').click();const gi=page.locator('.topic-item').filter({has:page.locator('[data-lc="gi-cirrhosis-mcq"]')});await gi.evaluate(e=>e.closest('.topic-cat').classList.add('open'));if(!await gi.evaluate(e=>e.classList.contains('open')))await gi.locator('.topic-open-btn').click();await gi.scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/intmed-learning-gi-controls-mobile.png'});await noOverflow('Library compact topic controls');
+ for(const language of ['fa','en']){
+  await page.evaluate(lang=>window.IntMedI18n.setLanguage(lang),language);
+  if(language==='en')assert(!/[\u0600-\u06ff]/.test((await gi.locator('.learn-row').allInnerTexts()).join(' ')),'Every lesson action label is English');
+  for(const theme of ['light','dark']){
+   await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
+   for(const width of [1440,900,390,320]){
+    await page.setViewportSize({width,height:1000});await noOverflow('Raised lesson controls '+language+' '+theme+' '+width);
+    for(const selector of ['.learn-row:not(.learn-row-highlights)','.learn-row-highlights']){
+     const layout=await gi.locator(selector).evaluate(row=>{const rect=row.getBoundingClientRect();return{left:rect.left,right:rect.right,buttons:[...row.querySelectorAll('.learn-btn')].map(button=>{const r=button.getBoundingClientRect(),s=getComputedStyle(button),label=button.querySelector('.learn-btn-label'),l=getComputedStyle(label);return{x:r.left,right:r.right,y:r.top,w:r.width,h:r.height,font:s.fontFamily,size:parseFloat(s.fontSize),shadow:s.boxShadow,labelComplete:l.whiteSpace!=='nowrap'&&l.textOverflow!=='ellipsis'&&label.scrollWidth<=label.clientWidth+1};})};});
+     assert(layout.buttons.length>=2);const rows=[];
+     for(const button of layout.buttons){let row=rows.find(row=>Math.abs(row[0].y-button.y)<1);if(!row){row=[];rows.push(row);}row.push(button);assert(button.h>=60&&button.size>=11&&/Vazirmatn/.test(button.font)&&button.shadow!=='none'&&button.labelComplete,'Readable raised button '+JSON.stringify({language,theme,width,button}));}
+     for(const row of rows){assert(Math.abs(Math.min(...row.map(b=>b.x))-layout.left)<1&&Math.abs(Math.max(...row.map(b=>b.right))-layout.right)<1,'Lesson actions fill every row '+JSON.stringify({language,width,layout}));assert(row.every(b=>Math.abs(b.w-row[0].w)<1&&Math.abs(b.h-row[0].h)<1),'Equal button sizes within each row');}
+     if(selector.includes(':not'))assert.equal(rows.length,width>1000?1:width>600?2:3);
+    }
+    if(process.env.INTMED_LESSON_SCREENSHOT_DIR&&theme==='dark'&&[1440,390].includes(width)){await fs.mkdir(process.env.INTMED_LESSON_SCREENSHOT_DIR,{recursive:true});await page.locator('header.top').evaluate(header=>header.style.visibility='hidden');await gi.locator('.topic-detail').screenshot({path:process.env.INTMED_LESSON_SCREENSHOT_DIR+'/lesson-'+language+'-'+width+'.png'});await page.locator('header.top').evaluate(header=>header.style.visibility='');}
+   }
+  }
+ }
+ // A seventh topic-specific action must fill its final row too.
+ const actionRow=gi.locator('.learn-row:not(.learn-row-highlights)');await actionRow.evaluate(row=>row.append(row.querySelector('button').cloneNode(true)));
+ const last=await actionRow.locator('button').last().boundingBox(),rowBounds=await actionRow.boundingBox();assert(Math.abs(last.width-rowBounds.width)<1,'A partial final row grows to full width');
+ await actionRow.locator('button').last().evaluate(button=>button.remove());
+ const lessonAction=gi.locator('[data-learn-kind="lesson"]');await lessonAction.focus();await page.keyboard.press('Enter');await gi.locator('.learn-panel.open').waitFor();assert(await lessonAction.evaluate(button=>button.classList.contains('active')));await page.keyboard.press('Enter');assert.equal(await gi.locator('.learn-panel.open').count(),0);
  assert.equal(JSON.stringify(states[other]),otherBefore,'Unrelated account changed');assert(writes>=4);assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);assert.deepEqual(audit,[],'Untranslated visible UI: '+JSON.stringify(audit));
  console.log('Learning browser passed: lazy assets, lower navigation, aligned bilingual plan fields/fonts, five bilingual questions and preserved choices, saved notes, replan/calendar export, dashboard links, profile controls, 320/390px layout and private source preservation.');
 }catch(error){console.error('Synthetic browser failure:',{url:page.url(),status:await page.locator('#connStatus').textContent(),unexpected,errors,apiRequests:requests.filter(url=>/supabase|api\.drgerami/.test(url)).slice(-8)});throw error;}finally{await browser.close();}
