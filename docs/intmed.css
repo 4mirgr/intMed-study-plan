@@ -1327,3 +1327,6 @@ header.top .tab-btn:focus-visible{outline:2px solid #d5fff8;outline-offset:2px}
 .topic-detail .learn-btn.active .cnt{color:var(--raised-selected-ink);background:rgba(255,255,255,.45);border-color:var(--raised-selected-edge)}
 .topic-detail .learn-btn:active{box-shadow:inset 0 2px 4px var(--raised-depth)}
 .topic-detail .learn-btn:focus-visible{outline-color:var(--raised-focus)}
+
+/* Owner-scoped reference lessons use the available topic width. */
+.learn-row-private-reference > button { width: 100%; min-height: 44px; font: inherit; }

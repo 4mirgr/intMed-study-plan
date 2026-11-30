@@ -128,6 +128,10 @@
           "label": "اپروچ به بیماری‌های کلیه و مجاری ادراری"
         },
         {
+          "id": "nephro-edema",
+          "label": "ادم (Edema)"
+        },
+        {
           "id": "nephro-azotemia",
           "label": "ازوتمی و اختلالات ادراری"
         },
@@ -154,6 +158,10 @@
         {
           "id": "nephro-gn",
           "label": "گلومرولونفریت‌ها"
+        },
+        {
+          "id": "nephro-nephrotic-edema",
+          "label": "سندرم نفروتیک؛ ادم و درمان حمایتی"
         },
         {
           "id": "nephro-pkd",
@@ -281,6 +289,10 @@
         {
           "id": "gi-cirrhosis",
           "label": "سیروز و عوارض آن"
+        },
+        {
+          "id": "gi-ascites",
+          "label": "آسیت (Ascites)"
         },
         {
           "id": "gi-ibd",

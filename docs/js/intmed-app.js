@@ -874,6 +874,33 @@
     scheduleFlush(400);
   }
 
+  function privateTopicReference(topicId){
+    if(!stateLoaded||!CURRENT_USER_ID)return null;
+    var state=myBucket().itemState||{},ref=state['classroom:topic-reference:'+topicId];
+    if(!ref||typeof ref.courseId!=='string'||typeof ref.dayId!=='string')return null;
+    var course=state['classroom:course:'+ref.courseId];
+    if(!course||course.id!==ref.courseId||course.kind!=='reference'||!Array.isArray(course.days))return null;
+    var day=course.days.find(function(item){return item&&item.id===ref.dayId&&Array.isArray(item.topicIds)&&item.topicIds.indexOf(topicId)!==-1;});
+    var session=day&&state['classroom:session:'+course.id+':'+(day.sessionId||day.id)];
+    return session&&session.courseId===course.id&&session.id===(day.sessionId||day.id)?{courseId:course.id,dayId:day.id}:null;
+  }
+  function refreshPrivateTopicReferences(){
+    allTopicIds.forEach(function(topicId){
+      var topic=topicEls[topicId],ref=privateTopicReference(topicId);
+      if(!topic)return;
+      if(!ref){if(topic.referenceRow){topic.referenceRow.remove();topic.referenceRow=null;}return;}
+      if(topic.referenceRow)return;
+      var row=document.createElement('div'),button=document.createElement('button');
+      row.className='learn-row learn-row-private-reference';button.className='secondary-action';button.type='button';button.textContent='آموزش تکمیلی من';button.dataset.topicReference=topicId;
+      button.addEventListener('click',function(){
+        var captured=CURRENT_USER_ID,selected=privateTopicReference(topicId);if(!selected)return;
+        setTab('classroom');showClassroom().then(function(){
+          var current=privateTopicReference(topicId);
+          if(captured===CURRENT_USER_ID&&current&&current.courseId===selected.courseId&&current.dayId===selected.dayId&&window.IntMedClassroom&&typeof window.IntMedClassroom.open==='function')window.IntMedClassroom.open(current);
+        });
+      });row.append(button);topic.learnPanel.before(row);topic.referenceRow=row;
+    });
+  }
   function applyLoadedState(){
     var id, data, p, t, status;
     var bucket = myBucket();
@@ -898,6 +925,7 @@
       }
     }
     TOPICS.forEach(updateCatStat);
+    refreshPrivateTopicReferences();
     if(window.IntMedClassroom)window.IntMedClassroom.render();
     if(window.IntMedLearningProfile)window.IntMedLearningProfile.render();
     currentOverride = (bucket.meta && bucket.meta.currentPhaseOverride) || null;

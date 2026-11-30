@@ -44,3 +44,21 @@
 :root[data-theme="light"] .cr-settings-form input{color-scheme:light}:root[data-theme="dark"] .cr-settings-form input,:root[data-theme="night-shift"] .cr-settings-form input{color-scheme:dark}
 
 .intmed-classroom{text-align:start}.cr-settings{scroll-margin-top:calc(var(--intmed-header-height,220px) + 16px)}
+
+/* Private reference modules share the lesson surface without a dated exam plan. */
+.intmed-classroom .cr-reference-header{margin-bottom:20px;border-inline-start:3px solid var(--accent)}
+.intmed-classroom .cr-reference-header p,.intmed-classroom .cr-reference-note{color:var(--ink-dim);font-size:.82rem;line-height:1.9}
+.intmed-classroom .cr-reference-roadmap .cr-day{min-height:64px}
+.intmed-classroom .cr-teaching-table,.intmed-classroom .cr-teaching-figure{min-width:0}
+.intmed-classroom .cr-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--border);border-radius:12px}
+.intmed-classroom .cr-table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.intmed-classroom .cr-table-scroll table{width:100%;border-collapse:collapse;font:inherit;font-size:.82rem;line-height:1.8;text-align:start}
+.intmed-classroom .cr-table-scroll th,.intmed-classroom .cr-table-scroll td{padding:10px 12px;vertical-align:top;border-block-end:1px solid var(--border);min-width:8rem;overflow-wrap:anywhere}
+.intmed-classroom .cr-table-scroll th{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+.intmed-classroom .cr-table-scroll tbody tr:last-child td{border-block-end:0}
+.intmed-classroom .cr-teaching-figure figure{margin:0}
+.intmed-classroom .cr-teaching-figure img{display:block;max-width:100%;width:auto;height:auto;max-height:720px;object-fit:contain;margin:12px auto;border-radius:8px;background:#fff}
+.intmed-classroom .cr-teaching-figure figcaption{font-size:.84rem;line-height:1.9;margin-top:12px}
+.intmed-classroom .cr-figure-credit{display:block;color:var(--ink-dim);font-size:.72rem;line-height:1.8;margin:10px 0}
+.intmed-classroom .cr-related-topics .cr-topic-links{gap:8px}
+@media(max-width:680px){.intmed-classroom .cr-reference-header{margin-bottom:16px}.intmed-classroom .cr-reference-roadmap .cr-days li{flex-basis:164px}.intmed-classroom .cr-reference-roadmap .cr-day{min-height:82px}.intmed-classroom .cr-table-scroll th,.intmed-classroom .cr-table-scroll td{padding:8px 10px;min-width:7rem}.intmed-classroom .cr-teaching-figure img{max-height:540px}}

@@ -1,3 +1,19 @@
+## Private supplementary reference lessons — 2026-11-30
+
+Edema and nephrotic-edema topics are listed under nephrology; ascites is listed
+under gastroenterology. Their public canonical packages contain no clinical prose.
+Owner-supplied source PDFs, the retained figure and new authored teaching stay in
+the confirmed owner's private study state as reference sessions, with stable IDs,
+complete English overlays and draft status. Reference collections have no exam
+calendar and cannot replace the existing exam plan in Classroom or Dashboard.
+Topic links resolve against the current owner's course/day/session on every click;
+related modules reuse one stored lesson rather than duplicate its content.
+Private tables and bounded PNG figures load only with Classroom. Images are never
+sent to an outside image host. Source/AI review is not physician approval, and no
+new public clinical publication is implied. Existing notes, locked answers, course
+settings and old lessons must survive the atomic additive merge. Final delivery
+and deployment evidence belongs in `release/edema-reference-2026-11-30`.
+
 ## Recovery delivery and branded account entry — 2026-11-30
 
 Admin password-reset requests now distinguish email-rate limits, expired manager
@@ -5,8 +21,9 @@ sessions and service failures. Accepted requests are not labelled inbox delivery
 All new status text has English display mappings. The mounted site's account
 entry uses the corresponding root project's solid login/rich signup form and
 explicit cross-browser recovery confirmation. New email templates use the owner
-name «دکتر گرامی». Provider activation remains a separate private configuration
-step; a stored secret or mocked test does not prove actual recipient delivery.
+name «دکتر گرامی». Owner-configured custom SMTP and the four branded template
+settings were read back (`release/auth-smtp-templates-2026-11-30`); the optional
+hook stays disabled and actual recipient delivery remains unverified.
 Canonical lessons and all private learning/profile/approval data are unchanged.
 Final release evidence: `release/branded-accounts-recovery-2026-11-30`.
 

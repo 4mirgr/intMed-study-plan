@@ -136,7 +136,7 @@
     var classroom=document.getElementById('classroomDashboardPlans');
     if(!classroom){classroom=document.createElement('section');classroom.id='classroomDashboardPlans';classroom.className='neon-panel';root.closest('section').after(classroom);}
     classroom.replaceChildren();var heading=document.createElement('h3');heading.textContent='برنامه‌های آموزش';classroom.append(heading);
-    var courses=Object.keys(b.itemState).filter(function(key){return key.indexOf('classroom:course:')===0;}).map(function(key){return b.itemState[key];}).filter(function(course){return course&&course.id&&Array.isArray(course.days);});
+    var courses=Object.keys(b.itemState).filter(function(key){return key.indexOf('classroom:course:')===0;}).map(function(key){return b.itemState[key];}).filter(function(course){return course&&course.id&&course.kind!=='reference'&&Array.isArray(course.days);});
     if(!courses.length)empty(classroom,'دوره آموزشی شما پس از تنظیم در آموزش، اینجا نیز نمایش داده می‌شود.');
     function learningDayTitle(course,day,overlay,english){
       if(!english)return day.title;
