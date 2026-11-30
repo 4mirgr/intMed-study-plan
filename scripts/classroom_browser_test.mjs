@@ -165,7 +165,7 @@ try{
   if(language==='en')assert(!/[\u0600-\u06ff]/.test((await gi.locator('.learn-row').allInnerTexts()).join(' ')),'Every lesson action label is English');
   for(const theme of ['light','dark','night-shift']){
    await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
-   for(const width of [1440,900,390,320]){
+   for(const width of [1440,1201,1200,900,390,320]){
     await page.setViewportSize({width,height:1000});await noOverflow('Raised lesson controls '+language+' '+theme+' '+width);
 
     for(const selector of ['.learn-row:not(.learn-row-highlights)','.learn-row-highlights']){
@@ -174,8 +174,11 @@ try{
      assert(layout.buttons.length>=2);const rows=[];
      for(const button of layout.buttons){let row=rows.find(row=>Math.abs(row[0].y-button.y)<1);if(!row){row=[];rows.push(row);}row.push(button);assert(button.h>=44&&button.h<=48&&button.countInline&&button.iconCompact&&button.size>=11&&/Vazirmatn/.test(button.font)&&button.shadow!=='none'&&button.labelComplete,'Readable raised button '+JSON.stringify({language,theme,width,button}));}
      for(const row of rows){assert(Math.abs(Math.min(...row.map(b=>b.x))-layout.left)<1&&Math.abs(Math.max(...row.map(b=>b.right))-layout.right)<1,'Lesson actions fill every row '+JSON.stringify({language,width,layout}));assert(row.every(b=>Math.abs(b.w-row[0].w)<1&&Math.abs(b.h-row[0].h)<1),'Equal button sizes within each row');}
-     assert.equal(rows.length,selector.includes(':not')?(width>1000?1:width>600?2:width<=360?6:3):(width>600?1:2));
+     assert.equal(rows.length,selector.includes(':not')?(width>1200?1:width>600?2:width<=360?6:3):(width>600?1:2));
     }
+    // The topic-specific simulation title must remain complete at breakpoint edges.
+    const simBounds=await gi.locator('.learn-row:not(.learn-row-highlights)').evaluate((row,language)=>{const button=row.querySelector('button').cloneNode(true);button.dataset.learnKind='ventSim';button.querySelector('.learn-btn-label').textContent=language==='en'?'Ventilator simulation':'شبیه‌سازی ونتیلاتور';button.querySelector('.cnt').textContent='168';row.insertBefore(button,row.children[4]);const r=button.getBoundingClientRect(),label=button.querySelector('.learn-btn-label'),l=label.getBoundingClientRect(),c=button.querySelector('.cnt').getBoundingClientRect();const result={fits:label.scrollWidth<=label.clientWidth+1,fullRow:Math.abs(r.width-row.getBoundingClientRect().width)<1,inline:Math.abs(l.y+l.height/2-c.y-c.height/2)<1};button.remove();return result;},language);
+    assert(simBounds.fits&&simBounds.fullRow&&simBounds.inline,'Complete inline simulation action '+JSON.stringify({language,theme,width,simBounds}));
     if(width===1440){
      await page.mouse.move(0,0);await header();await readableControls(page.locator('header.top .tab-btn:visible'),theme+' navigation');assert.match(await page.locator('header.top .tab-btn:not(.active):visible').first().evaluate(button=>getComputedStyle(button).backgroundImage),/rgb\(48, 105, 131\)/,'Header retains its original blue button palette in every theme');
      const normal=await readableControls(gi.locator('.learn-btn'),theme+' lesson');

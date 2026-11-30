@@ -1287,9 +1287,10 @@ header.top .tab-btn:focus-visible{outline:2px solid #d5fff8;outline-offset:2px}
 .topic-detail .learn-btn:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,26,43,.25)}
 .topic-detail .learn-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root[lang="en"] .topic-detail .learn-btn{font-size:.74rem}:root[lang="en"] .topic-detail .learn-row{direction:ltr}:root[lang="en"] .topic-detail .learn-row-highlights-label{text-align:left}
-@media(max-width:1000px){.topic-detail .learn-row:not(.learn-row-highlights) .learn-btn{flex-basis:calc((100% - 20px)/3)}}
+@media(max-width:1200px){.topic-detail .learn-row:not(.learn-row-highlights) .learn-btn{flex-basis:calc((100% - 20px)/3)}}
 @media(max-width:600px){.topic-detail .learn-row{gap:8px}.topic-detail .learn-row:not(.learn-row-highlights) .learn-btn,.topic-detail .learn-row-highlights .learn-btn{flex-basis:calc((100% - 8px)/2)}.topic-detail .learn-btn{gap:4px;padding-inline:6px;font-size:.74rem}.topic-detail .learn-row-highlights .learn-btn{flex-basis:100%}}
 @media(max-width:360px){.topic-detail .learn-row:not(.learn-row-highlights) .learn-btn{flex-basis:100%}}
+.topic-detail .learn-row:not(.learn-row-highlights) .learn-btn[data-learn-kind="ventSim"]{flex-basis:100%}
 @media(prefers-reduced-motion:reduce){.topic-detail .learn-btn{transition:none}}
 
 /* Shared raised-control palette follows the site's saved theme. */
