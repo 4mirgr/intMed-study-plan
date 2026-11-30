@@ -156,6 +156,7 @@ try{
    for(const width of [1440,900,390,320]){
     await page.setViewportSize({width,height:1000});await noOverflow('Raised lesson controls '+language+' '+theme+' '+width);
     for(const selector of ['.learn-row:not(.learn-row-highlights)','.learn-row-highlights']){
+     assert.equal(await gi.locator(selector).evaluate(row=>getComputedStyle(row).direction),language==='en'?'ltr':'rtl','Lesson actions follow the selected language direction');
      const layout=await gi.locator(selector).evaluate(row=>{const rect=row.getBoundingClientRect();return{left:rect.left,right:rect.right,buttons:[...row.querySelectorAll('.learn-btn')].map(button=>{const r=button.getBoundingClientRect(),s=getComputedStyle(button),label=button.querySelector('.learn-btn-label'),l=getComputedStyle(label);return{x:r.left,right:r.right,y:r.top,w:r.width,h:r.height,font:s.fontFamily,size:parseFloat(s.fontSize),shadow:s.boxShadow,labelComplete:l.whiteSpace!=='nowrap'&&l.textOverflow!=='ellipsis'&&label.scrollWidth<=label.clientWidth+1};})};});
      assert(layout.buttons.length>=2);const rows=[];
      for(const button of layout.buttons){let row=rows.find(row=>Math.abs(row[0].y-button.y)<1);if(!row){row=[];rows.push(row);}row.push(button);assert(button.h>=60&&button.size>=11&&/Vazirmatn/.test(button.font)&&button.shadow!=='none'&&button.labelComplete,'Readable raised button '+JSON.stringify({language,theme,width,button}));}
