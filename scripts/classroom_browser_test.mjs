@@ -159,6 +159,7 @@ try{
  for(const width of [320,390]){await page.setViewportSize({width,height:844});await noOverflow('Profile '+width);}
  await header();await page.locator('#languageToggleButton').click();await page.waitForFunction(()=>window.IntMedI18n.language()==='fa');await header();await page.locator('#tabBtnClassroom').click();await root.locator('.cr-hero').waitFor({state:'visible'});assert.match(await root.textContent(),/دوره آزمایشی/);
  await header();await page.locator('#tabBtnEducation').click();const gi=page.locator('.topic-item').filter({has:page.locator('[data-lc="gi-cirrhosis-mcq"]')});await gi.evaluate(e=>e.closest('.topic-cat').classList.add('open'));if(!await gi.evaluate(e=>e.classList.contains('open')))await gi.locator('.topic-open-btn').click();await gi.scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/intmed-learning-gi-controls-mobile.png'});await noOverflow('Library compact topic controls');
+ await gi.locator('.cnt').evaluateAll(nodes=>nodes.forEach((count,i)=>count.textContent=['2','13','168','24','6','22','82','45'][i%8]));
  for(const language of ['fa','en']){
   await page.evaluate(lang=>window.IntMedI18n.setLanguage(lang),language);
   if(language==='en')assert(!/[\u0600-\u06ff]/.test((await gi.locator('.learn-row').allInnerTexts()).join(' ')),'Every lesson action label is English');
@@ -166,16 +167,16 @@ try{
    await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
    for(const width of [1440,900,390,320]){
     await page.setViewportSize({width,height:1000});await noOverflow('Raised lesson controls '+language+' '+theme+' '+width);
+
     for(const selector of ['.learn-row:not(.learn-row-highlights)','.learn-row-highlights']){
      assert.equal(await gi.locator(selector).evaluate(row=>getComputedStyle(row).direction),language==='en'?'ltr':'rtl','Lesson actions follow the selected language direction');
-     const layout=await gi.locator(selector).evaluate(row=>{const rect=row.getBoundingClientRect();return{left:rect.left,right:rect.right,buttons:[...row.querySelectorAll('.learn-btn')].map(button=>{const r=button.getBoundingClientRect(),s=getComputedStyle(button),label=button.querySelector('.learn-btn-label'),l=getComputedStyle(label);return{x:r.left,right:r.right,y:r.top,w:r.width,h:r.height,font:s.fontFamily,size:parseFloat(s.fontSize),shadow:s.boxShadow,labelComplete:l.whiteSpace!=='nowrap'&&l.textOverflow!=='ellipsis'&&label.scrollWidth<=label.clientWidth+1};})};});
+     const layout=await gi.locator(selector).evaluate(row=>{const rect=row.getBoundingClientRect();return{left:rect.left,right:rect.right,buttons:[...row.querySelectorAll('.learn-btn')].map(button=>{const r=button.getBoundingClientRect(),s=getComputedStyle(button),label=button.querySelector('.learn-btn-label'),l=getComputedStyle(label),count=button.querySelector('.cnt'),c=count.getBoundingClientRect(),lr=label.getBoundingClientRect(),icon=button.querySelector('.learning-symbol,.learn-btn-icon').getBoundingClientRect();return{countInline:getComputedStyle(count).position==='static'&&Math.abs(c.y+c.height/2-lr.y-lr.height/2)<1&&c.left>=r.left&&c.right<=r.right,iconCompact:icon.width<=20&&icon.height<=20,x:r.left,right:r.right,y:r.top,w:r.width,h:r.height,font:s.fontFamily,size:parseFloat(s.fontSize),shadow:s.boxShadow,labelComplete:l.whiteSpace==='nowrap'&&l.textOverflow!=='ellipsis'&&label.scrollWidth<=label.clientWidth+1};})};});
      assert(layout.buttons.length>=2);const rows=[];
-     for(const button of layout.buttons){let row=rows.find(row=>Math.abs(row[0].y-button.y)<1);if(!row){row=[];rows.push(row);}row.push(button);assert(button.h>=60&&button.size>=11&&/Vazirmatn/.test(button.font)&&button.shadow!=='none'&&button.labelComplete,'Readable raised button '+JSON.stringify({language,theme,width,button}));}
+     for(const button of layout.buttons){let row=rows.find(row=>Math.abs(row[0].y-button.y)<1);if(!row){row=[];rows.push(row);}row.push(button);assert(button.h>=44&&button.h<=48&&button.countInline&&button.iconCompact&&button.size>=11&&/Vazirmatn/.test(button.font)&&button.shadow!=='none'&&button.labelComplete,'Readable raised button '+JSON.stringify({language,theme,width,button}));}
      for(const row of rows){assert(Math.abs(Math.min(...row.map(b=>b.x))-layout.left)<1&&Math.abs(Math.max(...row.map(b=>b.right))-layout.right)<1,'Lesson actions fill every row '+JSON.stringify({language,width,layout}));assert(row.every(b=>Math.abs(b.w-row[0].w)<1&&Math.abs(b.h-row[0].h)<1),'Equal button sizes within each row');}
-     if(selector.includes(':not'))assert.equal(rows.length,width>1000?1:width>600?2:3);
+     assert.equal(rows.length,selector.includes(':not')?(width>1000?1:width>600?2:width<=360?6:3):(width>600?1:2));
     }
     if(width===1440){
-     await gi.locator('.cnt').evaluateAll(nodes=>nodes.forEach(count=>count.textContent='23'));
      await page.mouse.move(0,0);await header();await readableControls(page.locator('header.top .tab-btn:visible'),theme+' navigation');assert.match(await page.locator('header.top .tab-btn:not(.active):visible').first().evaluate(button=>getComputedStyle(button).backgroundImage),/rgb\(48, 105, 131\)/,'Header retains its original blue button palette in every theme');
      const normal=await readableControls(gi.locator('.learn-btn'),theme+' lesson');
      if(theme==='light')assert((normal[0].background.match(/rgba?\([^)]+\)/g)||[]).map(rgb).every(color=>luminance(color)>.7),'Day buttons must have genuinely pale faces');
