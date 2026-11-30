@@ -1,3 +1,15 @@
+## Recovery delivery and branded account entry — 2026-11-30
+
+Admin password-reset requests now distinguish email-rate limits, expired manager
+sessions and service failures. Accepted requests are not labelled inbox delivery.
+All new status text has English display mappings. The mounted site's account
+entry uses the corresponding root project's solid login/rich signup form and
+explicit cross-browser recovery confirmation. New email templates use the owner
+name «دکتر گرامی». Provider activation remains a separate private configuration
+step; a stored secret or mocked test does not prove actual recipient delivery.
+Canonical lessons and all private learning/profile/approval data are unchanged.
+Final release evidence: `release/branded-accounts-recovery-2026-11-30`.
+
 ## Compact inline lesson actions — 2026-11-30
 
 Lesson and personal-content buttons now use 44px minimum height, 18px symbols

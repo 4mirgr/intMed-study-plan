@@ -1444,7 +1444,10 @@
       var id=button.dataset.accountRecovery,email=(STATE.users[id].profile||{}).email;if(!email)return;
       if(!confirm("لینک بازیابی رمز به ایمیل ثبت‌شدهٔ این کاربر ارسال شود؟"))return;
       button.disabled=true;var status=document.getElementById("accountAction-"+id);
-      window.IntMedBackend.resetPassword(email).then(function(){status.textContent="درخواست ارسال شد.";}).catch(function(){status.textContent="ارسال ناموفق بود.";}).finally(function(){button.disabled=false;});
+      status.textContent="در حال درخواست ایمیل بازیابی…";
+      window.IntMedBackend.resetPassword(email).then(function(){status.textContent="درخواست بازیابی پذیرفته شد؛ دریافت ایمیل هنوز تأیید نشده است.";}).catch(function(error){
+        status.textContent=error&&error.status===429?"سقف ارسال ایمیل پر شده است. تنظیمات سرویس ایمیل را بررسی کنید و فعلاً درخواست را تکرار نکنید.":error&&(error.status===401||error.status===403)?"نشست مدیریت معتبر نیست؛ دوباره وارد شوید.":"ارسال ایمیل انجام نشد. اتصال و تنظیمات سرویس ایمیل را بررسی کنید.";
+      }).finally(function(){button.disabled=false;});
     });});
     renderStudyDashboard();
     // Admin edits basic profile fields; verified Auth email stays protected.
