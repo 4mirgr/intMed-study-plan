@@ -176,7 +176,7 @@ try{
     }
     if(width===1440){
      await gi.locator('.cnt').evaluateAll(nodes=>nodes.forEach(count=>count.textContent='23'));
-     await page.mouse.move(0,0);await header();await readableControls(page.locator('header.top .tab-btn:visible'),theme+' navigation');
+     await page.mouse.move(0,0);await header();await readableControls(page.locator('header.top .tab-btn:visible'),theme+' navigation');assert.match(await page.locator('header.top .tab-btn:not(.active):visible').first().evaluate(button=>getComputedStyle(button).backgroundImage),/rgb\(48, 105, 131\)/,'Header retains its original blue button palette in every theme');
      const normal=await readableControls(gi.locator('.learn-btn'),theme+' lesson');
      if(theme==='light')assert((normal[0].background.match(/rgba?\([^)]+\)/g)||[]).map(rgb).every(color=>luminance(color)>.7),'Day buttons must have genuinely pale faces');
      const action=gi.locator('[data-learn-kind="lesson"]');await action.hover();await readableControls(action,theme+' hover');await page.mouse.move(0,0);

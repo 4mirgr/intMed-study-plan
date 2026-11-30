@@ -1312,16 +1312,16 @@ header.top .tab-btn:focus-visible{outline:2px solid #d5fff8;outline-offset:2px}
   --raised-hover-face:linear-gradient(180deg,#fffaf1,#ead8b5);--raised-selected-face:linear-gradient(180deg,#ffe3ac,#f2ca7d 58%,#e4b965);--raised-selected-ink:#493014;--raised-selected-edge:#a77b33;
   --raised-badge-face:#ecdab6;--raised-badge-ink:#513a22;--raised-focus:#785222;
 }
-header.top .tab-btn,header.top :is(.header-icon-btn,.header-collapse-btn,.theme-toggle-btn,.gh-connect-btn),.topic-detail .learn-btn{
+.topic-detail .learn-btn{
   color:var(--raised-ink);background:var(--raised-face);border-color:var(--raised-edge);border-block-start-color:color-mix(in srgb,var(--raised-edge) 45%,#fff);border-block-end-color:color-mix(in srgb,var(--raised-edge) 80%,#000);
   box-shadow:inset 0 1px 0 var(--raised-sheen),inset 0 -1px 0 var(--raised-depth),0 3px 5px var(--raised-depth);text-shadow:none;
 }
-header.top .tab-btn:hover:not(.active),.topic-detail .learn-btn:hover:not(.active){color:var(--raised-ink);background:var(--raised-hover-face);border-color:var(--raised-focus);box-shadow:inset 0 1px 0 var(--raised-sheen),0 3px 7px var(--raised-depth)}
-header.top .tab-btn.active,.topic-detail .learn-btn.active{
+.topic-detail .learn-btn:hover:not(.active){color:var(--raised-ink);background:var(--raised-hover-face);border-color:var(--raised-focus);box-shadow:inset 0 1px 0 var(--raised-sheen),0 3px 7px var(--raised-depth)}
+.topic-detail .learn-btn.active{
   color:var(--raised-selected-ink);background:var(--raised-selected-face);border-color:var(--raised-selected-edge);border-block-start-color:color-mix(in srgb,var(--raised-selected-edge) 35%,#fff);border-block-end-color:var(--raised-selected-edge);
   box-shadow:inset 0 1px 0 var(--raised-sheen),inset 0 -1px 0 var(--raised-depth),0 3px 5px var(--raised-depth);text-shadow:none;
 }
 .topic-detail .learn-btn .cnt{color:var(--raised-badge-ink);background:var(--raised-badge-face);border-color:var(--raised-edge)}
 .topic-detail .learn-btn.active .cnt{color:var(--raised-selected-ink);background:rgba(255,255,255,.45);border-color:var(--raised-selected-edge)}
-header.top .tab-btn:active,.topic-detail .learn-btn:active{box-shadow:inset 0 2px 4px var(--raised-depth)}
-header.top .tab-btn:focus-visible,.topic-detail .learn-btn:focus-visible{outline-color:var(--raised-focus)}
+.topic-detail .learn-btn:active{box-shadow:inset 0 2px 4px var(--raised-depth)}
+.topic-detail .learn-btn:focus-visible{outline-color:var(--raised-focus)}
