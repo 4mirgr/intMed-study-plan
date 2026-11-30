@@ -42,6 +42,16 @@ const root=page.locator('#classroomRoot');
 async function header(){if(await page.locator('#headerCollapseBtn').getAttribute('aria-expanded')==='false')await page.locator('#headerCollapseBtn').click();}
 async function flush(){await page.waitForFunction(()=>/آنلاین|Online/.test(document.getElementById('connStatus').textContent));await page.waitForTimeout(850);}
 async function noOverflow(label){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+' horizontal overflow');}
+function rgb(value){const n=(value.match(/[\d.]+/g)||[]).map(Number);return[n[0],n[1],n[2],n[3]??1];}
+function over(fg,bg){return fg.slice(0,3).map((v,i)=>v*fg[3]+bg[i]*(1-fg[3]));}
+function luminance(rgb){return rgb.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);}
+function contrast(a,b){const x=luminance(a),y=luminance(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+async function readableControls(locator,description){
+ const styles=await locator.evaluateAll(nodes=>nodes.map(button=>{const s=getComputedStyle(button),count=button.querySelector('.cnt'),c=count&&getComputedStyle(count);return{text:button.textContent,color:s.color,background:s.backgroundImage,plain:s.backgroundColor,count:count?.textContent&&c?{color:c.color,background:c.backgroundColor}:null};}));
+ assert(styles.length>0);
+ for(const s of styles){const paints=(s.background.match(/rgba?\([^)]+\)/g)||[s.plain]).map(rgb);assert(paints.every(bg=>contrast(rgb(s.color),bg)>=4.5),description+' text contrast '+JSON.stringify(s));if(s.count)assert(paints.every(bg=>contrast(rgb(s.count.color),over(rgb(s.count.background),bg))>=4.5),description+' badge contrast '+JSON.stringify(s));}
+ return styles;
+}
 try{
  await page.goto(base);await flush();
  assert(!requests.some(url=>/\/(?:intmed-classroom\.css|js\/intmed-classroom(?:-plan|-calendar)?\.js)(?:\?|$)/.test(url)),'Learning assets fetched before opening the panel');
@@ -152,7 +162,7 @@ try{
  for(const language of ['fa','en']){
   await page.evaluate(lang=>window.IntMedI18n.setLanguage(lang),language);
   if(language==='en')assert(!/[\u0600-\u06ff]/.test((await gi.locator('.learn-row').allInnerTexts()).join(' ')),'Every lesson action label is English');
-  for(const theme of ['light','dark']){
+  for(const theme of ['light','dark','night-shift']){
    await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
    for(const width of [1440,900,390,320]){
     await page.setViewportSize({width,height:1000});await noOverflow('Raised lesson controls '+language+' '+theme+' '+width);
@@ -164,10 +174,21 @@ try{
      for(const row of rows){assert(Math.abs(Math.min(...row.map(b=>b.x))-layout.left)<1&&Math.abs(Math.max(...row.map(b=>b.right))-layout.right)<1,'Lesson actions fill every row '+JSON.stringify({language,width,layout}));assert(row.every(b=>Math.abs(b.w-row[0].w)<1&&Math.abs(b.h-row[0].h)<1),'Equal button sizes within each row');}
      if(selector.includes(':not'))assert.equal(rows.length,width>1000?1:width>600?2:3);
     }
-    if(process.env.INTMED_LESSON_SCREENSHOT_DIR&&theme==='dark'&&[1440,390].includes(width)){await fs.mkdir(process.env.INTMED_LESSON_SCREENSHOT_DIR,{recursive:true});await page.locator('header.top').evaluate(header=>header.style.visibility='hidden');await gi.locator('.topic-detail').screenshot({path:process.env.INTMED_LESSON_SCREENSHOT_DIR+'/lesson-'+language+'-'+width+'.png'});await page.locator('header.top').evaluate(header=>header.style.visibility='');}
+    if(width===1440){
+     await gi.locator('.cnt').evaluateAll(nodes=>nodes.forEach(count=>count.textContent='23'));
+     await page.mouse.move(0,0);await header();await readableControls(page.locator('header.top .tab-btn:visible'),theme+' navigation');
+     const normal=await readableControls(gi.locator('.learn-btn'),theme+' lesson');
+     if(theme==='light')assert((normal[0].background.match(/rgba?\([^)]+\)/g)||[]).map(rgb).every(color=>luminance(color)>.7),'Day buttons must have genuinely pale faces');
+     const action=gi.locator('[data-learn-kind="lesson"]');await action.hover();await readableControls(action,theme+' hover');await page.mouse.move(0,0);
+     await action.evaluate(button=>button.classList.add('active'));await readableControls(action,theme+' selected');await action.evaluate(button=>button.classList.remove('active'));
+    }
+    if(process.env.INTMED_LESSON_SCREENSHOT_DIR&&[1440,390].includes(width)){await fs.mkdir(process.env.INTMED_LESSON_SCREENSHOT_DIR,{recursive:true});await page.locator('header.top').screenshot({path:process.env.INTMED_LESSON_SCREENSHOT_DIR+'/header-'+theme+'-'+language+'-'+width+'.png'});await page.locator('header.top').evaluate(header=>header.style.visibility='hidden');await gi.locator('.topic-detail').screenshot({path:process.env.INTMED_LESSON_SCREENSHOT_DIR+'/lesson-'+theme+'-'+language+'-'+width+'.png'});await page.locator('header.top').evaluate(header=>header.style.visibility='');}
    }
   }
  }
+ await header();await page.evaluate(()=>document.documentElement.dataset.theme='light');
+ const dayFace=await gi.locator('.learn-btn').first().evaluate(button=>getComputedStyle(button).backgroundImage);
+ for(const mode of ['dark','night-shift','light']){await page.locator('#themeToggleBtn').click();assert.equal(await page.locator('html').getAttribute('data-theme'),mode);assert.equal(await page.evaluate(()=>localStorage.getItem('bp_theme')),mode);const face=await gi.locator('.learn-btn').first().evaluate(button=>getComputedStyle(button).backgroundImage);assert.equal(face===dayFace,mode==='light','Actual theme toggle updates lesson button palette');}
  // A seventh topic-specific action must fill its final row too.
  const actionRow=gi.locator('.learn-row:not(.learn-row-highlights)');await actionRow.evaluate(row=>row.append(row.querySelector('button').cloneNode(true)));
  const last=await actionRow.locator('button').last().boundingBox(),rowBounds=await actionRow.boundingBox();assert(Math.abs(last.width-rowBounds.width)<1,'A partial final row grows to full width');

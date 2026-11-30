@@ -1,3 +1,12 @@
+## Theme-aware raised controls — 2026-11-30
+
+Raised lesson/personal-content controls and blue-header buttons now share a
+theme palette: pale blue faces with dark text in Day, deep blue with light text
+in Night, and warm cream/amber in Night Shift. Selected, hover and count-badge
+colors follow the theme while preserving the raised shape, layout and icons.
+Readability checks use rendered gradient colors and include count badges.
+Production evidence belongs in `release/intmed-button-themes-2026-11-30`.
+
 ## Full-width raised lesson actions — 2026-11-30
 
 The lesson, flashcard, MCQ, KF/PMP, image and table controls now use the same
