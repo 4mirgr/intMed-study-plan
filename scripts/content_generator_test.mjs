@@ -53,6 +53,17 @@ assert.equal(value.writes[1].review_revision,4);assert.equal(value.writes[1].sta
 assert.deepEqual(value.writes[1].draft_json.mcqDrafts[0].sourcePages,[1]);
 assert.equal(value.writes[1].draft_json.generation.clinicalReview,'pending_teacher');
 
+for(const prose of ['طبق سؤال ۱۲ این درمان انتخاب می‌شود.','در متن فایل آمده است.','According to question 12, use this treatment.']){
+  const previous={...lesson,lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:['متن قبلی محفوظ است.']}]};
+  const rejected=await run({outputs:['lesson'],draftJson:{documentExtraction:extraction,...previous},responses:[{lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:[prose]}]}]});
+  assert.equal(rejected.result.code,'lesson_source_narration');
+  assert.equal(rejected.writes.length,0,'source narration must not overwrite the saved lesson');
+  assert.deepEqual(rejected.result.draft,undefined);
+}
+const independent=await run({outputs:['lesson'],responses:[{lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:['در بیمار دارای علائم عصبی، ارزیابی فوری و تصویربرداری مناسب انجام می‌شود.']}]}]});
+assert.equal(independent.status,200,'independent clinical prose with structured page refs remains valid');
+assert.deepEqual(independent.writes[0].draft_json.lessonDrafts[0].sourcePages,[1]);
+
 value=await run({failOnCall:2});
 assert.equal(value.status,429);assert.equal(value.writes.length,1,'a failed assessment must preserve the completed lesson checkpoint');
 assert.equal(value.writes[0].draft_json.lessonDrafts.length,1);assert.match(value.result.message,/درسنامهٔ ذخیره‌شده محفوظ/);

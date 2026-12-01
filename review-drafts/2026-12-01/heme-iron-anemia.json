@@ -1,0 +1,759 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "heme-iron-anemia",
+  "category": "heme",
+  "targetPath": "content/heme/heme-iron-anemia/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "fa0ee243b7c18cdc9881c37e41013974d82972158a18fcd202c4de3cb518afc1",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "استخراج از فایل پکیج دکتر گودرزی «آنمی فقر آهن و سایر آنمی‌های هیپوپرولیفراتیو» — ۴۱ کیس بورد/ارتقا. فایل به‌صراحت اشاره کرده که بسیاری از سؤالات این فصل بر اساس هاریسون ۲۰۲۵ دیگر قابل‌پاسخگویی نیستند (تست تحمل آهن/Iron Tolerance Test، فرمول محاسبه آهن تزریقی، و چند نکتهٔ دیگر عملاً از ویرایش جدید حذف شده‌اند)؛ این موارد در این‌جا فقط به‌عنوان زمینهٔ مفهومی («روش‌های قدیمی») نگه داشته شده‌اند تا در صورت طرح در امتحانات قدیمی‌تر یا توسط اساتید همچنان قابل‌بازشناسی باشند، اما تأکید اصلی محتوا روی نکات هاریسون ۲۰۲۵ (که در متن با رنگ برجسته شده بودند) است.\n\nتکمیل منبع جدید: «آنمی و پلی‌سیتمی 2025.pdf» (۷ صفحه، ۱۶ سؤال)؛ بخش رویکرد عمومی به آنمی و اریتروسیتوز به درسنامه افزوده شد. متن آموزشی و سؤالات بازنویسی‌شده پیش‌نویس‌اند و نیازمند بازبینی مدرس هستند. عنوان ۲۰۲۵ و کلیدهای تاریخی فایل به‌تنهایی تأیید مستقل به‌روز بودن توصیه‌ها نیستند؛ موارد مبهم در جدول پوشش منبع مشخص شده‌اند.",
+  "sources": [
+    {
+      "id": "user-images-2026-11-11-b",
+      "title": "محدودیت‌های CBC — تصویر ارسالی مستقیم کاربر",
+      "type": "user-supplied-images",
+      "note": "اصل تصویر بدون ویرایش نگه داشته شده است. منبع اولیه و مجوز مستقل ارائه نشده و تألیفی بودن یا انتساب آن به هاریسون استنباط نشده است. نگاشت و هش در content/_imports/chat-images-2026-11-11-b.json ثبت شده‌اند."
+    },
+    {
+      "id": "user-images-2026-11-11",
+      "title": "تصاویر آموزشی ارسالی مستقیم کاربر — ۲۰ آبان ۱۴۰۵",
+      "type": "user-supplied-images",
+      "note": "نسخه‌های ارسالی بدون ویرایش نگه داشته شده‌اند. منبع اولیه، مؤلف و مجوز مستقل اعلام نشده است؛ انتساب به هاریسون یا تألیفی بودن استنباط نشده. تصاویر و توضیحات جدید پیش‌نویسِ نیازمند بازبینی‌اند. نگاشت، هش و کنترل تکرار در content/_imports/chat-images-2026-11-11.json ثبت شده است."
+    },
+    {
+      "id": "review-source-c1433cb6-273",
+      "title": "telegram-447.jpg",
+      "type": "telegram-review",
+      "sourceClass": "authored",
+      "note": "Intmwd"
+    },
+    {
+      "id": "pbs-iron-deficiency-uthman-source",
+      "title": "Iron-deficiency_Anemia,_Peripheral_Blood_Smear_(4422704616).jpg",
+      "type": "image",
+      "sourceClass": "open-license",
+      "creator": "Ed Uthman",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iron-deficiency_Anemia,_Peripheral_Blood_Smear_(4422704616).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "Original Wikimedia Commons JPEG; no visual modifications."
+    },
+    {
+      "id": "pbs-hypersegmented-erhabor-source",
+      "title": "Hypersegmented_Neutrophils.jpg",
+      "type": "image",
+      "sourceClass": "open-license",
+      "creator": "Prof. Osaro Erhabor",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hypersegmented_Neutrophils.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Original Wikimedia Commons JPEG; no visual modifications."
+    },
+    {
+      "id": "pdf-anemia-polycythemia-2025-d8b03d16",
+      "title": "5-آنمی-و-پلی-سیتمی-2025.pdf",
+      "type": "user-provided-pdf",
+      "sourceClass": "harrison-private",
+      "sha256": "d8b03d16a8443aeb7e6633423ace6d9c4670fe762abe1d9892f268aa36a0b247",
+      "pageCount": 7,
+      "note": "پکیج آموزشی ارسالی با نام نگارندگان دکتر محمد محققی، دکتر مرتضی هاشمی و دکتر محمدرضا گودرزی؛ ارجاعات صفحه به شماره فیزیکی PDF است. متن/اسکن اصلی خصوصی می‌ماند. از الگوریتم‌ها بازنویسی مفهومی انجام شده، نه بازنشر تصویر کتاب."
+    },
+    {
+      "id": "aga-ida-evaluation-2020",
+      "title": "AGA gastrointestinal evaluation of iron deficiency anemia (2020)",
+      "type": "guideline",
+      "url": "https://gastro.org/clinical-guidance/gastrointestinal-evaluation-of-iron-deficiency-anemia/",
+      "checkedAt": "2026-12-01",
+      "note": "Official numbered recommendations fetched; ferritin 45 ng/mL and conditional premenopausal versus stronger postmenopausal/men bidirectional endoscopy statements checked.",
+      "edition": "2020"
+    },
+    {
+      "id": "aga-iron-management-2024",
+      "title": "AGA Clinical Practice Update: management of iron deficiency anemia (2024)",
+      "type": "expert-review",
+      "url": "https://gastro.org/clinical-guidance/management-of-iron-deficiency-anemia/",
+      "checkedAt": "2026-12-01",
+      "note": "Official Best Practice Advice fetched; dosing at most daily, alternate-day tolerance and IV iron indications checked. Expert review statements are not graded clinical-practice guideline recommendations.",
+      "edition": "2024"
+    },
+    {
+      "id": "cmaj-erythrocytosis-2020",
+      "title": "Investigation and management of erythrocytosis (CMAJ, 2020)",
+      "type": "clinical-review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7829024/",
+      "checkedAt": "2026-12-01",
+      "note": "Full review fetched for relative/secondary erythrocytosis, oxygenation caveats, EPO and JAK2 diagnostic sequencing.",
+      "edition": "2020"
+    },
+    {
+      "id": "merck-anemia-evaluation",
+      "title": "Merck Manual Professional: evaluation of anemia",
+      "type": "clinical-reference",
+      "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/approach-to-the-patient-with-anemia/evaluation-of-anemia",
+      "checkedAt": "2026-12-01",
+      "note": "Current reference text fetched for reticulocyte count, underproduction/response and MCV interpretation; not a Harrison chapter quotation."
+    }
+  ],
+  "lesson": [
+    {
+      "heading": "دو نوع فقر آهن: مطلق و عملکردی",
+      "id": "lsn-001",
+      "paragraphs": [
+        {
+          "id": "lsn-001-p01",
+          "text": "در فقر آهن مطلق، ذخایر آهن بدن کاهش یافته‌اند؛ در محدودیت عملکردی آهن، ذخیره ممکن است وجود داشته باشد اما آهن کافی به مغز استخوان نرسد. التهاب از راه افزایش hepcidin، جذب روده‌ای و آزادسازی آهن از ماکروفاژها را محدود می‌کند؛ افزایش تقاضا هنگام تحریک اریتروپوئز نیز می‌تواند کمبود در دسترس را آشکار کند. این دو حالت ممکن است هم‌زمان باشند. در پاسخ ناکافی به ESA، پیش از افزایش دوز، وضعیت آهن، التهاب، خونریزی و سایر علل عدم پاسخ را بررسی کنید؛ نیاز و مسیر تجویز آهن به زمینه بیماری، شاخص‌های آزمایشگاهی و پاسخ قبلی وابسته است.",
+          "legacyLoc": "lesson:0:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "aga-iron-management-2024"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "سیر طبیعی پیشرفت کمبود آهن",
+      "id": "lsn-002",
+      "paragraphs": [
+        {
+          "id": "lsn-002-p01",
+          "text": "کمبود آهن به‌صورت پیوسته و مرحله‌ای پیشرفت می‌کند. مرحله اول، تعادل منفی آهن (negative iron balance) است — در این مرحله هنوز آنمی یا میکروسیتوز آشکار نداریم، اما آزمایشگاهی می‌توان کاهش فریتین، افزایش TIBC (ظرفیت اتصال آهن) و کاهش اشباع ترانسفرین را مشاهده کرد.",
+          "legacyLoc": "lesson:1:0"
+        },
+        {
+          "id": "lsn-002-p02",
+          "text": "مرحله دوم، اریتروپوئیز با کمبود آهن (iron-deficient erythropoiesis) نام دارد — این‌جاست که میکروسیتوز و هیپوکرومی برای اولین بار در خون محیطی ظاهر می‌شوند، هرچند ممکن است هنوز آنمی آشکار (افت زیر آستانه Hb طبیعی) رخ نداده باشد.",
+          "legacyLoc": "lesson:1:1"
+        },
+        {
+          "id": "lsn-002-p03",
+          "text": "مرحله سوم و نهایی، آنمی فقر آهن آشکار (IDA) است که با افت واضح هموگلوبین همراه با میکروسیتوز و هیپوکرومی بارز و RDW بالا مشخص می‌شود.",
+          "legacyLoc": "lesson:1:2"
+        }
+      ]
+    },
+    {
+      "heading": "تشخیص آزمایشگاهی و افتراق از سایر آنمی‌های میکروسیتیک",
+      "id": "lsn-003",
+      "paragraphs": [
+        {
+          "id": "lsn-003-p01",
+          "text": "فریتین پایین قوی‌ترین سرنخ معمول برای کاهش ذخایر آهن است، اما آستانه تشخیصی به زمینه وابسته است. AGA در بزرگسال دارای آنمی، آستانه ۴۵ ng/mL را برای تشخیص فقر آهن بر ۱۵ ترجیح می‌دهد. مقدار بسیار پایین اختصاصیت بالایی دارد؛ بااین‌حال، افزایش فریتین در التهاب یا بیماری مزمن می‌تواند کمبود آهن هم‌زمان را پنهان کند. در این شرایط، فریتین را کنار اشباع ترانسفرین، روند CBC و شواهد بالینی تفسیر کنید؛ نمونه‌برداری مغز استخوان آزمون روتین اولیه برای اثبات فقر آهن نیست.",
+          "legacyLoc": "lesson:2:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "aga-ida-evaluation-2020"
+            },
+            {
+              "sourceId": "aga-iron-management-2024"
+            }
+          ]
+        },
+        {
+          "id": "lsn-003-p02",
+          "text": "فریتین یک پروتئین فاز حاد است و در IBD، سرطان، CKD یا نارسایی قلبی می‌تواند با وجود محدودیت آهن طبیعی یا بالا باشد. اشباع ترانسفرین پایین، اغلب کمتر از ۲۰٪، محدودیت دسترسی به آهن را تقویت می‌کند، اما مستقل از فریتین و زمینه بیماری، یک معیار قطعی و یکسان برای همه این بیماری‌ها نیست. در موارد مبهم، reticulocyte hemoglobin یا soluble transferrin receptor می‌تواند کمک‌کننده باشد؛ دسترسی و استانداردسازی آزمون‌ها متفاوت است. آستانه‌های شروع آهن وریدی در CKD یا نارسایی قلبی باید از راهنمای اختصاصی همان بیماری گرفته شوند.",
+          "legacyLoc": "lesson:2:1",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "aga-iron-management-2024"
+            }
+          ]
+        },
+        {
+          "id": "lsn-003-p03",
+          "text": "افتراق از تالاسمی مینور نکته کلیدی دیگری است: در تالاسمی مینور، MCV به‌طور نامتناسبی پایین‌تر از شدت آنمی است (یعنی آنمی خفیف با میکروسیتوز بسیار بارز)، RDW معمولاً نرمال یا کمی بالا (نه بسیار بالا مثل IDA) است، و فریتین طبیعی یا بالاست.",
+          "legacyLoc": "lesson:2:2"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "چه کسانی نیاز به بررسی گوارشی دارند؟",
+      "id": "lsn-004",
+      "paragraphs": [
+        {
+          "id": "lsn-004-p01",
+          "text": "در مردان بزرگسال و زنان یائسه با آنمی فقر آهن تأییدشده، جست‌وجوی خونریزی یا ضایعه گوارشی، از جمله بدخیمی، اهمیت دارد. AGA برای بیمار بی‌علامت در این گروه‌ها آندوسکوپی دوطرفه، یعنی بررسی دستگاه گوارش فوقانی و کولون، را توصیه می‌کند. شدت آنمی، علائم، سابقه آزمایش‌ها و مخاطرات اقدام بر ترتیب و فوریت بررسی اثر می‌گذارند؛ پاسخ Hb به آهن، به‌تنهایی علت زمینه‌ای را بی‌اهمیت نمی‌کند.",
+          "legacyLoc": "lesson:3:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "aga-ida-evaluation-2020"
+            }
+          ]
+        },
+        {
+          "id": "lsn-004-p02",
+          "text": "در زنان پیش از یائسگی، حجم خونریزی قاعدگی و بارداری را بررسی کنید، اما وجود قاعدگی همه علل گوارشی را منتفی نمی‌کند. AGA حتی در فرد بی‌علامت، آندوسکوپی دوطرفه را به‌صورت پیشنهاد مشروط مطرح می‌کند؛ تصمیم با توجه به سن، احتمال علت جایگزین، علائم هشدار، سابقه خانوادگی و ترجیح بیمار گرفته می‌شود. در بیمار دارای علت محتمل قاعدگی و خطر گوارشی پایین، درمان اولیه با آهن و پیگیری پاسخ می‌تواند بخشی از تصمیم مشترک باشد؛ عدم پاسخ، عود یا علائم هشدار، بررسی بیشتر را تقویت می‌کند.",
+          "legacyLoc": "lesson:3:1",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "aga-ida-evaluation-2020"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "اصول درمان با آهن خوراکی",
+      "id": "lsn-005",
+      "paragraphs": [
+        {
+          "id": "lsn-005-p01",
+          "text": "نمک‌های آهن خوراکی مانند ferrous sulfate، ferrous fumarate و ferrous gluconate گزینه‌های رایج‌اند؛ برتری همگانی یک فرآورده بر دیگری ثابت نشده و قیمت و تحمل بیمار اهمیت دارند. دوز را بر حسب آهن المنتال بخوانید، زیرا مقدار آن در قرص‌های مختلف یکسان نیست؛ برای نمونه، قرص رایج ferrous sulfate با وزن نمک ۳۲۵ mg معمولاً حدود ۶۵ mg آهن المنتال دارد. مقدار نوشته‌شده روی جعبه و شکل دارویی را پیش از تجویز بررسی کنید.",
+          "legacyLoc": "lesson:4:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "aga-iron-management-2024"
+            }
+          ]
+        },
+        {
+          "id": "lsn-005-p02",
+          "text": "آهن خوراکی معمولاً بیش از یک بار در روز لازم نیست. افزایش hepcidin پس از دریافت آهن، جذب دوزهای نزدیک به هم را محدود می‌کند و تقسیم مکرر دوز می‌تواند عوارض گوارشی را بیشتر کند. تجویز یک‌روزدرمیان در بعضی بیماران بهتر تحمل می‌شود و می‌تواند جذب مشابه یا مناسبی داشته باشد؛ بااین‌حال، برای همه بیماران الزاماً از تجویز روزانه برتر نیست. برنامه را بر اساس مقدار آهن المنتال، شدت کمبود، تحمل و پاسخ Hb و فریتین تنظیم کنید.",
+          "legacyLoc": "lesson:4:1",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "aga-iron-management-2024"
+            }
+          ]
+        },
+        {
+          "id": "lsn-005-p03",
+          "text": "مصرف با معده خالی جذب آهن را بهتر می‌کند، ولی در صورت عوارض گوارشی می‌توان شیوه مصرف را برای حفظ پایبندی تعدیل کرد. چای، قهوه و بعضی اجزای غذا جذب آهن غیرهم را کاهش می‌دهند و بهتر است هم‌زمان با مکمل مصرف نشوند. AGA افزودن ویتامین C را برای کمک به جذب پیشنهاد می‌کند؛ این توصیه به معنی اثبات یک حجم مشخص آب‌میوه یا وجود یک رژیم برتر برای تمام بیماران نیست. تحمل بیمار و اصلاح علت کمبود، از اصرار بر یک دستور غذایی ثابت مهم‌ترند.",
+          "legacyLoc": "lesson:4:2",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "aga-iron-management-2024"
+            }
+          ]
+        },
+        {
+          "id": "lsn-005-p04",
+          "text": "درمان معمولاً حداقل ۳ ماه ادامه می‌یابد تا هم هموگلوبین نرمال شود و هم ذخایر آهن بازسازی شوند — قطع زودهنگام درمان بلافاصله پس از نرمال‌شدن Hb، خطر عود سریع را افزایش می‌دهد.",
+          "legacyLoc": "lesson:4:3"
+        },
+        {
+          "id": "lsn-005-p05",
+          "text": "معیار «پاسخ ناکافی» که باید علت آن (عدم رعایت دارو، خونریزی مداوم، سوءجذب) جستجو شود: عدم رتیکولوسیتوز پس از ۱ هفته، یا افزایش Hb کمتر از ۱ گرم بر دسی‌لیتر پس از ۲ هفته درمان منظم.",
+          "legacyLoc": "lesson:4:4"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "اندیکاسیون‌های آهن وریدی",
+      "id": "lsn-006",
+      "paragraphs": [
+        {
+          "id": "lsn-006-p01",
+          "text": "آهن وریدی در عدم تحمل آهن خوراکی، پاسخ ناکافی ذخایر با وجود مصرف مناسب، یا سوءجذب قابل توجه مانند بعضی وضعیت‌های پس از جراحی باریاتریک مطرح می‌شود. خونریزی مداوم، IBD فعال و محدودیت زمان برای اصلاح کمبود نیز می‌توانند انتخاب آن را تقویت کنند. Hb پایین به‌تنهایی یک دستور همگانی برای آهن وریدی یا تزریق RBC نیست؛ سرعت افت، علائم، پایداری و فوریت درمان تعیین‌کننده‌اند. در CKD، نارسایی قلبی و سرطان، اندیکاسیون و آستانه‌های آهن را با راهنمای اختصاصی و وضعیت عفونت و بار آهن تطبیق دهید و اهداف یک بیماری را به دیگری تعمیم ندهید.",
+          "legacyLoc": "lesson:5:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "aga-iron-management-2024"
+            }
+          ]
+        },
+        {
+          "id": "lsn-006-p02",
+          "text": "Ferric carboxymaltose به‌دلیل امکان تزریق دوز بالا در یک یا دو نوبت، فرآورده پرکاربردی برای شرایط زمان‌محدود (مثل پیش از جراحی الکتیو) است.",
+          "legacyLoc": "lesson:5:1"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "جمع‌بندی نکات امتحانی",
+      "id": "lsn-007",
+      "paragraphs": [
+        {
+          "id": "lsn-007-p01",
+          "text": "مسیر تصمیم‌گیری در فقر آهن از تأیید کمبود به یافتن علت و سپس ارزیابی پاسخ می‌رسد. فریتین پایین تشخیص را تقویت می‌کند؛ فریتین طبیعی در التهاب آن را رد نمی‌کند و TSAT باید در زمینه تفسیر شود. در مردان بزرگسال و زنان یائسه، بررسی گوارشی دوطرفه اهمیت دارد؛ در زنان پیش از یائسگی تصمیم فردی است. آهن خوراکی حداکثر روزی یک بار یا در بیمار مناسب یک‌روزدرمیان داده می‌شود. عدم پاسخ، بررسی پایبندی، خونریزی و سوءجذب را می‌طلبد؛ عدم تحمل یا جذب ناکافی می‌تواند مسیر را به آهن وریدی تغییر دهد. برای افتراق تالاسمی، MCV نامتناسب با شدت آنمی، شمارش RBC و آزمایش‌های اختصاصی را کنار وضعیت آهن ببینید.",
+          "legacyLoc": "lesson:6:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "aga-ida-evaluation-2020"
+            },
+            {
+              "sourceId": "aga-iron-management-2024"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "anemia25-evaluation",
+      "heading": "رویکرد عمومی به آنمی: پیش از اتکا به MCV، پاسخ مغز استخوان را بسنجید",
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+          "pages": [
+            1,
+            3
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "anemia25-evaluation-p1",
+          "text": "در ارزیابی آنمی، CBC، شمارش رتیکولوسیت و مورفولوژی خون محیطی مکمل یکدیگرند. شمارش مطلق رتیکولوسیتِ بالا پاسخ تولیدی را مطرح می‌کند و مسیر بررسی را به سمت خونریزی یا همولیز می‌برد؛ پاسخ رتیکولوسیتی پایین یا نامتناسب با شدت آنمی، اختلال تولید را مطرح می‌کند. درصد رتیکولوسیت خام به‌تنهایی در آنمی شدید گمراه‌کننده است، زیرا مخرج آن تعداد گلبول‌های قرمزِ کاهش‌یافته است.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:7:0"
+        },
+        {
+          "id": "anemia25-evaluation-p2",
+          "text": "در آنمی شدید، درصد رتیکولوسیت خام ممکن است بیش از واقع پاسخ تولیدی را نشان دهد. درصد تصحیح‌شده تقریباً از درصد رتیکولوسیت × نسبت Hct بیمار به Hct مرجع به دست می‌آید؛ استفاده از نسبت Hb یک تقریب عملی است. برای مثال، Retic برابر ۹٪ و Hb برابر ۵ در برابر Hb مرجع ۱۵، مقدار تقریبی ۳٪ می‌دهد. RPI علاوه بر این تصحیح، به ضریب بلوغ رتیکولوسیت وابسته است؛ بنابراین ۳٪ را بدون آن ضریب، RPI قطعی ننامید. شمارش مطلق رتیکولوسیت به تصحیح مخرج نیاز ندارد، اما همچنان باید متناسب با شدت آنمی تفسیر شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                1,
+                3
+              ]
+            },
+            {
+              "sourceId": "merck-anemia-evaluation"
+            }
+          ],
+          "legacyLoc": "lesson:7:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "anemia25-mcv",
+      "heading": "شاخه‌های MCV و جایگاه آزمایش مغز استخوان",
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+          "pages": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "anemia25-mcv-p1",
+          "text": "در پاسخ تولیدی ناکافی، MCV مسیر افتراق را محدود می‌کند. میکروسیتوز همراه فریتین پایین به نفع فقر آهن است؛ میکروسیتوز با فریتین طبیعی یا بالا، بسته به زمینه، بررسی التهاب، تالاسمی و آنمی سیدروبلاستیک را می‌طلبد. آنمی التهابی می‌تواند نورموسیتیک یا میکروسیتیک باشد. MCV یک ابزار جهت‌دهنده است؛ وجود کمبودهای ترکیبی یا بیماری هم‌زمان می‌تواند آن را به محدوده طبیعی برگرداند و به‌تنهایی هیچ تشخیص را قطعی یا منتفی نمی‌کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "sourceId": "merck-anemia-evaluation"
+            }
+          ],
+          "legacyLoc": "lesson:8:0",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "anemia25-mcv-p2",
+          "text": "در آنمی نورموسیتیک، فقر آهن اولیه را تنها با MCV طبیعی کنار نگذارید. در کنار فریتین، عملکرد کلیه، التهاب، اختلالات متابولیک و در صورت قرائن بالینی بیماری پلاسماسل یا آسیب مغز استخوان بررسی می‌شوند. آنمی هیپوپرولیفراتیوِ توضیح‌داده‌نشده با ذخایر آهن کافی، سیتوپنی‌های همراه یا اسمیر غیرطبیعی، می‌تواند نیازمند بررسی مغز استخوان باشد؛ بیوپسی برای هر آنمی نورموسیتیک اقدام نخست نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:8:1"
+        },
+        {
+          "id": "anemia25-mcv-p3",
+          "text": "در ماکروسیتوز، شکل گلبول‌ها و نوتروفیل‌ها اهمیت دارد: ماکروسیت‌های بیضوی و hypersegmentation بررسی B12/فولات را مطرح می‌کنند؛ ماکروسیت‌های گرد می‌توانند با الکل یا بیماری کبد مرتبط باشند. داروها و MDS نیز در افتراق قرار دارند و باید با زمینهٔ بالینی و سایر رده‌های خونی سنجیده شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:8:2"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "anemia25-confirm-erythrocytosis",
+      "heading": "Hb یا Hct بالا: ابتدا پایداری و هیپوکسی را بررسی کنید",
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+          "pages": [
+            1,
+            2,
+            4,
+            6,
+            7
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "anemia25-confirm-erythrocytosis-p1",
+          "text": "افزایش Hb یا Hct آغاز بررسی اریتروسیتوز است و به‌تنهایی تشخیص PV محسوب نمی‌شود. CBCهای قبلی، تکرار آزمایش در وضعیت حجم مناسب و بررسی مصرف دیورتیک یا دهیدراتاسیون به افتراق افزایش پایدار از هموکنسانتره‌شدن کمک می‌کنند. در افزایش خفیف و بی‌علامت می‌توان تکرار برنامه‌ریزی‌شده انجام داد؛ اما افزایش شدید، علائم هیپرویسکوزیته یا قرائن ترومبوز، بررسی زودتر را می‌طلبند. فاصله تکرار آزمایش باید با فوریت بالینی تعیین شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                1,
+                2,
+                4,
+                6,
+                7
+              ]
+            },
+            {
+              "sourceId": "cmaj-erythrocytosis-2020"
+            }
+          ],
+          "legacyLoc": "lesson:9:0",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "anemia25-confirm-erythrocytosis-p2",
+          "text": "در ارزیابی اریتروسیتوز، اشباع اکسیژن، سابقه سیگار، آپنه خواب، بیماری قلبی‌ریوی و زندگی در ارتفاع را بررسی کنید. اشباع ظاهراً طبیعی، آپنه خواب، هموگلوبین با میل زیاد به اکسیژن یا carboxyhemoglobinemia را رد نمی‌کند. EPO و آزمایش JAK2 بر اساس احتمال پیش‌آزمون و گاه به‌صورت هم‌زمان درخواست می‌شوند؛ مسیر بررسی نباید به یک ترتیب خشک آزمایشگاهی محدود شود. اندازه‌گیری رادیونوکلئیدی توده RBC به‌دلیل دسترسی محدود، آزمون روتین اولیه در بسیاری از مراکز نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                1,
+                2,
+                4,
+                6,
+                7
+              ]
+            },
+            {
+              "sourceId": "cmaj-erythrocytosis-2020"
+            }
+          ],
+          "legacyLoc": "lesson:9:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "anemia25-secondary",
+      "heading": "EPO بالا و اشباع ظاهراً طبیعی: سیگار و علل ثانویه را فراموش نکنید",
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "anemia25-secondary-p1",
+          "text": "افزایش EPO مسیر بررسی را عمدتاً به سمت علل ثانویه هدایت می‌کند: هیپوکسی، بیماری‌های کلیوی، تومورهای تولیدکنندهٔ EPO و برخی علل ارثیِ پاسخ به اکسیژن. در فرد سیگاری، پالس‌اکسی‌متری ظاهراً طبیعی مواجهه با CO را رد نمی‌کند؛ اندازه‌گیری carboxyhemoglobin می‌تواند از رفتن زودهنگام به سمت تشخیص PV جلوگیری کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:10:0"
+        },
+        {
+          "id": "anemia25-secondary-p2",
+          "text": "در فرد غیرسیگاری با EPO بالا و بدون هیپوکسی آشکار، شرح‌حال خانوادگی، هموگلوبین با میل زیاد به اکسیژن و بیماری کلیوی بررسی می‌شوند. تصویربرداری هدفمند شکم و لگن، متناسب با شواهد، می‌تواند توده‌ها یا کیست‌های کلیه و برخی تومورهای کبدی یا سایر منابع EPO را آشکار کند. نباید از EPO بالا به‌تنهایی نام یک تومور را حدس زد؛ علائم موضعی، معاینه و بررسی‌های قبلی مسیر را تعیین می‌کنند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:10:1"
+        }
+      ]
+    },
+    {
+      "id": "anemia25-primary",
+      "heading": "EPO پایین یا طبیعی و پیوند با مبحث PV، ET و PMF",
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+          "pages": [
+            2,
+            3,
+            6,
+            7
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "anemia25-primary-p1",
+          "text": "EPO پایین همراه اریتروسیتوز پایدار احتمال یک فرایند اولیه مانند PV را افزایش می‌دهد؛ EPO طبیعی آن را به‌تنهایی رد نمی‌کند. آزمایش JAK2 باید همراه شمارش سلول‌ها، معاینه طحال و معیارهای تشخیصی تفسیر شود. در بیمار با احتمال بالینی قابل توجه و JAK2 V617F منفی، بررسی JAK2 exon 12 و مغز استخوان ممکن است لازم شود. یک نتیجه منفی، به‌ویژه اگر دامنه آزمون محدود باشد، پایان قطعی بررسی نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                2,
+                3,
+                6,
+                7
+              ]
+            },
+            {
+              "sourceId": "cmaj-erythrocytosis-2020"
+            }
+          ],
+          "legacyLoc": "lesson:11:0",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "anemia25-primary-p2",
+          "text": "لوکوسیتوز، ترومبوسیتوز، اسپلنومگالی یا ترومبوز در محل غیرمعمول، احتمال نئوپلاسم میلوپرولیفراتیو را بالا می‌برند. بررسی مغز استخوان می‌تواند بخشی از تشخیص PV و افتراق آن از سایر MPNها باشد؛ ضرورت آن به معیارهای کامل و شرایط بیمار وابسته است. ارزیابی ژنتیک و مورفولوژی مکمل هم‌اند. معیارهای PV، ET و PMF و درمان اختصاصی آن‌ها در مبحث مستقل نئوپلاسم‌های میلوپرولیفراتیو دنبال می‌شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                2,
+                3,
+                6,
+                7
+              ]
+            },
+            {
+              "sourceId": "cmaj-erythrocytosis-2020"
+            }
+          ],
+          "legacyLoc": "lesson:11:1",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "anemia25-primary-p3",
+          "text": "فلبوتومی در کنترل PV نقش محوری دارد، اما عبارت «فقط فلبوتومی» معادل برنامهٔ درمان تمام بیماران نیست. درمان به خطر ترومبوز، علائم، وضعیت خونریزی و سایر عوامل فردی وابسته است. برای اریتروسیتوز ثانویه نیز فلبوتومی یا اهداف درمان PV را خودکار تعمیم ندهید.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-anemia-polycythemia-2025-d8b03d16",
+              "pages": [
+                2,
+                3,
+                6,
+                7
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:11:2"
+        }
+      ],
+      "reviewStatus": "draft"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "flashcards": [
+        {
+          "id": "iron-fc-4",
+          "front": "How should normal or high ferritin with low TSAT be interpreted during chronic inflammation?",
+          "back": "Inflammation can raise ferritin and conceal coexisting iron deficiency. Low TSAT supports restricted iron availability but is not a universal diagnostic rule independent of ferritin and disease context; CKD and heart failure have disease-specific criteria."
+        },
+        {
+          "id": "iron-fc-5",
+          "front": "For which asymptomatic adults with iron-deficiency anemia does AGA strongly recommend bidirectional endoscopy?",
+          "back": "Adult men and postmenopausal women. In premenopausal women, bidirectional endoscopy is also suggested, but conditionally; menstrual losses, GI risk, patient preference and follow-up of response inform shared decisions."
+        },
+        {
+          "id": "iron-fc-6",
+          "front": "What does AGA advise about oral iron frequency and alternate-day dosing?",
+          "back": "Give oral iron at most once daily. Alternate-day dosing may be better tolerated by some patients with similar or adequate absorption; universal superiority over daily dosing has not been established."
+        },
+        {
+          "id": "iron-fc-7",
+          "front": "What is the role of vitamin C with oral iron?",
+          "back": "AGA advises adding vitamin C to aid absorption. This does not establish a fixed juice volume or one universally superior combination; tolerability, adherence and hemoglobin/ferritin response remain important."
+        },
+        {
+          "id": "iron-fc-11",
+          "front": "Which circumstances favor intravenous iron rather than continuing oral iron?",
+          "back": "Oral intolerance, failure of iron stores to improve despite an adequate trial, or a condition causing malabsorption. Ongoing bleeding and urgency also inform the decision; hemoglobin or TSAT alone is not a universal threshold, and CKD or heart failure require disease-specific criteria."
+        }
+      ],
+      "mcq": [
+        {
+          "id": "iron-mcq-20",
+          "stem": "A 42-year-old woman with heavy menstrual bleeding has hemoglobin 10.2 g/dL and ferritin 8 ng/mL. She is hemodynamically stable, has no known malabsorption, and evaluation of the bleeding cause is underway. Which initial oral iron schedule best fits AGA 2024 advice?",
+          "options": [
+            "About 65 mg elemental iron at most once daily; consider alternate-day dosing if tolerability is problematic",
+            "The same elemental iron dose every 8 hours to guarantee greater absorption",
+            "The same elemental iron dose every 12 hours even if gastrointestinal adverse effects occur",
+            "The same elemental iron dose once weekly as the standard correction regimen"
+          ],
+          "explanation": "AGA advises oral iron at most once daily. Repeated daily doses may raise hepcidin and gastrointestinal adverse effects without the expected absorption benefit. Alternate-day dosing may be better tolerated, but is not universally superior. Monitor hemoglobin, stores and continued bleeding.",
+          "optionExplanations": [
+            "Correct: at most once-daily dosing with adjustment for tolerability fits AGA advice.",
+            "Three daily doses do not guarantee greater absorption and may increase adverse effects.",
+            "Forcing twice-daily dosing despite adverse effects undermines adherence and has no established advantage over at-most-daily dosing.",
+            "Once-weekly dosing is not the standard correction schedule in this guidance."
+          ]
+        }
+      ]
+    }
+  },
+  "assessmentRevisions": {
+    "mcq": [
+      {
+        "id": "iron-mcq-20",
+        "stem": "زن ۴۲ساله با خونریزی قاعدگی زیاد، Hb برابر 10.2 g/dL و فریتین 8 ng/mL مراجعه می‌کند. پایدار است، سوءجذب شناخته‌شده ندارد و درمان علت خونریزی نیز پیگیری می‌شود. برای شروع آهن خوراکی، کدام برنامه با توصیه AGA 2024 سازگارتر است؟",
+        "options": [
+          "آهن المنتال حدود ۶۵ mg حداکثر روزی یک بار؛ در صورت مشکل تحمل، بررسی مصرف یک‌روزدرمیان",
+          "همان دوز آهن المنتال هر ۸ ساعت برای افزایش قطعی جذب",
+          "همان دوز آهن المنتال هر ۱۲ ساعت، حتی اگر عوارض گوارشی ایجاد شود",
+          "همان دوز آهن المنتال فقط یک بار در هفته به‌عنوان برنامه استاندارد اصلاح کمبود"
+        ],
+        "correctIndex": 0,
+        "explanation": "AGA مصرف آهن خوراکی را بیش از یک بار در روز توصیه نمی‌کند. دوزهای متعدد می‌توانند با افزایش hepcidin و عوارض گوارشی، مزیت جذب مورد انتظار را نداشته باشند. مصرف یک‌روزدرمیان در بعضی بیماران بهتر تحمل می‌شود، اما برتری همگانی آن بر مصرف روزانه ثابت نشده است. پاسخ Hb و ذخایر و ادامه خونریزی باید پیگیری شوند.",
+        "optionExplanations": [
+          "پاسخ درست؛ حداکثر یک نوبت روزانه و تعدیل برنامه بر اساس تحمل با توصیه AGA سازگار است.",
+          "تقسیم دوز سه‌بار در روز جذب را به‌طور قطعی بیشتر نمی‌کند و می‌تواند عوارض را افزایش دهد.",
+          "تداوم اجباری دوز دوبار در روز با وجود عارضه، به پایبندی آسیب می‌زند و بر مصرف حداکثر روزانه مزیت ثابت‌شده‌ای ندارد.",
+          "دوز هفتگی در این راهنما برنامه استاندارد اصلاح آنمی فقر آهن نیست."
+        ],
+        "origin": "authored",
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "aga-iron-management-2024"
+          }
+        ]
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "iron-fc-4",
+        "front": "در التهاب مزمن، فریتین طبیعی یا بالا و TSAT پایین را چگونه تفسیر می‌کنیم؟",
+        "back": "التهاب می‌تواند فریتین را بالا ببرد و کمبود آهن هم‌زمان را پنهان کند. TSAT پایین محدودیت دسترسی به آهن را تقویت می‌کند، اما مستقل از فریتین و زمینه بیماری معیار قطعی یکسانی برای همه نیست؛ آستانه‌های CKD و نارسایی قلبی اختصاصی‌اند.",
+        "tags": [
+          "diagnosis",
+          "pitfall"
+        ],
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "aga-iron-management-2024"
+          }
+        ]
+      },
+      {
+        "id": "iron-fc-5",
+        "front": "AGA برای کدام بزرگسالان بی‌علامتِ دارای آنمی فقر آهن، آندوسکوپی دوطرفه را با توصیه قوی مطرح می‌کند؟",
+        "back": "مردان بزرگسال و زنان یائسه. در زنان پیش از یائسگی نیز بررسی دوطرفه پیشنهاد می‌شود، اما توصیه مشروط است و تصمیم با توجه به علت محتمل قاعدگی، خطر گوارشی، ترجیح بیمار و پیگیری پاسخ گرفته می‌شود.",
+        "tags": [
+          "workup",
+          "GI"
+        ],
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "aga-ida-evaluation-2020"
+          }
+        ]
+      },
+      {
+        "id": "iron-fc-6",
+        "front": "توصیه AGA درباره دفعات مصرف آهن خوراکی و جایگاه تجویز یک‌روزدرمیان چیست؟",
+        "back": "آهن خوراکی حداکثر روزی یک بار داده شود. تجویز یک‌روزدرمیان در بعضی بیماران بهتر تحمل می‌شود و می‌تواند جذب مشابه یا مناسبی داشته باشد؛ برتری همگانی آن بر تجویز روزانه اثبات نشده است.",
+        "tags": [
+          "treatment",
+          "dosing"
+        ],
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "aga-iron-management-2024"
+          }
+        ]
+      },
+      {
+        "id": "iron-fc-7",
+        "front": "ویتامین C در برنامه آهن خوراکی چه جایگاهی دارد؟",
+        "back": "AGA افزودن ویتامین C را برای کمک به جذب پیشنهاد می‌کند. این توصیه، یک حجم ثابت آب‌میوه یا ترکیب همگانیِ برتر را اثبات نمی‌کند؛ تحمل، پایبندی و پاسخ Hb و فریتین همچنان تعیین‌کننده‌اند.",
+        "tags": [
+          "treatment",
+          "dosing"
+        ],
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "aga-iron-management-2024"
+          }
+        ]
+      },
+      {
+        "id": "iron-fc-11",
+        "front": "چه شرایطی انتخاب آهن وریدی به‌جای ادامه آهن خوراکی را تقویت می‌کنند؟",
+        "back": "عدم تحمل خوراکی، بهبودنیافتن ذخایر با وجود مصرف مناسب، یا بیماری همراهِ سوءجذب. خونریزی مداوم و ضرورت اصلاح سریع نیز در تصمیم اثر دارند؛ Hb یا یک TSAT منفرد، آستانه همگانی برای همه بیماران نیست و CKD یا نارسایی قلبی معیارهای اختصاصی دارند.",
+        "tags": [
+          "treatment",
+          "IV-iron"
+        ],
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "aga-iron-management-2024"
+          }
+        ]
+      }
+    ]
+  }
+}

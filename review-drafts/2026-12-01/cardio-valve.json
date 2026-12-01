@@ -1,0 +1,567 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "cardio-valve",
+  "category": "cardio",
+  "targetPath": "content/cardio/cardio-valve/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "d6613f8d84fc18f6a4db1317cf9eddf5c5cedd699d018dcb2f9c5ca19ce42879",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "درسنامه تألیفی و پیش‌نویس بازبینی، متناسب با رزیدنت داخلی؛ بر پایه فایل ارسالی و منابع مستقل مشخص‌شده. دسترسی مستقیم به متن اشتراکی یا تأیید نهایی مدرس ادعا نمی‌شود.",
+  "sources": [
+    {
+      "id": "upload-9dfc4e5807f2",
+      "title": "6-اپروچ-به-بیمار-با-سوفل-قلبی.pdf",
+      "status": "reference",
+      "checkedAt": "2026-12-01",
+      "fileName": "6-اپروچ-به-بیمار-با-سوفل-قلبی.pdf",
+      "sha256": "9dfc4e5807f2b37a9b3c61de3b8e634c79c90f97e3f6c9bbe846d6e28e7642ee",
+      "pageCount": 5,
+      "provenance": "user-upload",
+      "rights": "Private study; public redistribution rights not established.",
+      "verification": "All native-text pages extracted and read; embedded raster figures inventoried and contact sheets visually checked. Source key conflicts are not promoted to clinical facts.",
+      "type": "user-supplied-pdf"
+    },
+    {
+      "id": "bse-bhvs-tte-2022",
+      "title": "BSE/BHVS 2022؛ اجماع اندیکاسیون و تریاژ اکوکاردیوگرافی",
+      "status": "final",
+      "checkedAt": "2026-12-01",
+      "verification": "Full published consensus read; Table1 murmur indications and urgency checked. This is a consensus, not a new 2025 valvular intervention guideline.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9277869/",
+      "type": "clinical-guideline"
+    },
+    {
+      "id": "merck-auscultation-2026",
+      "title": "Merck Professional؛ سمع قلب و مانورهای دینامیک",
+      "status": "reference",
+      "checkedAt": "2026-12-01",
+      "verification": "Relevant search-retrieved text and dynamic-manoeuvre table read on 1 December2026. No publication/update date inferred; educational reference, not a guideline.",
+      "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiac-auscultation",
+      "type": "clinical-reference"
+    }
+  ],
+  "lesson": [
+    {
+      "id": "murmur-framework",
+      "heading": "سوفل را توصیف کنید، سپس علت را پیشنهاد دهید",
+      "paragraphs": [
+        {
+          "id": "murmur-framework-p1",
+          "text": "برای هر سوفل، زمان نسبت به S1 و S2، محل حداکثر شدت، انتشار، شکل، فرکانس، شدت و پاسخ به تنفس/مانورها ثبت می‌شود. لمس نبض کاروتید به تفکیک سیستول از دیاستول کمک می‌کند؛ تشخیص بر پایه محل سمع به‌تنهایی خطاپذیر است. نبض، S2، کلیک، opening snap، JVP و علائم احتقان بخشی از همان معاینه‌اند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "bse-bhvs-tte-2022"
+            },
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                1,
+                2,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "murmur-framework-p2",
+          "text": "شدت سوفل معادل شدت بیماری نیست؛ ضایعه شدید با برون‌ده کم یا نارسایی حاد دریچه ممکن است سوفل کوتاه یا کم‌صدا داشته باشد. سنکوپ فعالیتی، درد قفسه سینه، نارسایی قلب، هیپوکسمی یا تب همراه سوفل جدید، اولویت را از نام‌گذاری صرف به ارزیابی فوری ضایعه مهم تغییر می‌دهد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "bse-bhvs-tte-2022"
+            },
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                1,
+                2,
+                4,
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "bse-bhvs-tte-2022"
+        },
+        {
+          "sourceId": "merck-auscultation-2026"
+        },
+        {
+          "sourceId": "upload-9dfc4e5807f2",
+          "pages": [
+            1,
+            2,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "murmur-systolic",
+      "heading": "سوفل‌های سیستولیک؛ انسداد خروجی یا پس‌زدن خون؟",
+      "paragraphs": [
+        {
+          "id": "murmur-systolic-p1",
+          "text": "سوفل crescendo–decrescendo میدسیستولیک، AS، PS، انسداد دینامیک LVOT یا افزایش جریان را مطرح می‌کند. سوفل AS معمولاً در قاعده راست و با انتشار به گردن شنیده می‌شود؛ نبض کم‌دامنه و دیررس و A2 کم‌صدا به ضایعه مهم کمک می‌کنند. در HCM انسدادی، محل کنار چپ جناغ/اپکس و افزایش شدت با کاهش حجم LV کمک‌کننده‌اند؛ افتراق نهایی با اکو است.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "murmur-systolic-p2",
+          "text": "سوفل هولوسیستولیک در اپکس با انتشار به آگزیلا، MR را مطرح می‌کند؛ در کنار تحتانی چپ جناغ، TR و VSD در افتراق‌اند. افزایش TR با دم و موج c–v برجسته JVP به نارسایی راست کمک می‌کنند. کلیک غیرایجکشن همراه سوفل دیرسیستولیک به نفع MVP است؛ وجود کلیک و تغییر زمان آن از یک پاسخ منفرد به والسالوا ارزشمندتر است.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "merck-auscultation-2026"
+        },
+        {
+          "sourceId": "upload-9dfc4e5807f2",
+          "pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "murmur-diastolic",
+      "heading": "سوفل دیاستولیک و AR حاد یا مزمن",
+      "paragraphs": [
+        {
+          "id": "murmur-diastolic-p1",
+          "text": "سوفل دیاستولیک معمولاً پاتولوژیک است و بررسی ساختاری می‌خواهد. AR مزمن، سوفل early-diastolic decrescendo با فرکانس بالا ایجاد می‌کند که با دیافراگم و در حالت خم‌شدن به جلو در بازدم بهتر شنیده می‌شود. بیماری ریشه آئورت می‌تواند انتشار راست پاراسترنال را برجسته کند؛ ضایعه لت بیشتر در کنار چپ جناغ شنیده می‌شود، ولی این الگوها قطعی نیستند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "bse-bhvs-tte-2022"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "murmur-diastolic-p2",
+          "text": "در AR شدید مزمن، فشار نبض وسیع، نبض جهنده و سوفل جریان سیستولیک ممکن‌اند؛ وجود سوفل سیستولیک الزاماً AS هم‌زمان را ثابت نمی‌کند. Austin Flint یک رامبل اپیکال ناشی از AR شدید است و مساوی MS نیست. در AR حاد، افت فشار، ادم ریه و سوفل کوتاه‌تر/کم‌صداتر ممکن است با نبود نشانه‌های محیطی کلاسیک همراه باشد؛ فوریت بالینی را با آرام بودن سوفل کم‌اهمیت نکنید.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "bse-bhvs-tte-2022"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                4,
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "merck-auscultation-2026"
+        },
+        {
+          "sourceId": "bse-bhvs-tte-2022"
+        },
+        {
+          "sourceId": "upload-9dfc4e5807f2",
+          "pages": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "murmur-preload",
+      "heading": "ایستادن، والسالوا و چمباتمه؛ منطق پیش‌بار",
+      "paragraphs": [
+        {
+          "id": "murmur-preload-p1",
+          "text": "فاز فشارآوردن والسالوا و ایستادن ناگهانی، بازگشت وریدی و حجم LV را کم می‌کنند؛ شدت بیشتر سوفل‌ها کاهش می‌یابد. در HCM انسدادی، حفره کوچک‌تر انسداد دینامیک را تشدید و سوفل را بلندتر می‌کند. در MVP، کلیک به S1 نزدیک‌تر و سوفل دیرسیستولیک زودتر شروع و طولانی‌تر می‌شود؛ نتیجه را با زمان‌بندی واقعی صداها گزارش کنید.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "murmur-preload-p2",
+          "text": "چمباتمه هم پیش‌بار و هم پس‌بار را افزایش می‌دهد و معمولاً سوفل HCM را کاهش می‌دهد؛ در MVP کلیک دیرتر و سوفل کوتاه‌تر می‌شود. بالا آوردن غیرفعال پاها نیز پیش‌بار را بیشتر می‌کند. پاسخ مانور در بیمار ناپایدار یا دارای سنکوپ نباید برای تأخیر در اکو یا تحریک علائم تکرار شود.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "merck-auscultation-2026"
+        },
+        {
+          "sourceId": "upload-9dfc4e5807f2",
+          "pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "murmur-afterload",
+      "heading": "Handgrip، تنفس و نبض کاروتید",
+      "paragraphs": [
+        {
+          "id": "murmur-afterload-p1",
+          "text": "Handgrip ایزومتریک، مقاومت سیستمیک و پس‌بار را بالا می‌برد و معمولاً MR و AR را برجسته‌تر می‌کند؛ سوفل HCM معمولاً کاهش می‌یابد. افزایش بازگشت وریدی سمت راست در دم، اغلب TR و دیگر صداهای راست را تقویت می‌کند. این پاسخ‌ها وابسته به جریان، وضعیت و کیفیت مانورند و به‌تنهایی تشخیص قطعی نمی‌سازند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                1,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "murmur-afterload-p2",
+          "text": "نبض parvus et tardus به AS مهم کمک می‌کند؛ upstroke سریع یا نبض دو قله‌ای می‌تواند در HCM یا AR شدید دیده شود. در MVP، کلیک و سوفل دیرسیستولیک محور افتراق‌اند و LVH الزام تشخیصی آن نیست. مشاهده شکل نبض و سمع، فرضیه بالینی را می‌سازند؛ اکو آناتومی، گرادیان و عملکرد بطن را مشخص می‌کند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                1,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "merck-auscultation-2026"
+        },
+        {
+          "sourceId": "upload-9dfc4e5807f2",
+          "pages": [
+            1,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "murmur-echo",
+      "heading": "چه کسی به اکو نیاز دارد و چه کسی فوریت دارد؟",
+      "paragraphs": [
+        {
+          "id": "murmur-echo-p1",
+          "text": "سوفل همراه علائم قلبی/تنفسی، یا سوفل در فرد بی‌علامت با شواهد دیگر بیماری ساختاری، اندیکاسیون TTE است. سوفل دیاستولیک، هولوسیستولیک یا دیرسیستولیک و سوفل میدسیستولیک پرشدت یا دارای تریل، احتمال بیماری ساختاری را بیشتر می‌کنند. سوفل همراه سنکوپ یا علائم شدید نارسایی قلب باید فوری‌تر ارزیابی شود.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "bse-bhvs-tte-2022"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "murmur-echo-p2",
+          "text": "سوفل innocent معمولاً کوتاه، میدسیستولیک و درجه ۱–۲ است و با S2 طبیعی، نبود کلیک/صدای غیرطبیعی، تریل یا شواهد بزرگ‌شدن قلب همراه است. در فرد بی‌علامت با ارزیابی بالینی مطمئن، اکو روتین همیشه لازم نیست؛ اما عنوان «جوان» یا «سوفل خفیف» به‌تنهایی کافی نیست. سوفل ثابت و بی‌علامت با اکو قبلی طبیعی نیز الزام تکرار فوری ایجاد نمی‌کند؛ تغییر علائم یا معاینه تصمیم را عوض می‌کند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "bse-bhvs-tte-2022"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "bse-bhvs-tte-2022"
+        },
+        {
+          "sourceId": "upload-9dfc4e5807f2",
+          "pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "murmur-redflags",
+      "heading": "از سمع تا تصمیم بالینی",
+      "paragraphs": [
+        {
+          "id": "murmur-redflags-p1",
+          "text": "تب و سوفل جدید یا تغییرکرده، خون‌کشت و ارزیابی اندوکاردیت را برحسب زمینه مطرح می‌کند. درد ناگهانی همراه AR و نشانه‌های بیماری آئورت، باید دیسکشن را در افتراق نگه دارد. در سنکوپ فعالیتی با سوفل تشدیدشونده هنگام ایستادن، بررسی HCM و سابقه خانوادگی مرگ ناگهانی اهمیت دارد؛ تشخیص را به مانور سمعی محدود نکنید.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "bse-bhvs-tte-2022"
+            },
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                1,
+                2,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "murmur-redflags-p2",
+          "text": "پس از اکو، شدت ضایعه با مجموعه اندازه‌گیری‌ها، علائم و پاسخ بطن سنجیده می‌شود؛ یک سرعت یا EF منفرد بدون شناخت ضایعه کافی نیست. این درس بر رویکرد اولیه سوفل تمرکز دارد؛ آستانه‌های جراحی، انتخاب TAVI/SAVR، ترمیم میترال و پیگیری طولانی‌مدت هر دریچه به درس اختصاصی و راهنمای مربوط نیاز دارند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "bse-bhvs-tte-2022"
+            },
+            {
+              "sourceId": "merck-auscultation-2026"
+            },
+            {
+              "sourceId": "upload-9dfc4e5807f2",
+              "pages": [
+                1,
+                2,
+                4,
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "bse-bhvs-tte-2022"
+        },
+        {
+          "sourceId": "merck-auscultation-2026"
+        },
+        {
+          "sourceId": "upload-9dfc4e5807f2",
+          "pages": [
+            1,
+            2,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "murmur-framework",
+          "heading": "Describe the murmur before assigning a cause",
+          "paragraphs": [
+            {
+              "id": "murmur-framework-p1",
+              "text": "For every murmur document timing relative to S1/S2, maximal location, radiation, contour, pitch, intensity and respiratory/manoeuvre responses. Carotid palpation helps distinguish systole from diastole; location alone is unreliable. Pulse contour, S2, clicks, opening snap, JVP and congestion belong to the same examination."
+            },
+            {
+              "id": "murmur-framework-p2",
+              "text": "Murmur loudness does not equal lesion severity: severe low-output disease or acute regurgitation may produce a short or quiet murmur. Exertional syncope, chest pain, heart failure, hypoxaemia or fever with a new murmur shifts the priority from naming the sound to urgent evaluation for important structural disease."
+            }
+          ]
+        },
+        {
+          "id": "murmur-systolic",
+          "heading": "Systolic murmurs: outflow obstruction or regurgitation?",
+          "paragraphs": [
+            {
+              "id": "murmur-systolic-p1",
+              "text": "A mid-systolic crescendo–decrescendo murmur suggests AS, PS, dynamic LVOT obstruction or increased flow. AS is usually loudest at the right base with neck radiation; a small delayed carotid upstroke and soft A 2 support significant obstruction. Obstructive HCM favours the left sternal/apical region and intensifies as LV volume falls; echocardiography establishes the anatomy."
+            },
+            {
+              "id": "murmur-systolic-p2",
+              "text": "An apical holosystolic murmur radiating to the axilla suggests MR; at the lower left sternal border consider TR and VSD. Inspiratory augmentation and prominent JVP c–v waves support TR. A non-ejection click with a late-systolic murmur supports MVP; identifying the click and its timing adds more than one isolated Valsalva response."
+            }
+          ]
+        },
+        {
+          "id": "murmur-diastolic",
+          "heading": "Diastolic murmurs and acute versus chronic AR",
+          "paragraphs": [
+            {
+              "id": "murmur-diastolic-p1",
+              "text": "A diastolic murmur is usually pathological and warrants structural assessment. Chronic AR produces a high-pitched early-diastolic decrescendo murmur, best sought with the diaphragm while leaning forward in expiration. Aortic-root disease can emphasize right-parasternal radiation, whereas leaflet disease often favours the left border; these patterns are not absolute."
+            },
+            {
+              "id": "murmur-diastolic-p2",
+              "text": "Severe chronic AR may cause wide pulse pressure, bounding pulses and a systolic flow murmur; the latter does not automatically establish coexisting AS. An Austin Flint apical rumble reflects severe AR and is not synonymous with MS. Acute AR can cause hypotension and pulmonary oedema with a shorter/quieter murmur and no classical peripheral signs; a quiet murmur must not downplay the emergency."
+            }
+          ]
+        },
+        {
+          "id": "murmur-preload",
+          "heading": "Standing, Valsalva and squatting: the preload logic",
+          "paragraphs": [
+            {
+              "id": "murmur-preload-p1",
+              "text": "The strain phase of Valsalva and abrupt standing reduce venous return and LV volume; most murmurs soften. In obstructive HCM a smaller cavity increases dynamic obstruction and murmur intensity. In MVP the click moves toward S1 and the late-systolic murmur starts earlier and lasts longer; describe the timing actually heard."
+            },
+            {
+              "id": "murmur-preload-p2",
+              "text": "Squatting increases both preload and afterload and usually reduces the HCM murmur; the MVP click occurs later with a shorter murmur. Passive leg elevation also increases preload. In unstable or syncopal patients, repeated provocative manoeuvres must not delay echocardiography or deliberately reproduce dangerous symptoms."
+            }
+          ]
+        },
+        {
+          "id": "murmur-afterload",
+          "heading": "Handgrip, respiration and the carotid pulse",
+          "paragraphs": [
+            {
+              "id": "murmur-afterload-p1",
+              "text": "Isometric handgrip raises systemic resistance and afterload, usually augmenting MR and AR while reducing obstructive HCM. Increased right-sided venous return during inspiration often augments TR and other right-sided sounds. Responses depend on flow, state and manoeuvre quality and do not provide a definitive diagnosis alone."
+            },
+            {
+              "id": "murmur-afterload-p2",
+              "text": "A parvus-et-tardus pulse supports significant AS; a brisk or bifid contour can occur with HCM or severe AR. MVP is recognized by its click and late-systolic murmur, without LVH being a diagnostic requirement. Pulse and auscultation create a clinical hypothesis; echocardiography defines anatomy, gradients and ventricular function."
+            }
+          ]
+        },
+        {
+          "id": "murmur-echo",
+          "heading": "Who needs echocardiography, and how urgently?",
+          "paragraphs": [
+            {
+              "id": "murmur-echo-p1",
+              "text": "A murmur with cardiac/respiratory symptoms, or an asymptomatic murmur with other evidence suggesting structural disease, indicates TTE. Diastolic, holosystolic or late-systolic murmurs, and loud/thrilling mid-systolic murmurs, increase structural-disease probability. Murmur with syncope or severe heart-failure symptoms warrants urgent assessment."
+            },
+            {
+              "id": "murmur-echo-p2",
+              "text": "An innocent murmur is generally short, mid-systolic and grade1–2, with normal S2 and no abnormal click/sound, thrill or evidence of chamber enlargement. Routine echo is not always needed when an asymptomatic patient has a confidently innocent examination, but youth or low intensity alone is insufficient. An unchanged asymptomatic murmur with a previous normal echo does not mandate immediate repeat testing; new symptoms or findings change that decision."
+            }
+          ]
+        },
+        {
+          "id": "murmur-redflags",
+          "heading": "From auscultation to a clinical decision",
+          "paragraphs": [
+            {
+              "id": "murmur-redflags-p1",
+              "text": "Fever with a new or changing murmur raises the need for blood cultures and endocarditis assessment in context. Sudden pain with AR and aortic-disease features requires consideration of dissection. Exertional syncope with a murmur augmented by standing warrants HCM evaluation and a family history of sudden death; do not stop at an auscultatory manoeuvre."
+            },
+            {
+              "id": "murmur-redflags-p2",
+              "text": "After echo, lesion severity is integrated from multiple measurements, symptoms and ventricular response; one velocity or EF without lesion context is insufficient. This module covers the initial murmur approach; intervention thresholds, TAVI/SAVR selection, mitral repair and lesion-specific long-term follow-up require dedicated valve modules and guidelines."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "assessmentRevisions": {}
+}

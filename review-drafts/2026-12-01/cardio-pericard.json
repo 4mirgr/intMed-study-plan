@@ -1,0 +1,751 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "cardio-pericard",
+  "category": "cardio",
+  "targetPath": "content/cardio/cardio-pericard/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "06aaab119bc03ded2ca86720211639fe348bf41d8390356fd2a2174f9eb223e4",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "درسنامه تألیفی و پیش‌نویس بازبینی، متناسب با رزیدنت داخلی؛ بر پایه فایل ارسالی و منابع مستقل مشخص‌شده. دسترسی مستقیم به متن اشتراکی یا تأیید نهایی مدرس ادعا نمی‌شود.",
+  "sources": [
+    {
+      "id": "review-source-65abf5a0-c8e",
+      "title": "IMG_5366.PNG",
+      "type": "telegram-review",
+      "sourceClass": "authored",
+      "note": "intmed"
+    },
+    {
+      "id": "review-source-19fb4a79-de3",
+      "title": "file_000000003a6c821089908dd7a1fcfafc.png",
+      "type": "telegram-review",
+      "sourceClass": "authored",
+      "note": "intmed"
+    },
+    {
+      "id": "upload-2776bfbadcce",
+      "title": "4-بیماری-های-پریکارد.pdf",
+      "status": "reference",
+      "checkedAt": "2026-12-01",
+      "fileName": "4-بیماری-های-پریکارد.pdf",
+      "sha256": "2776bfbadcceb138ae1d5f8a95bd7c7bc27aeb2eae298a4a42bac0de1b8437df",
+      "pageCount": 20,
+      "provenance": "user-upload",
+      "rights": "Private study; public redistribution rights not established.",
+      "verification": "All native-text pages extracted and read; embedded raster figures inventoried and contact sheets visually checked. Source key conflicts are not promoted to clinical facts.",
+      "type": "user-supplied-pdf"
+    },
+    {
+      "id": "esc-pericard-2025",
+      "title": "ESC 2025؛ راهنمای نهایی میوکاردیت و پریکاردیت",
+      "status": "final",
+      "checkedAt": "2026-12-01",
+      "verification": "Published 29 August 2025. Diagnostic sections read from journal article; treatment, tamponade and constriction sections read from the published guideline PDF mirrored by ISCP. Not a draft. PDF treatment table checked separately from webpage truncation.",
+      "url": "https://academic.oup.com/eurheartj/article/46/40/3952/8234483",
+      "type": "clinical-guideline"
+    }
+  ],
+  "lesson": [
+    {
+      "id": "peri-presentation",
+      "heading": "ابتدا سندرم را بشناسید و خطر فوری را بسنجید",
+      "paragraphs": [
+        {
+          "id": "peri-presentation-p1",
+          "text": "بیماری پریکارد می‌تواند با درد التهابی قفسه سینه، افیوژن، تامپوناد یا اختلال مزمن پرشدن دیاستولی تظاهر کند. درد پلورتیک که در حالت خوابیده تشدید و با نشستن و خم‌شدن به جلو بهتر می‌شود، به نفع التهاب پریکارد است؛ انتشار به عضله تراپزیوس نیز کمک‌کننده است. هیچ‌یک از این ویژگی‌ها به‌تنهایی ACS، آمبولی ریه یا دیسکشن آئورت را کنار نمی‌گذارد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peri-presentation-p2",
+          "text": "در ارزیابی اولیه، فشار خون، پرفیوژن، JVP، صداهای قلب و وضعیت تنفسی باید همراه ECG، troponin، شاخص‌های التهاب و اکو بررسی شوند. افت فشار، تاکی‌کاردی، JVP بالا یا سنکوپ مسیر بررسی فوری تامپوناد و سایر علل شوک را فعال می‌کند. اندازه افیوژن و شدت اختلال همودینامیک یک مفهوم نیستند؛ سرعت تجمع مایع و فشارهای پرشدگی بر تظاهر اثر دارند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-pericard-2025"
+        },
+        {
+          "sourceId": "upload-2776bfbadcce",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peri-diagnosis",
+      "heading": "تشخیص پریکاردیت و نقش درگیری میوکارد",
+      "paragraphs": [
+        {
+          "id": "peri-diagnosis-p1",
+          "text": "التهاب پریکارد با مجموعه‌ای از تابلوی بالینی، rub، CRP، افیوژن و شواهد تصویربرداری تشخیص داده می‌شود. در چارچوب ESC 2025، تظاهر بالینی همراه بیش از یک معیار تکمیلی از تشخیص قطعی پشتیبانی می‌کند؛ CRP طبیعی یا نبود افیوژن، به‌تنهایی بیماری را رد نمی‌کند. اکو برای اندازه افیوژن و اثر همودینامیک مهم است؛ CMR در تشخیص نامطمئن، بیماری پیچیده یا شک به درگیری میوکارد ارزش بیشتری دارد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                2,
+                3,
+                8,
+                9,
+                10,
+                11,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peri-diagnosis-p2",
+          "text": "افزایش منتشر ST و کاهش PR در زمینه مناسب سرنخ‌اند، اما الزاماً در تمام بیماران دیده نمی‌شوند و افزایش ST محدود به قلمرو کرونری باید بررسی ACS را جدی‌تر کند. راهنمای ۲۰۲۵ تأکید می‌کند که تغییرات ECG می‌توانند نشان‌دهنده همپوشانی التهاب میوکارد باشند. افزایش troponin، آریتمی، اختلال حرکتی یا افت EF، بررسی میوکاردیت و سطح بالاتر مراقبت را مطرح می‌کند؛ troponin بالا به‌تنهایی معادل MI نیست.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                2,
+                3,
+                8,
+                9,
+                10,
+                11,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-pericard-2025"
+        },
+        {
+          "sourceId": "upload-2776bfbadcce",
+          "pages": [
+            2,
+            3,
+            8,
+            9,
+            10,
+            11,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peri-triage",
+      "heading": "انتخاب بیمار سرپایی و علت‌یابی هدفمند",
+      "paragraphs": [
+        {
+          "id": "peri-triage-p1",
+          "text": "تب بیش از ۳۸ درجه، شروع تحت‌حاد، افیوژن بزرگ، تامپوناد یا پاسخ‌ندادن به درمان مناسب، به نفع خطر بیشتر و نیاز به ارزیابی بیمارستانی‌اند. سرکوب ایمنی، تروما، مصرف ضدانعقاد و شواهد درگیری میوکارد نیز در تصمیم دخیل‌اند. بیمار کم‌خطر با تشخیص روشن، پایداری بالینی و امکان پیگیری نزدیک ممکن است سرپایی درمان شود؛ وجود هر افیوژن خفیف به‌تنهایی الزام بستری ایجاد نمی‌کند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                5,
+                6,
+                12,
+                16,
+                18,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peri-triage-p2",
+          "text": "علت‌یابی باید با احتمال بالینی تنظیم شود: سل، بدخیمی، بیماری خودایمنی، عفونت چرکی، اورمی، دارو و آسیب قلبی هرکدام پیامد درمانی متفاوت دارند. در شک به سل یا نئوپلازی، منفی‌شدن یک اسمیر یا کشت مایع پریکارد همه احتمال بیماری را از بین نمی‌برد و نمونه‌برداری یا آزمون تکمیلی ممکن است لازم باشد. «ایدیوپاتیک» بودن نتیجه ارزیابی متناسب است، نه جایگزین گرفتن شرح‌حال و معاینه.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                5,
+                6,
+                12,
+                16,
+                18,
+                19
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-pericard-2025"
+        },
+        {
+          "sourceId": "upload-2776bfbadcce",
+          "pages": [
+            5,
+            6,
+            12,
+            16,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peri-first-therapy",
+      "heading": "درمان ضدالتهاب؛ پاسخ، تحمل و عود",
+      "paragraphs": [
+        {
+          "id": "peri-first-therapy-p1",
+          "text": "در پریکاردیت حاد التهابیِ فاقد منع مصرف، aspirin یا NSAID با دوز ضدالتهابی همراه colchicine پایه درمان است؛ محافظت معده با PPI در مصرف NSAID توصیه می‌شود. نمونه دوزهای راهنمای ESC 2025، ibuprofen برابر ۶۰۰ تا ۸۰۰ mg هر ۸ ساعت یا aspirin برابر ۷۵۰ تا ۱۰۰۰ mg هر ۸ ساعت در شروع درمان است. انتخاب دارو و کاهش تدریجی باید با علائم، التهاب، خطر خون‌ریزی، عملکرد کلیه و بیماری‌های همراه هماهنگ شود.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                7,
+                8,
+                18,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peri-first-therapy-p2",
+          "text": "Colchicine خطر عود را کم می‌کند؛ معمولاً برای حمله نخست حداقل ۳ ماه و در بیماری راجعه دوره طولانی‌تر، اغلب حداقل ۶ ماه، در نظر گرفته می‌شود. دوز متداول ۰٫۵ mg روزانه در وزن کمتر از ۷۰ kg و ۰٫۵ mg دوبار در روز در وزن ۷۰ kg یا بیشتر است، ولی اختلال کلیه/کبد، سن و تداخل‌های CYP3A4/P-gp می‌توانند کاهش دوز یا پرهیز را لازم کنند. اسهال نشانه تحمل‌ناپذیری است؛ در ESRD یا تداخل پرخطر، همان دوز استاندارد نباید خودکار تکرار شود.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                7,
+                8,
+                18,
+                19
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-pericard-2025"
+        },
+        {
+          "sourceId": "upload-2776bfbadcce",
+          "pages": [
+            7,
+            8,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peri-refractory",
+      "heading": "بیماری راجعه، استروئید و درمان تخصصی",
+      "paragraphs": [
+        {
+          "id": "peri-refractory-p1",
+          "text": "استروئید خط اول همگانی نیست. در منع مصرف یا پاسخ ناکافی به درمان استاندارد، یا اندیکاسیون مشخص بیماری زمینه‌ای، دوز پایین تا متوسط همراه colchicine قابل بررسی است؛ کاهش سریع یا دوره‌های مکرر دوز بالا می‌تواند وابستگی و عود را تشدید کند. پیش از تشدید سرکوب ایمنی، به‌ویژه در محیط دارای خطر سل، عفونت فعال باید ارزیابی شود.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                8,
+                18,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peri-refractory-p2",
+          "text": "در پریکاردیت راجعه التهابیِ دشوار، به‌ویژه وابسته به استروئید یا مقاوم به colchicine، مهار IL-1 در مرکز مجرب مطرح است. انتخاب درمان با فنوتیپ التهابی، CRP، CMR، علت زمینه‌ای و عفونت‌ها تنظیم می‌شود؛ درد پایدار بدون شواهد التهاب الزاماً به افزایش ضدالتهاب پاسخ نمی‌دهد. بازگشت به فعالیت ورزشی پس از فروکش علائم، شاخص‌های زیستی و یافته‌های مرتبط، فردی‌سازی می‌شود.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                8,
+                18,
+                19
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-pericard-2025"
+        },
+        {
+          "sourceId": "upload-2776bfbadcce",
+          "pages": [
+            8,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peri-effusion",
+      "heading": "افیوژن پریکارد؛ درمان علت یا تخلیه؟",
+      "paragraphs": [
+        {
+          "id": "peri-effusion-p1",
+          "text": "افیوژن ممکن است همراه التهاب یا بدون آن ایجاد شود. اکو اندازه، توزیع، کلاپس حفره‌ها و تغییرات تنفسی جریان را مشخص می‌کند؛ CT/CMR برای افیوژن لوکوله، ضخامت پریکارد یا علت‌یابی منتخب مفیدند. شدت علائم و همودینامیک، علت مشکوک و سرعت افزایش مایع از یک عدد حجمی مهم‌ترند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                12,
+                13,
+                14,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peri-effusion-p2",
+          "text": "تامپوناد، شک به افیوژن چرکی یا بدخیمی و افیوژن علامت‌دار منتخب می‌توانند تخلیه تشخیصی/درمانی را لازم کنند. در افیوژن مزمن ایدیوپاتیکِ کم‌علامت و فاقد التهاب، تخلیه روتین یا NSAID تجربی همواره سودمند نیست؛ پیگیری و تصمیم فردی اهمیت دارند. معیارهای Light مربوط به مایع پلور را نباید بدون اعتبارسنجی به مایع پریکارد تعمیم داد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                12,
+                13,
+                14,
+                20
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-pericard-2025"
+        },
+        {
+          "sourceId": "upload-2776bfbadcce",
+          "pages": [
+            12,
+            13,
+            14,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peri-tamponade",
+      "heading": "تامپوناد؛ تشخیص همودینامیک و اقدام فوری",
+      "paragraphs": [
+        {
+          "id": "peri-tamponade-p1",
+          "text": "تامپوناد زمانی رخ می‌دهد که فشار داخل پریکارد پرشدن قلب و برون‌ده را مختل کند. تریاد Beck ممکن است کامل نباشد؛ JVP بالا، افت فشار، تاکی‌کاردی و pulsus paradoxus سرنخ‌اند. کاهش ولتاژ و electrical alternans احتمال را تقویت می‌کنند، اما نبودن آن‌ها تامپوناد را رد نمی‌کند. کلاپس سیستولی RA، کلاپس دیاستولی RV و تغییرات تنفسی اغراق‌شده باید همراه وضعیت بالینی تفسیر شوند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                4,
+                12,
+                13,
+                14,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peri-tamponade-p2",
+          "text": "در بیمار ناپایدار، تخلیه هدایت‌شده با تصویر یا جراحی متناسب با علت نباید به تأخیر بیفتد. اکسیژن، پایش و مایع وریدی محتاطانه می‌توانند تا زمان تخلیه پل باشند؛ دیورتیک، وازودیلاتور و فشار مثبت راه هوایی ممکن است افت پرشدگی را تشدید کنند. تامپوناد خون‌ریزی‌دهنده ناشی از پارگی آئورت/میوکارد یا افیوژن چرکی ممکن است به مسیر جراحی نیاز داشته باشد، نه اتکای صرف به سوزن‌گیری معمول.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                4,
+                12,
+                13,
+                14,
+                20
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-pericard-2025"
+        },
+        {
+          "sourceId": "upload-2776bfbadcce",
+          "pages": [
+            4,
+            12,
+            13,
+            14,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peri-constriction",
+      "heading": "کانستریکشن؛ نارسایی راست با EF نسبتاً حفظ‌شده",
+      "paragraphs": [
+        {
+          "id": "peri-constriction-p1",
+          "text": "تنگی نفس، ادم، آسیت و احتقان کبدی همراه JVP بالا، Kussmaul sign یا pericardial knock باید کانستریکشن را مطرح کند؛ سابقه جراحی قلب، سل یا رادیوتراپی احتمال را بیشتر می‌کند. نزول y برجسته در کانستریکشن با افت y محدود در تامپوناد تفاوت دارد، اما یافته منفرد قطعی نیست. ضخامت طبیعی پریکارد کانستریکشن را رد نمی‌کند و کلسیفیکاسیون نیز به‌تنهایی فیزیولوژی فشارنده را ثابت نمی‌کند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                1,
+                2,
+                6,
+                7,
+                11,
+                14,
+                16,
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peri-constriction-p2",
+          "text": "اکو به تغییر سپتوم با تنفس، ventricular interdependence، e′ مدیال حفظ‌شده و الگوی ورید کبدی توجه می‌کند؛ CT/CMR آناتومی و التهاب را تکمیل می‌کنند. کانستریکشن گذرای همراه التهاب ممکن است به دوره ضدالتهاب پاسخ دهد. در کانستریکشن مزمن غیرالتهابی یا بیماری مقاوم، ارزیابی به‌موقع pericardiectomy در مرکز باتجربه لازم است؛ «هر کانستریکشن، جراحی فوری» و «همه با دیورتیک درمان می‌شوند» هر دو ساده‌سازی نادرست‌اند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                1,
+                2,
+                6,
+                7,
+                11,
+                14,
+                16,
+                17
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-pericard-2025"
+        },
+        {
+          "sourceId": "upload-2776bfbadcce",
+          "pages": [
+            1,
+            2,
+            6,
+            7,
+            11,
+            14,
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peri-special",
+      "heading": "سناریوهای ویژه و دام‌های درمانی",
+      "paragraphs": [
+        {
+          "id": "peri-special-p1",
+          "text": "سندرم پس از آسیب قلبی می‌تواند پس از جراحی، MI یا مداخله با تب، درد پلورتیک و افیوژن ایجاد شود و در صورت التهاب با درمان ضدالتهاب متناسب مدیریت می‌شود. در پریکاردیت اورمیک یا مرتبط با دیالیز، کفایت و تشدید دیالیز و علت‌های هم‌زمان بررسی می‌شوند؛ NSAID و colchicine در نارسایی پیشرفته کلیه انتخاب خودکار نیستند. داروهایی مانند hydralazine ممکن است در علت‌یابی مطرح شوند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                6,
+                14,
+                18,
+                19,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peri-special-p2",
+          "text": "ضدانعقاد در تمام بیماران پریکاردیت ممنوع مطلق نیست؛ اندیکاسیون واقعی آن، خطر خون‌ریزی، اندازه و ماهیت افیوژن، اورمی و علت آسیب باید هم‌زمان سنجیده شوند. در افیوژن خون‌ریزی‌دهنده یا تامپوناد، تصمیم فوری درباره توقف یا برگشت اثر ضدانعقاد با تیم درمان گرفته می‌شود. نسبت‌دادن همه دردهای ST-elevation به پریکاردیت یا تجویز ترومبولیتیک بدون افتراق مناسب، هر دو می‌توانند زیان‌بار باشند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-pericard-2025"
+            },
+            {
+              "sourceId": "upload-2776bfbadcce",
+              "pages": [
+                6,
+                14,
+                18,
+                19,
+                20
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-pericard-2025"
+        },
+        {
+          "sourceId": "upload-2776bfbadcce",
+          "pages": [
+            6,
+            14,
+            18,
+            19,
+            20
+          ]
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "peri-presentation",
+          "heading": "Recognize the syndrome and immediate risk",
+          "paragraphs": [
+            {
+              "id": "peri-presentation-p1",
+              "text": "Pericardial disease may present as inflammatory chest pain, effusion, tamponade or chronic impaired diastolic filling. Pleuritic pain worsened supine and relieved by sitting forward supports pericardial inflammation; trapezius-ridge radiation is helpful. These features alone do not exclude ACS, pulmonary embolism or aortic dissection."
+            },
+            {
+              "id": "peri-presentation-p2",
+              "text": "Initial assessment combines blood pressure, perfusion, JVP, heart sounds and respiratory status with ECG, troponin, inflammatory markers and echocardiography. Hypotension, tachycardia, raised JVP or syncope require urgent assessment for tamponade and other causes of shock. Effusion size and haemodynamic severity are different: accumulation rate and filling pressures matter."
+            }
+          ]
+        },
+        {
+          "id": "peri-diagnosis",
+          "heading": "Diagnosing pericarditis and recognizing myocardial overlap",
+          "paragraphs": [
+            {
+              "id": "peri-diagnosis-p1",
+              "text": "Pericardial inflammation is assessed using presentation, rub, CRP, effusion and imaging evidence. In the ESC 2025 framework, a clinical presentation plus more than one additional criterion supports definite pericarditis; normal CRP or no effusion alone does not exclude it. Echocardiography evaluates effusion and haemodynamics; CMR is particularly useful in uncertain or complicated disease and suspected myocardial involvement."
+            },
+            {
+              "id": "peri-diagnosis-p2",
+              "text": "Diffuse ST elevation and PR depression are useful clues in context, but are not universal; coronary-territory changes strengthen the need to assess ACS. The 2025 guideline emphasizes that ECG abnormalities can indicate overlapping myocardial inflammation. Troponin elevation, arrhythmias, wall-motion abnormalities or reduced EF prompt myocarditis assessment and risk-based care; elevated troponin alone is not synonymous with MI."
+            }
+          ]
+        },
+        {
+          "id": "peri-triage",
+          "heading": "Outpatient selection and targeted aetiological assessment",
+          "paragraphs": [
+            {
+              "id": "peri-triage-p1",
+              "text": "Fever above38°C, subacute onset, large effusion, tamponade or inadequate response to appropriate treatment indicate higher risk and favour hospital assessment. Immunosuppression, trauma, anticoagulation and myocardial involvement also affect triage. A stable low-risk patient with a clear diagnosis and reliable early follow-up may be managed as an outpatient; every small effusion does not automatically require admission."
+            },
+            {
+              "id": "peri-triage-p2",
+              "text": "The aetiological work-up should match clinical probability: tuberculosis, malignancy, autoimmune disease, purulent infection, uraemia, drugs and cardiac injury require different treatment. In suspected TB or malignancy, one negative pericardial-fluid smear or culture does not eliminate the diagnosis; additional testing or tissue sampling may be needed. Idiopathic disease is a conclusion after proportionate evaluation, not a substitute for history and examination."
+            }
+          ]
+        },
+        {
+          "id": "peri-first-therapy",
+          "heading": "Anti-inflammatory treatment: response, tolerability and recurrence",
+          "paragraphs": [
+            {
+              "id": "peri-first-therapy-p1",
+              "text": "For inflammatory acute pericarditis without contraindications, aspirin or an NSAID at anti-inflammatory doses plus colchicine is foundational; PPI gastroprotection is recommended with NSAIDs. ESC 2025 starting examples are ibuprofen600–800 mg every8 hours or aspirin750–1000 mg every8 hours. Selection and tapering depend on symptoms, inflammation, bleeding risk, kidney function and comorbidities."
+            },
+            {
+              "id": "peri-first-therapy-p2",
+              "text": "Colchicine reduces recurrence; treatment usually lasts at least3 months after a first episode and longer, often at least6 months, for recurrent disease. Common doses are0.5 mg daily below70 kg and0.5 mg twice daily at weight ≥70 kg, but kidney/liver impairment, age and CYP3A4/P-gp interactions may require dose reduction or avoidance. Diarrhoea signals intolerance; a standard regimen should not be automatically applied in ESRD or high-risk interactions."
+            }
+          ]
+        },
+        {
+          "id": "peri-refractory",
+          "heading": "Recurrent disease, corticosteroids and specialist treatment",
+          "paragraphs": [
+            {
+              "id": "peri-refractory-p1",
+              "text": "Corticosteroids are not universal first-line treatment. Low-to-moderate doses plus colchicine may be considered for contraindications or incomplete response to standard treatment, or a specific underlying indication; rapid tapering and repeated high-dose courses can promote dependence and recurrence. Active infection, particularly TB in an at-risk setting, should be assessed before escalating immunosuppression."
+            },
+            {
+              "id": "peri-refractory-p2",
+              "text": "Specialist IL-1 blockade is an option for difficult recurrent inflammatory pericarditis, especially steroid-dependent or colchicine-resistant disease. Treatment is guided by inflammatory phenotype, CRP, CMR, aetiology and infection assessment; persistent pain without evidence of inflammation does not necessarily benefit from stronger anti-inflammatory therapy. Return to exercise is individualized after clinical, biomarker and relevant imaging remission."
+            }
+          ]
+        },
+        {
+          "id": "peri-effusion",
+          "heading": "Pericardial effusion: treat the cause or drain?",
+          "paragraphs": [
+            {
+              "id": "peri-effusion-p1",
+              "text": "Effusion may be inflammatory or non-inflammatory. Echocardiography assesses size, distribution, chamber collapse and respiratory flow changes; selected CT/CMR helps with loculated fluid, pericardial anatomy and aetiology. Symptoms, haemodynamics, suspected cause and accumulation rate matter more than an isolated estimated volume."
+            },
+            {
+              "id": "peri-effusion-p2",
+              "text": "Tamponade, suspected purulent or malignant effusion, and selected symptomatic effusions may require diagnostic/therapeutic drainage. Routine drainage or empirical NSAIDs are not always beneficial for minimally symptomatic chronic idiopathic non-inflammatory effusions; individualized follow-up is important. Pleural-fluid Light criteria should not be automatically applied to pericardial fluid."
+            }
+          ]
+        },
+        {
+          "id": "peri-tamponade",
+          "heading": "Tamponade: haemodynamic diagnosis and urgent action",
+          "paragraphs": [
+            {
+              "id": "peri-tamponade-p1",
+              "text": "Tamponade occurs when intrapericardial pressure impairs filling and cardiac output. Beck’s triad may be incomplete; raised JVP, hypotension, tachycardia and pulsus paradoxus are clues. Low voltage and electrical alternans support suspicion but their absence does not exclude tamponade. RA systolic collapse, RV diastolic collapse and exaggerated respiratory variation must be interpreted with the clinical context."
+            },
+            {
+              "id": "peri-tamponade-p2",
+              "text": "In unstable patients, image-guided or cause-appropriate surgical drainage must not be delayed. Oxygen, monitoring and cautious IV fluid can bridge to drainage; diuretics, vasodilators and positive-pressure ventilation may worsen impaired filling. Haemorrhagic tamponade from aortic/myocardial rupture or purulent effusion may require surgery rather than routine needle drainage alone."
+            }
+          ]
+        },
+        {
+          "id": "peri-constriction",
+          "heading": "Constrictive physiology: right-sided failure with relatively preserved EF",
+          "paragraphs": [
+            {
+              "id": "peri-constriction-p1",
+              "text": "Dyspnoea, oedema, ascites and hepatic congestion with raised JVP, Kussmaul sign or a pericardial knock suggest constriction; previous cardiac surgery, TB or radiotherapy increases suspicion. A prominent y descent contrasts with the blunted y descent of tamponade, but no isolated finding is definitive. Normal pericardial thickness does not exclude constriction, and calcification alone does not prove constrictive physiology."
+            },
+            {
+              "id": "peri-constriction-p2",
+              "text": "Echocardiography examines respirophasic septal shift, ventricular interdependence, preserved medial e′ and hepatic-vein flow; CT/CMR adds anatomy and inflammation assessment. Transient inflammatory constriction may respond to anti-inflammatory treatment. Chronic non-inflammatory or refractory constriction warrants timely expert pericardiectomy assessment; neither immediate surgery for every case nor diuretics for all is appropriate."
+            }
+          ]
+        },
+        {
+          "id": "peri-special",
+          "heading": "Special settings and treatment pitfalls",
+          "paragraphs": [
+            {
+              "id": "peri-special-p1",
+              "text": "Post-cardiac injury syndrome may follow surgery, MI or intervention with fever, pleuritic pain and effusion, and inflammatory cases receive appropriate anti-inflammatory therapy. In uraemic or dialysis-associated pericarditis, dialysis adequacy/intensification and competing causes are assessed; NSAIDs and colchicine are not automatic choices in advanced kidney failure. Drugs such as hydralazine may be relevant to the aetiology."
+            },
+            {
+              "id": "peri-special-p2",
+              "text": "Anticoagulation is not absolutely prohibited in every patient with pericarditis; its true indication must be weighed against bleeding risk, effusion size/composition, uraemia and the cause of injury. Haemorrhagic effusion or tamponade requires urgent team decisions about withholding or reversing anticoagulation. Both labelling every ST-elevation pain syndrome pericarditis and giving thrombolysis without appropriate differentiation can cause harm."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "assessmentRevisions": {}
+}

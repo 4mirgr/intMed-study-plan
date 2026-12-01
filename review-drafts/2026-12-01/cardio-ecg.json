@@ -1,0 +1,237 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "cardio-ecg",
+  "category": "cardio",
+  "targetPath": "content/cardio/cardio-ecg/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "f2ff0d141bf58dd5a6655a42b832051830e76deda1496bcc40e70a74369f01e1",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "سه ماژول تعاملی کامل از دورهٔ «آموزش ECG بالینی» (منبع Google Drive شخصی کاربر) در بخش درسنامه به‌صورت embed مستقیم HTML اصلی درج شده‌اند (نه خلاصه‌شده): ماژول ۱ (رویکرد سیستماتیک و پرچم‌های قرمز)، ماژول ۵ (STEMI و معادل‌هایش)، ماژول ۶ (تغییرات ECG ناشی از الکترولیت‌ها در ICU). محتوای تعاملی (آکاردئون، فلش‌کارت) و تصاویر LITFL ECG Library (CC BY-NC-SA 4.0) عیناً حفظ شده‌اند. محتوای استاندارد (۱۰۰ فلش‌کارت، ۱۶ تست، ۳ کیس KF/PMP، ۶ جدول، ۸ تصویر) از Harrison Principles of Internal Medicine, 22nd Ed., Chapter 247 (Electrocardiography) اضافه شده؛ مباحثی که ماژول ۵ (de Winter/Wellens/Sgarbossa/MI خلفی) و ماژول ۶ (هیپر/هیپوکالمی، هیپر/هیپوکلسمی) با جزئیات کامل پوشش می‌دهند، اینجا فقط به‌اختصار با ارجاع تکرار شده‌اند تا تکرار محتوا رخ ندهد.\nبستهٔ تمرین تصویری تألیفی ۲۰۲۶-۱۰-۲۱: 4 سؤال جدید با تصویر واقعی، دلیل گزینه‌ها و منابع مستقل؛ سناریوها فرضی‌اند و شرح حال صاحب نوار نیستند. تصاویر Commons با نام مؤلف و مجوز مستقل ثبت شده‌اند. این سؤال‌ها نقل آزمون رسمی نیستند.",
+  "sources": [
+    {
+      "id": "user-images-2026-11-11",
+      "title": "تصاویر آموزشی ارسالی مستقیم کاربر — ۲۰ آبان ۱۴۰۵",
+      "type": "user-supplied-images",
+      "note": "نسخه‌های ارسالی بدون ویرایش نگه داشته شده‌اند. منبع اولیه، مؤلف و مجوز مستقل اعلام نشده است؛ انتساب به هاریسون یا تألیفی بودن استنباط نشده. تصاویر و توضیحات جدید پیش‌نویسِ نیازمند بازبینی‌اند. نگاشت، هش و کنترل تکرار در content/_imports/chat-images-2026-11-11.json ثبت شده است."
+    },
+    {
+      "id": "commons-inferior",
+      "title": "Wikimedia Commons — ECG_001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:ECG_001.jpg",
+      "type": "clinical-ecg-image",
+      "note": "Author: Glenlarson; CC BY-SA/3.0; https://creativecommons.org/licenses/by-sa/3.0/; accessed 2026-10-21. Original image bytes retained without waveform changes."
+    },
+    {
+      "id": "commons-hyperk",
+      "title": "Wikimedia Commons — Hyperkalemia_ECG.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hyperkalemia_ECG.jpg",
+      "type": "clinical-ecg-image",
+      "note": "Author: Dr. Michael-Joseph F. Agbayani; Dr. Eddieson Gonzales; CC BY/4.0; https://creativecommons.org/licenses/by/4.0/; accessed 2026-10-21. Original image bytes retained without waveform changes."
+    },
+    {
+      "id": "acc-acs-2025",
+      "title": "ACC/AHA 2025 — Acute Coronary Syndromes",
+      "url": "https://www.acc.org/Guidelines/Guidelines/2025/02/27/17/21/Acute-Coronary-Syndromes-2025",
+      "type": "guideline",
+      "note": "Accessed 2026-10-21; original Persian educational questions, not official examination items."
+    },
+    {
+      "id": "ukka-hyperk",
+      "title": "UK Kidney Association — Hyperkalaemia guideline",
+      "url": "https://www.ukkidney.org/health-professionals/guidelines/treatment-acute-hyperkalaemia-adults-0",
+      "type": "guideline",
+      "note": "Accessed 2026-10-21; original Persian educational questions, not official examination items."
+    },
+    {
+      "sourceId": "cardio-ecg-upload-20261201",
+      "topicId": "cardio-ecg",
+      "fileName": "3-نوار-قلب.pdf",
+      "sha256": "f6e9b0eff0e25a0141184b13314a11de1967a2292d21788ea7c49966713e9a81",
+      "pageCount": 15,
+      "id": "cardio-ecg-upload-20261201",
+      "title": "3-نوار-قلب.pdf",
+      "status": "reference",
+      "type": "user-supplied-pdf",
+      "provenance": "user-upload",
+      "rights": "Private study only; public redistribution rights not established."
+    },
+    {
+      "id": "litfl-hyperk",
+      "title": "LITFL؛ تفسیر ECG در هیپرکالمی",
+      "url": "https://litfl.com/hyperkalaemia-ecg-library/",
+      "status": "reference",
+      "type": "educational-reference",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": "litfl-posterior",
+      "title": "LITFL؛ انفارکتوس خلفی و لیدهای خلفی",
+      "url": "https://litfl.com/posterior-myocardial-infarction-ecg-library/",
+      "status": "reference",
+      "type": "educational-reference",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": "litfl-lowvoltage",
+      "title": "LITFL؛ ولتاژ پایین QRS",
+      "url": "https://litfl.com/low-qrs-voltage-ecg-library/",
+      "status": "reference",
+      "type": "educational-reference",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": "aha-brady2025",
+      "title": "AHA 2025؛ الگوریتم نهایی برادی‌کاردی بزرگسال دارای نبض",
+      "url": "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Accessible/Algorithm-ACLS-Bradycardia-LngDscrp-250725-Ed.pdf?sc_lang=en",
+      "status": "final",
+      "type": "guideline-algorithm",
+      "checkedAt": "2026-12-01",
+      "verification": "Official accessible algorithm text read; adult atropine 1 mg, repeat 3–5 min, max 3 mg; pacing/epinephrine/dopamine branches verified."
+    }
+  ],
+  "lesson": [
+    {
+      "heading": "ماژول ۱ — رویکرد سیستماتیک و پرچم‌های قرمز اورژانسی",
+      "embedPath": "modules/module-1-systematic-approach.html",
+      "embedNote": "محیط تعاملی کامل (آکاردئون قابل‌کلیک) — چارچوب ۶مرحله‌ای خواندن ECG و ۵ پرچم قرمز اورژانسی.",
+      "id": "lsn-001"
+    },
+    {
+      "heading": "ماژول ۵ — STEMI و معادل‌هایش",
+      "embedPath": "modules/module-5-stemi-equivalents.html",
+      "embedNote": "محیط تعاملی کامل — de Winter، Wellens، معیارهای اصلاح‌شده Sgarbossa، و MI خلفی با تصاویر ECG.",
+      "id": "lsn-002"
+    },
+    {
+      "heading": "ماژول ۶ — تغییرات ECG ناشی از الکترولیت‌ها در ICU",
+      "embedPath": "modules/module-6-electrolyte-ecg-icu.html",
+      "embedNote": "محیط تعاملی کامل — هیپر/هیپوکالمی و هیپر/هیپوکلسمی با جداول شدت و تصاویر ECG.",
+      "id": "lsn-003"
+    },
+    {
+      "heading": "مرور سناریوهای تصویری ECG",
+      "id": "lsn-004",
+      "paragraphs": [
+        {
+          "id": "lsn-004-p01",
+          "text": "در ECG همراه درد ایسکمیک اخیر، تغییرات دو فازی یا اینورژن موج T پره‌کوردیال می‌توانند الگوی Wellens و ضایعهٔ شدید LAD را مطرح کنند؛ رفع درد، یافتهٔ پرخطر را بی‌اهمیت نمی‌کند و ارزیابی فوری قلبی لازم است. هیپوکلسمی QT را طولانی و هیپرکلسمی آن را کوتاه می‌کند. طرح مورفولوژی RBBB و LBBB در V1/V6 ابزار آموزش است؛ در بیمار واقعی باید مدت QRS، ریتم، علائم و بیماری هدایتی یا ساختاری همزمان بررسی شوند و از طرح به‌تنهایی دربارهٔ پیسمیکر تصمیم نگرفت.",
+          "legacyLoc": "lesson:3:0"
+        }
+      ]
+    },
+    {
+      "id": "board-2026-image-review",
+      "heading": "مرور نکات آزمون تصویری تألیفی",
+      "paragraphs": [
+        {
+          "id": "board-2026-review-board-2026-inferior-dx",
+          "text": "در کنار درد ایسکمیک، بالا رفتن منطقه‌ای ST در لیدهای تحتانی و تغییر متقابل در aVL از آسیب ایسکمیک تحتانی حمایت می‌کند. این تصویر به‌تنهایی برای تعیین قطعی شریان مسئول یا اثبات درگیری بطن راست کافی نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "acc-acs-2025"
+            },
+            {
+              "sourceId": "commons-inferior"
+            }
+          ],
+          "legacyLoc": "lesson:4:0"
+        },
+        {
+          "id": "board-2026-review-board-2026-inferior-next",
+          "text": "در STEMI تحتانی همراه این یافته‌های بالینی باید درگیری بطن راست را بررسی کرد؛ V4R کمک‌کننده است. ثبت لید تکمیلی نباید بازپرفیوژن را عقب بیندازد. درگیری بطن راست از نوار استاندارد حاضر به‌تنهایی قطعی نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "acc-acs-2025"
+            },
+            {
+              "sourceId": "commons-inferior"
+            }
+          ],
+          "legacyLoc": "lesson:4:1"
+        },
+        {
+          "id": "board-2026-review-board-2026-hyperk-dx",
+          "text": "Tهای نوک‌تیز منتشر، به‌خصوص در لیدهای پره‌کوردیال، با زمینهٔ نارسایی کلیه به نفع هیپرکالمی‌اند. مقدار پتاسیم را نمی‌توان از ارتفاع T تخمین زد و ECG طبیعی نیز هیپرکالمی شدید را رد نمی‌کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "ukka-hyperk"
+            },
+            {
+              "sourceId": "commons-hyperk"
+            }
+          ],
+          "legacyLoc": "lesson:4:2"
+        },
+        {
+          "id": "board-2026-review-board-2026-hyperk-protect",
+          "text": "کلسیم وریدی برای حفاظت قلب در هیپرکالمی همراه تغییر ECG استفاده می‌شود و پتاسیم را پایین نمی‌آورد؛ درمان انتقال داخل‌سلولی و حذف پتاسیم باید هم‌زمان برنامه‌ریزی شود. انتخاب نمک، دوز و سرعت تزریق به پروتکل و وضعیت بیمار وابسته است.",
+          "sourceRefs": [
+            {
+              "sourceId": "ukka-hyperk"
+            },
+            {
+              "sourceId": "commons-hyperk"
+            }
+          ],
+          "legacyLoc": "lesson:4:3"
+        }
+      ]
+    },
+    {
+      "id": "cardio-source20261201-low-voltage",
+      "heading": "ولتاژ پایین و alternans: علامت، نه تشخیص نهایی",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "cardio-ecg-upload-20261201",
+          "pages": [
+            6,
+            9
+          ]
+        },
+        {
+          "sourceId": "litfl-lowvoltage"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "cardio-source20261201-low-voltage-p1",
+          "text": "با کالیبراسیون استاندارد، دامنه QRS کمتر از 5 mm در تمام لیدهای اندامی یا کمتر از 10 mm در تمام لیدهای سینه‌ای، معیار متداول ولتاژ پایین است. چاقی، COPD، افیوژن پریکارد/پلور و بیماری نفوذی از علل‌اند. ضخامت دیواره در اکو همراه ولتاژ نامتناسب پایین، بیماری نفوذی را مطرح می‌کند؛ معیار ولتاژی به‌تنهایی جای اکو را نمی‌گیرد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "litfl-lowvoltage"
+            },
+            {
+              "sourceId": "cardio-ecg-upload-20261201",
+              "pages": [
+                6,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cardio-source20261201-low-voltage-p2",
+          "text": "تاکی‌کاردی سینوسی، ولتاژ پایین و electrical alternans در بیمار دارای تنگی نفس یا افت فشار، بررسی فوری افیوژن و تامپوناد با اکو را می‌طلبد. نبود این سه‌گانه تامپوناد را رد نمی‌کند و وجود alternans هم آن را به‌تنهایی اثبات نمی‌کند. تشخیص تامپوناد بر اثر همودینامیک مایع پریکارد تکیه دارد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "litfl-lowvoltage"
+            },
+            {
+              "sourceId": "cardio-ecg-upload-20261201",
+              "pages": [
+                6,
+                9
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "i18n": {},
+  "assessmentRevisions": {}
+}

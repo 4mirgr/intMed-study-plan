@@ -1,0 +1,640 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "heme-mds",
+  "category": "heme",
+  "targetPath": "content/heme/heme-mds/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "17217d3f9951e5a33fcf9d8c88d29a45efc5e9f8867e35e9aff68e22d83b8158",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "پیش‌نویس آموزشیِ منبع‌محور برای بازبینی مدرس: بازنویسی و تحلیل ۱۸ سؤال فایل «آنمی آپلاستیک و MDS»؛ پاسخ‌ها نسخهٔ خودکار پاسخ‌نامه نیستند. سؤال‌های ۷، ۱۳ و ۱۵ برای رفع ابهام درمانی بازطراحی شده‌اند. این محتوا جایگزین تصمیم تخصصی بالینی نیست.",
+  "sources": [
+    {
+      "id": "user-images-2026-11-11",
+      "title": "تصاویر آموزشی ارسالی مستقیم کاربر — ۲۰ آبان ۱۴۰۵",
+      "type": "user-supplied-images",
+      "note": "نسخه‌های ارسالی بدون ویرایش نگه داشته شده‌اند. منبع اولیه، مؤلف و مجوز مستقل اعلام نشده است؛ انتساب به هاریسون یا تألیفی بودن استنباط نشده. تصاویر و توضیحات جدید پیش‌نویسِ نیازمند بازبینی‌اند. نگاشت، هش و کنترل تکرار در content/_imports/chat-images-2026-11-11.json ثبت شده است."
+    },
+    {
+      "id": "review-source-b85356a9-8c1",
+      "title": "telegram-496.jpg",
+      "type": "telegram-review",
+      "sourceClass": "authored",
+      "note": "Intmed"
+    },
+    {
+      "id": "review-source-ab47817c-507",
+      "title": "telegram-444.jpg",
+      "type": "telegram-review",
+      "sourceClass": "authored",
+      "note": "Intmed"
+    },
+    {
+      "id": "review-source-51acb56f-bf4",
+      "title": "telegram-527.jpg",
+      "type": "telegram-review",
+      "sourceClass": "authored",
+      "note": "Intmed"
+    },
+    {
+      "id": "review-source-05a4c4a0-d98",
+      "title": "telegram-505.jpg",
+      "type": "telegram-review",
+      "sourceClass": "authored",
+      "note": "Intmed"
+    },
+    {
+      "id": "pdf-aplastic-mds-5e4acb2ab2fb",
+      "title": "آنمی آپلاستیک و MDS — فایل ارسالی کاربر (۱۸ سؤال)",
+      "type": "user-supplied-pdf",
+      "note": "نام فایل: 4-آنمی-آپلاستیک-وMDS.pdf؛ SHA-256: 5e4acb2ab2fb1c35da3d538c4d2204c7efc56552441ca5087955e0a3ead08322؛ ۵ صفحه با شمارش مستقل PDF. صفحات ۱، ۲، ۳ و ۵ به‌صورت تصویری خوانده شدند؛ صفحهٔ ۴ سفید است. پاسخ‌نامه در صفحهٔ ۵ قرار دارد. تاریخ/ویرایش کتاب از خود این فایل احراز نشده است. اسکن‌ها در کش خصوصی باقی می‌مانند.",
+      "sha256": "5e4acb2ab2fb1c35da3d538c4d2204c7efc56552441ca5087955e0a3ead08322",
+      "pageCount": 5
+    },
+    {
+      "id": "bsh-aplastic-2024",
+      "title": "BSH guideline: diagnosis and management of adult aplastic anaemia (2024)",
+      "type": "guideline",
+      "url": "https://b-s-h.org.uk/guidelines/guidelines/guidelines-for-the-diagnosis-and-management-of-adult-aplastic-anaemia",
+      "checkedAt": "2026-12-01",
+      "note": "Official published summary fetched; severe/very-severe acquired AA first-line HSCT versus horse ATG/ciclosporin/eltrombopag checked. Full subscription article not claimed read.",
+      "edition": "2024"
+    },
+    {
+      "id": "nccn-mds-insights-2025",
+      "title": "NCCN Guidelines Insights: Myelodysplastic Syndromes, Version 2.2025",
+      "type": "guideline-insights",
+      "url": "https://jnccn.org/view/journals/jnccn/23/3/article-p66.xml",
+      "checkedAt": "2026-12-01",
+      "note": "Published Insights text fetched for lower-risk anemia options, sEPO, del(5q), SF3B1/ring sideroblasts and selected luspatercept/imetelstat placement. Full current licensed NCCN guideline access not claimed.",
+      "edition": "2025"
+    },
+    {
+      "id": "nci-mds-pdq",
+      "title": "NCI PDQ: Myelodysplastic Syndromes Treatment, health professional version",
+      "type": "evidence-summary",
+      "url": "https://www.cancer.gov/types/myeloproliferative/hp/myelodysplastic-treatment-pdq",
+      "checkedAt": "2026-12-01",
+      "note": "NCI professional summary fetched; anemia endpoints, EPO response predictors, higher-risk azacitidine survival evidence and allogeneic transplant checked. NCI PDQ is an evidence summary, not a formal NCI guideline."
+    }
+  ],
+  "lesson": [
+    {
+      "id": "heme-mds-2026-overview",
+      "heading": "از پان‌سیتوپنی تا تشخیص نارسایی مغز استخوان",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-overview-p1",
+          "text": "کاهش هم‌زمان چند ردهٔ خونی را با شمارش رتیکولوسیت، اسمیر و بررسی مغز استخوان تفسیر کنید. رتیکولوسیت پایین در بیمار آنمیک، به نفع کاهش تولید است؛ درصد ظاهراً طبیعی رتیکولوسیت در آنمی شدید الزاماً پاسخ مناسب مغز استخوان نیست. ضعف و تنگی نفس از آنمی، عفونت از نوتروپنی و پتشی یا خون‌ریزی مخاطی از ترومبوسیتوپنی ناشی می‌شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:0:0"
+        },
+        {
+          "id": "heme-mds-2026-overview-p2",
+          "text": "در افتراق، سه الگو را جدا کنید: مغز استخوان هیپوسلولارِ بدون دیسپلازی یا بدخیمی واضح، آنمی آپلاستیک را مطرح می‌کند؛ سیتوپنیِ پایدار با دیسپلازی و شواهد کلونال به نفع MDS است؛ افت عمدتاً منفرد ردهٔ اریتروئید با حفظ سایر رده‌ها، به سمت PRCA یا بحران آپلاستیک گذرا هدایت می‌کند. هیچ‌یک را فقط از روی عدد Hb نام‌گذاری نکنید.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:0:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heme-mds-2026-aplastic",
+      "heading": "آنمی آپلاستیک: الگوی بالینی و ارزیابی شدت",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-aplastic-p1",
+          "text": "پان‌سیتوپنی همراه با مغز استخوان کم‌سلول و جایگزینی چربی، در غیاب ارتشاح بدخیم یا دیسپلازی مشخص، الگوی کلیدی آنمی آپلاستیک است. نبود لنفادنوپاتی و بزرگی طحال با این الگو سازگار است، ولی به‌تنهایی تشخیص را اثبات نمی‌کند. شرح حال دارویی، مواجهه‌ها و علل اکتسابی یا ارثی باید بررسی شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:1:0"
+        },
+        {
+          "id": "heme-mds-2026-aplastic-p2",
+          "text": "شدت بیماری با ANC، شمارش پلاکت، رتیکولوسیت و سلولاریتهٔ مغز استخوان سنجیده می‌شود؛ WBC کل جایگزین ANC نیست. برای مثال WBC برابر ۱۰۰۰/µL با نوتروفیل ۲۰٪ یعنی ANC حدود ۲۰۰/µL. نوتروپنی عمیق یا خون‌ریزی فعال، نیاز به ارزیابی و حمایت فوری دارد. تعیین طبقهٔ شدت و آستانه‌های رسمی باید بر اساس شمارش‌های کامل و معیار معتبر انجام شود، نه فقط سلولاریته.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:1:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heme-mds-2026-workup",
+      "heading": "بررسی‌های افتراقی: سیتوژنتیک، PNH و نارسایی ارثی",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-workup-p1",
+          "text": "در پان‌سیتوپنی هیپوسلولار، بررسی سیتوژنتیک به افتراق نارسایی غیرکلونال از MDS کمک می‌کند. در فرد جوان، ارزیابی نارسایی ارثی از جمله تست شکستگی کروموزومی در صورت مطرح بودن Fanconi اهمیت دارد. فلوسیتومتری برای شناسایی کلون PNH نیز بخشی از ارزیابی مرتبط است؛ وجود هم‌پوشانی PNH و آپلازی می‌تواند مسیر پیگیری را تغییر دهد.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:2:0"
+        },
+        {
+          "id": "heme-mds-2026-workup-p2",
+          "text": "بررسی CALR آزمون روتینِ تأیید آنمی آپلاستیک نیست؛ کاربرد آن بیشتر در زمینهٔ نئوپلاسم‌های میلوپرولیفراتیو مطرح می‌شود. در بیمار ماکروسیتیک با سیتوپنی و دیسپلازی، علل قابل‌برگشت مانند کمبود B12 و فولات باید بررسی شوند. سپس یافته‌های مورفولوژی، سیتوژنتیک و زمینهٔ بالینی با هم تفسیر می‌شوند؛ دیسپلازی به‌تنهایی معادل MDS قطعی نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:2:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heme-mds-2026-support",
+      "heading": "حمایت اولیه و فرآوردهٔ خونی مناسب",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-support-p1",
+          "text": "در خون‌ریزی یا آنمی شدید علامت‌دار، درمان حمایتی را تا تکمیل بررسی‌ها به تأخیر نیندازید. برای بیمارِ کاندید پیوند، کاهش مواجهه با اهداکنندگان و جلوگیری از آلوایمونیزاسیون اهمیت دارد؛ در صورت نیاز بالینی، پلاکت آفرزیس تک‌دهنده با ویژگی‌های مناسبِ برنامهٔ پیوند بر فرآورده‌های چنداهداکننده‌ایِ غیرضروری ترجیح داده می‌شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:3:0"
+        },
+        {
+          "id": "heme-mds-2026-support-p2",
+          "text": "پلاکت HLA-matched معمولاً برای اندیکاسیون مشخص، مانند مقاومت ایمنی اثبات‌شده به تزریق پلاکت، انتخاب می‌شود و انتخاب روتین همهٔ بیماران نیست. نوع و ویژگی فرآورده و آستانهٔ تزریق را تیم خون و پیوند بر اساس خون‌ریزی، تب، شمارش‌ها و برنامهٔ درمان تعیین می‌کند. G-CSF یا EPO جای درمان اصلی نارسایی شدید مغز استخوان را نمی‌گیرند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:3:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heme-mds-2026-therapy",
+      "heading": "درمان آپلازی: پیوند یا سرکوب ایمنی",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-therapy-p1",
+          "text": "انتخاب بین پیوند آلوژن و درمان سرکوب ایمنی به سن فیزیولوژیک، شدت بیماری، وضعیت عمومی، عفونت فعال و نوع دهنده وابسته است. صرفِ داشتن یک خواهر یا برادر HLA-compatible برای همهٔ سنین و شرایط، پاسخ یکسان ایجاد نمی‌کند. پیوند اتولوگ راه‌حل استانداردِ نارسایی بنیادی مغز استخوان نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:4:0"
+        },
+        {
+          "id": "heme-mds-2026-therapy-p2",
+          "text": "در آنمی آپلاستیک شدید یا بسیار شدید اکتسابی، اگر مسیر غیرپیوندی مناسب باشد، ترکیب horse ATG، Cyclosporine و Eltrombopag یکی از راهبردهای استاندارد خط اول است. این انتخاب از ارزیابی سن، شدت، دهنده، عفونت فعال و امکان پیوند جدا نیست. کورتیکواستروئید به‌تنهایی درمان اختصاصی آپلازی محسوب نمی‌شود؛ استفاده کوتاه‌مدت کنار ATG برای عوارضی مانند بیماری سرم هدف دیگری دارد. پایش عملکرد کلیه، فشار خون، سطح دارو و عفونت، جزء ادامه درمان است.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "sourceId": "bsh-aplastic-2024"
+            }
+          ],
+          "legacyLoc": "lesson:4:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "heme-mds-2026-pnh",
+      "heading": "آپلازی همراه همولیز: چه زمانی PNH را جست‌وجو کنیم؟",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-pnh-p1",
+          "text": "اگر بیمار مبتلا به آپلازی با افت جدید Hb، ادرار تیره، درد شکم و افزایش LDH مراجعه کند، همولیز و ظهور یا گسترش کلون PNH را در نظر بگیرید. ثابت ماندن نسبی لکوسیت و پلاکت در برابر افت Hb، از نسبت دادن همهٔ تغییرات به تشدید کلی آپلازی جلوگیری می‌کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:5:0"
+        },
+        {
+          "id": "heme-mds-2026-pnh-p2",
+          "text": "آزمون کلیدی، فلوسیتومتری خون محیطی با روش مناسب برای کلون PNH است. بررسی رتیکولوسیت، بیلی‌روبین، هاپتوگلوبین و سایر علل همولیز مکمل ارزیابی‌اند. اندازه‌گیری سطح Cyclosporine یا تکرار بیوپسی ممکن است برای پرسش‌های دیگری مفید باشد، اما جای آزمون هدفمندِ کلون PNH را نمی‌گیرد.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:5:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heme-mds-2026-prca",
+      "heading": "رتیکولوسیت پایین در سیکل‌سل: PRCA و Parvovirus B19",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-prca-p1",
+          "text": "در سیکل‌سل، افت شدید Hb با رتیکولوسیت بسیار پایین و حفظ نسبی پلاکت یا ردهٔ میلوئید، بحران آپلاستیک گذرا را مطرح می‌کند. Parvovirus B19 با مهار پیش‌سازهای اریتروئید ارتباط دارد؛ مشاهدهٔ giant pronormoblast در زمینهٔ مناسب سرنخ تشخیصی است. این الگو را با پان‌سیتوپنی عمومی آنمی آپلاستیک اشتباه نکنید.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                2,
+                3,
+                5
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:6:0"
+        },
+        {
+          "id": "heme-mds-2026-prca-p2",
+          "text": "در فرد دارای ایمنی سالم، بحران گذرای مرتبط با B19 غالباً با حمایت و تزریق RBC در صورت نیاز بالینی مدیریت می‌شود؛ تزریق خون درمان حمایتی است و ذاتاً بحران را تشدید نمی‌کند. IVIG درمان روتین همهٔ بحران‌های گذرای سیکل‌سل نیست و بیشتر در عفونت پایدار همراه نقص ایمنی مطرح می‌شود. کم‌خونی شدیدِ بدون پیش‌ساز اریتروئید باید با آزمون مناسب B19 و شرایط ایمنی بیمار تطبیق داده شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                2,
+                3,
+                5
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:6:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heme-mds-2026-mds-diagnosis",
+      "heading": "MDS: سیتوپنی همراه دیسپلازی و شواهد کلونال",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-mds-diagnosis-p1",
+          "text": "MDS را در سیتوپنی پایدار و توضیح‌داده‌نشده، اغلب همراه ماکروسیتوز، دیسپلازی یک یا چند رده و شواهد کلونال مطرح کنید. هیپوگرانولاسیون یا هیپوسگمانتاسیون نوتروفیل و اختلال شکل مگاکاریوسیت سرنخ‌اند؛ شمارش بلاست، سیتوژنتیک و آزمایش‌های مولکولی در تشخیص و برآورد خطر اهمیت دارند. پیش از انتساب یافته‌ها به MDS، کمبود B12 و فولات، دارو، عفونت و سایر علل تقلیدکننده را بررسی کنید. یک یافته دیسپلاستیک منفرد یا ماکروسیتوز به‌تنهایی کافی نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                3,
+                5
+              ]
+            },
+            {
+              "sourceId": "nci-mds-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:7:0",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "heme-mds-2026-mds-diagnosis-p2",
+          "text": "MDS با del(5q) می‌تواند با آنمی، پلاکت نسبتاً حفظ‌شده یا افزایش‌یافته و مگاکاریوسیت‌های هیپولوبه همراه باشد. در مقابل، افزایش بلاست، ناهنجاری کروموزوم ۷ و کاریوتایپ پیچیده از یافته‌های نگران‌کننده‌اند. الگوی ژنتیکی و همراهی جهش‌ها باید با نظام طبقه‌بندی و امتیاز خطر مشخص تفسیر شود؛ یک یافته به‌تنهایی جای برآورد جامع خطر را نمی‌گیرد. سابقه شیمی‌درمانی یا پرتودرمانی قبلی، احتمال نئوپلاسم میلوئید مرتبط با درمان را مطرح می‌کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                3,
+                5
+              ]
+            },
+            {
+              "sourceId": "nci-mds-pdq"
+            },
+            {
+              "sourceId": "nccn-mds-insights-2025"
+            }
+          ],
+          "legacyLoc": "lesson:7:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            1,
+            3,
+            5
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "heme-mds-2026-mds-treatment",
+      "heading": "درمان MDS باید به خطر و هدف درمان متصل باشد",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-mds-treatment-p1",
+          "text": "در MDS پرخطر، هدف علاوه بر اصلاح سیتوپنی، کاهش پیشرفت بیماری و ارزیابی امکان پیوند است. Azacitidine و Decitabine عوامل هیپومتیله‌کننده‌اند؛ برای Azacitidine در جمعیت‌های مشخص پرخطر، منفعت بقا گزارش شده است. این شواهد را نباید به همه داروها یا همه بیماران کم‌خطر تعمیم داد. رژیم القایی AML مانند 7+3 انتخاب خودکار تمام مبتلایان مسن به MDS نیست؛ خطر بیماری، وضعیت عملکردی، ژنتیک و هدف درمان مسیر را تعیین می‌کنند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                3,
+                5
+              ]
+            },
+            {
+              "sourceId": "nci-mds-pdq"
+            },
+            {
+              "sourceId": "nccn-mds-insights-2025"
+            }
+          ],
+          "legacyLoc": "lesson:8:0",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "heme-mds-2026-mds-treatment-p2",
+          "text": "پیوند آلوژن در بیمار مناسب تنها مسیر درمانی با ظرفیت بالقوه ریشه‌کن‌کردن MDS است، اما زمان و مناسب‌بودن آن به خطر بیماری، صلاحیت بیمار، دهنده و برنامه مرکز بستگی دارد. سن تقویمی به‌تنهایی تصمیم را تعیین نمی‌کند. در MDS منتخبِ دارای del(5q)، Lenalidomide می‌تواند برای آنمی وابسته به تزریق مطرح باشد؛ جایگاه آن با وضعیت TP53 و سایر ویژگی‌های بیماری سنجیده می‌شود و داروی عمومی تمام MDSها نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                3,
+                5
+              ]
+            },
+            {
+              "sourceId": "nci-mds-pdq"
+            },
+            {
+              "sourceId": "nccn-mds-insights-2025"
+            }
+          ],
+          "legacyLoc": "lesson:8:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            1,
+            3,
+            5
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "heme-mds-2026-mds-anemia",
+      "heading": "MDS کم‌خطر: پاسخ خونی با افزایش بقا یکسان نیست",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-mds-anemia-p1",
+          "text": "در آنمیِ MDS کم‌خطر، هدف مداخله می‌تواند کاهش علائم و نیاز به تزریق RBC باشد. داروهای محرک اریتروپوئز در بیمار انتخاب‌شده و با توجه به سطح EPO و بار تزریق بررسی می‌شوند؛ نبود این اطلاعات اجازهٔ تجویز یکسان برای همه را نمی‌دهد. آهن، B12 یا فولات فقط هنگامی جایگزین بررسی MDS می‌شوند که کمبود مربوط واقعاً وجود داشته باشد.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:9:0"
+        },
+        {
+          "id": "heme-mds-2026-mds-anemia-p2",
+          "text": "بهبود Hb و کاهش وابستگی به تزریق، با افزایش اثبات‌شده بقای کلی یکسان نیستند. احتمال پاسخ به ESA با EPO درون‌زاد پایین‌تر و بار تزریق کمتر بیشتر است؛ در بیماری کم‌خطر، هدف را پیش از درمان به‌روشنی مشخص کنید و پاسخ و سمیت را بازبسنجید. گزینه‌های جدیدتر مانند Luspatercept و Imetelstat جایگاه انتخابی دارند و به فنوتیپ، وضعیت SF3B1 یا ring sideroblast، درمان قبلی و معیارهای مجوز وابسته‌اند. موفقیت در کاهش تزریق نباید خودکار به ادعای افزایش بقا تبدیل شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                5
+              ]
+            },
+            {
+              "sourceId": "nci-mds-pdq"
+            },
+            {
+              "sourceId": "nccn-mds-insights-2025"
+            }
+          ],
+          "legacyLoc": "lesson:9:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            5
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "heme-mds-2026-limitations",
+      "heading": "الگوریتم جمع‌بندی: تشخیص، هدف درمان و پایش",
+      "paragraphs": [
+        {
+          "id": "heme-mds-2026-limitations-p1",
+          "text": "الگوریتم کنار تخت از سه پرسش آغاز می‌شود: کدام رده‌ها کاهش یافته‌اند؟ پاسخ رتیکولوسیتی چگونه است؟ مغز استخوان از نظر سلولاریته، دیسپلازی، بلاست و کلونالیته چه الگویی دارد؟ پان‌سیتوپنی هیپوسلولار مسیر آپلازی و نارسایی ارثی را مطرح می‌کند؛ آنمی منفرد با رتیکولوسیت بسیار پایین به سمت PRCA می‌رود؛ سیتوپنی پایدار همراه دیسپلازی و شواهد کلونال، ارزیابی MDS می‌خواهد. تب، خونریزی یا آنمی علامت‌دار هم‌زمان درمان حمایتی فوری می‌طلبند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3,
+                5
+              ]
+            },
+            {
+              "sourceId": "bsh-aplastic-2024"
+            },
+            {
+              "sourceId": "nci-mds-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:10:0",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "heme-mds-2026-limitations-p2",
+          "text": "پس از تشخیص، تصمیم را به هدف متصل کنید: در آپلازی شدید، بازیابی خونسازی با پیوند یا سرکوب ایمنی؛ در MDS کم‌خطر، کاهش علائم و بار تزریق همراه پایش؛ و در MDS پرخطر، کنترل بیماری و بررسی درمان بالقوه ریشه‌ای. بهبود شمارش‌ها پایان پیگیری نیست؛ پاسخ، وابستگی به تزریق، عفونت، سمیت دارو و نشانه‌های تحول کلونال باید در طول زمان بازسنجی شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+              "pages": [
+                1,
+                2,
+                3,
+                5
+              ]
+            },
+            {
+              "sourceId": "bsh-aplastic-2024"
+            },
+            {
+              "sourceId": "nci-mds-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:10:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "pages": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    }
+  ],
+  "i18n": {},
+  "assessmentRevisions": {}
+}

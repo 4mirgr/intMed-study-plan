@@ -20,6 +20,28 @@ also follow `AGENTIC_CONTENT.md`.
 - Medical accuracy, question quality, and image interpretation require human review even
   when automated validation passes.
 
+### Independent resident-level lessons (owner revision, 2026-12-01)
+
+A question bank identifies high-yield concepts; it is not the prose chapter. Write a
+self-contained clinical explanation: mechanism → presentation → diagnostic reasoning and
+differential → treatment decisions → monitoring, to the extent supported by checked sources.
+Do not narrate “according to question 12”, “the PDF says”, old answer-key disputes, source
+page coverage, or the generation/review process inside teaching paragraphs. Preserve those
+details in sourceCoverage, structured sourceRefs and the private revision audit instead.
+Do not merely remove these phrases and leave an incomplete outline.
+
+Check consequential claims against the actual published source text. Identify the guideline
+year, population, classification system and treatment context; distinguish historical exam
+answers from current practice and final guidelines from drafts. Question distractors are
+never evidence. Preserve original questions, keys, stable IDs, frozen attempts and notes;
+save the prior prose before a revision. The source-only generator cannot claim web research
+that it did not perform; a checked-reference synthesis must receive the actual evidence.
+
+Harrison 22e (2025) is the intended conceptual curriculum, not an assertion of access to its
+subscription chapters. Never invent chapter/page references, quotations or page-by-page
+alignment. Keep newly authored lessons and assessments as drafts until actual physician
+review; produce complete English display overlays for new private Classroom packs.
+
 ## Source and figure handling
 
 - Record source references beside the smallest practical content unit with `sourceRefs`.

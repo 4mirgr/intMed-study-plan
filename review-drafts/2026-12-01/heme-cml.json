@@ -1,0 +1,549 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "heme-cml",
+  "category": "heme",
+  "targetPath": "content/heme/heme-cml/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "6bbe912e3b2a597cf594c522d1d408797fc0ca39cff1500922cd1f3910412bde",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "درسنامهٔ مستقل تألیفی برای رزیدنت داخلی؛ بازنویسی با مرور منابع مشخص‌شده در ۱ دسامبر ۲۰۲۶. بانک سؤال فقط نقشهٔ نکات و سابقهٔ منبع است. دامنهٔ مفهومی با Harrison 22e (2025) همسو است؛ متن اشتراکی فصل در دسترس نبوده و تطبیق صفحه‌به‌صفحه یا نقل مستقیم ادعا نمی‌شود. منابع جدیدتر با سال خود مشخص‌اند. پیش‌نویس؛ تأیید رسمی مدرس ثبت نشده است.",
+  "sources": [
+    {
+      "id": "review-source-3c09a6be-ee6",
+      "title": "telegram-517.jpg",
+      "type": "telegram-review",
+      "sourceClass": "authored",
+      "note": "Intmed"
+    },
+    {
+      "id": "pbs-cml-mourao-source",
+      "title": "Chronic_Myeloid_Leukemia_smear_2009-04-09.JPG",
+      "type": "image",
+      "sourceClass": "open-license",
+      "creator": "Paulo Henrique Orlandi Mourao",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chronic_Myeloid_Leukemia_smear_2009-04-09.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "note": "Original Wikimedia Commons JPEG; no visual modifications."
+    },
+    {
+      "id": "pdf-cml-e1a20a57",
+      "title": "لوسمی میلوئیدی مزمن(CML)-1.pdf",
+      "type": "user-supplied-pdf",
+      "note": "فایل آموزشی ارسالی کاربر؛ ۱۱ صفحه؛ SHA-256: e1a20a57c1bcbc3d24c5b773e367891f00e5cde3b0bb1ca14c7a53439b4ea61d. بخش پایانی با عنوان تغییرات هاریسون ۲۰۲۵ است؛ این فایل جایگزین راهنمای بالینی به‌روز نیست.",
+      "sha256": "e1a20a57c1bcbc3d24c5b773e367891f00e5cde3b0bb1ca14c7a53439b4ea61d",
+      "pageCount": 11
+    },
+    {
+      "id": "cml-eln-2025",
+      "title": "2025 European LeukemiaNet recommendations for the management of chronic myeloid leukemia",
+      "type": "clinical-recommendations",
+      "url": "https://www.nature.com/articles/s41375-025-02664-w",
+      "doi": "10.1038/s41375-025-02664-w",
+      "edition": "2025",
+      "note": "Published source text read for this revision; source-specific dates retained. This is not a Harrison chapter quotation or physician approval.",
+      "status": "final",
+      "checkedAt": "2026-12-01",
+      "year": 2025
+    }
+  ],
+  "lesson": [
+    {
+      "heading": "زیست‌شناسی CML و هدف درمانی BCR::ABL1",
+      "id": "lsn-001",
+      "paragraphs": [
+        {
+          "id": "lsn-001-p01",
+          "text": "CML یک نئوپلاسم میلوپرولیفراتیو دارای BCR::ABL1 است؛ این فیوژن معمولاً از t(9;22) و ایجاد کروموزوم فیلادلفیا حاصل می‌شود. فعالیت مداوم تیروزین‌کینازی، تکثیر میلوئیدی را پیش می‌برد و هدف TKIهاست. اثبات فیوژن برای تشخیص اهمیت دارد؛ لکوسیتوز یا یک اسمیر سازگار، به‌تنهایی تشخیص قطعی CML نیست.",
+          "legacyLoc": "lesson:0:0",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "cml-eln-2025"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "تظاهر بالینی و افتراق لکوسیتوز میلوئیدی",
+      "id": "lsn-002",
+      "paragraphs": [
+        {
+          "id": "lsn-002-p01",
+          "text": "CML ممکن است به‌طور اتفاقی در CBC یا با خستگی، تعریق، کاهش وزن، سیری زودرس و بزرگی طحال شناخته شود. لکوسیتوز با طیف مراحل بلوغ گرانولوسیتی، بازوفیلی و گاهی ائوزینوفیلی یا ترومبوسیتوز سرنخ‌اند. در فاز مزمن معمولاً بلوغ میلوئیدی حفظ شده و بلاست‌ها سهم کمی دارند؛ افزایش بلاست یا علائم جدید نیاز به بازبینی فاز دارد.",
+          "legacyLoc": "lesson:1:0",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "lsn-002-p02",
+          "text": "عفونت و واکنش leukemoid، سایر MPNها و نئوپلاسم‌های میلوئیدی در افتراق‌اند. لکواریتر‌وبلاستوز به حضور هم‌زمان پیش‌سازهای میلوئیدی و RBC هسته‌دار اشاره دارد و مترادف هر شیفت به چپ نیست. غلبهٔ لنفوسیت‌های بالغ یا لنفادنوپاتی مسیر افتراق دیگری مطرح می‌کند؛ در نهایت نتیجهٔ BCR::ABL1 باید با مورفولوژی و زمینهٔ بالینی سازگار باشد.",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ],
+          "legacyLoc": "lesson:1:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "cml-eln-2025"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "تشخیص و ارزیابی پایه: فراتر از PCR مثبت",
+      "id": "lsn-003",
+      "paragraphs": [
+        {
+          "id": "lsn-003-p01",
+          "text": "در شروع، مورفولوژی و chromosome banding analysis مغز استخوان، همراه RT-PCR خون یا مغز استخوان برای تعیین نوع رونویسی BCR::ABL1 توصیه می‌شوند. مورفولوژی مغز استخوان درصد بلاست و سیتوژنتیک ناهنجاری‌های کروموزومی اضافی را مشخص می‌کنند؛ شناسایی transcript برای پایش کمی بعدی ضروری است. ELTS و ناهنجاری‌های کروموزومی پرخطر به برآورد خطر کمک می‌کنند.",
+          "legacyLoc": "lesson:2:0",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "lsn-003-p02",
+          "text": "ناسازگاری آزمایش‌ها نیازمند توضیح است: PCR منفی ممکن است به transcript نادرِ پوشش‌داده‌نشده در کیت مربوط باشد و کاریوتایپ منفی ممکن است بازآرایی مخفی را پنهان کند. FISH یا آزمون مولکولی تکمیلی در این زمینه کمک می‌کند. آزمایش جهش مقاومت BCR::ABL1 در فاز مزمنِ تازه‌تشخیص‌داده‌شده روتین نیست؛ کاربرد اصلی آن هنگام مقاومت یا پاسخ نامناسب است.",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ],
+          "legacyLoc": "lesson:2:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "cml-eln-2025"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "فاز بیماری: تمایز WHO و ICC",
+      "id": "lsn-004",
+      "paragraphs": [
+        {
+          "id": "lsn-004-p01",
+          "text": "WHO 2022 فاز تسریع را به‌عنوان یک فاز مستقل حذف و بر فاز مزمن و بلاستیک همراه شاخص‌های پرخطر تأکید کرده است. در مقابل، ICC 2022 فاز تسریع را با ویژگی‌هایی مانند ۱۰–۱۹٪ بلاست، بازوفیل خون ≥۲۰٪ یا برخی ناهنجاری‌های کروموزومی اضافی حفظ می‌کند. بنابراین درصد بلاست باید همراه نام طبقه‌بندی تفسیر شود.",
+          "legacyLoc": "lesson:3:0",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "lsn-004-p02",
+          "text": "وجود ≥۲۰٪ بلاست در خون یا مغز استخوان یا تکثیر بلاست خارج‌مغزاستخوانی، مسیر ارزیابی فاز بلاستیک را مطرح می‌کند؛ در تمایز لنفوئیدی، معیارهای اختصاصی نیز اهمیت دارند. افزایش بلاست، بازوفیلی، رشد طحال، علائم عمومی، ناهنجاری کروموزومی جدید یا از دست رفتن پاسخ، هشدار پیشرفت‌اند. سیتوپنی باید از سمیت دارو و علل دیگر افتراق داده شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ],
+          "legacyLoc": "lesson:3:1"
+        },
+        {
+          "id": "cml-phase-current-caveat-p01",
+          "text": "در بیمار با فاز بلاستیک، تعیین رده با فلوسیتومتری، بررسی جهش و برنامهٔ ترکیبی درمان لازم است. هدف معمولاً کنترل بیماری و در بیمار مناسب رسیدن به وضعیت قابل پیوند است؛ افزایش صرف دوز TKI بدون ارزیابی رده، مقاومت و امکان پیوند، برنامهٔ کامل محسوب نمی‌شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ],
+          "legacyLoc": "lesson:3:2"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "cml-eln-2025"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "درمان خط اول و پایش کمی پاسخ",
+      "id": "lsn-005",
+      "paragraphs": [
+        {
+          "id": "lsn-005-p01",
+          "text": "در فاز مزمن، انتخاب TKI با توجه به خطر، بیماری همراه، تداخل دارویی، دسترسی و هدف رسیدن به پاسخ عمیق انجام می‌شود. imatinib، dasatinib، nilotinib و bosutinib گزینه‌های شناخته‌شده‌اند؛ ELN 2025، asciminib را نیز در کشورهایی که برای خط اول تأیید شده است مطرح می‌کند. دسترسی یا تأیید یک دارو در یک کشور را نباید مجوز مصرف یکسان در همهٔ کشورها دانست.",
+          "legacyLoc": "lesson:4:0",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "lsn-005-p02",
+          "text": "پاسخ مولکولی با BCR::ABL1 در مقیاس بین‌المللی یا IS گزارش می‌شود. نقاط مطلوب ELN 2025 در ماه‌های ۳، ۶ و ۱۲ به‌ترتیب ≤۱۰٪، ≤۱٪ و ≤۰٫۱٪ هستند. MMR یا MR3 برابر ≤۰٫۱٪ و MR4 برابر ≤۰٫۰۱٪ است؛ ۱٪ و ۰٫۱٪ یک سطح پاسخ نیستند. مثبت‌بودن PCR با شکست درمان مترادف نیست؛ مقدار کمی، حساسیت آزمون و روند پاسخ اهمیت دارند.",
+          "legacyLoc": "lesson:4:1",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "lsn-005-p03",
+          "text": "CBC و افتراق تا رسیدن به پاسخ هماتولوژیک کامل معمولاً هر دو هفته و در سمیت، نزدیک‌تر بررسی می‌شوند. سنجش مولکولی دست‌کم هر سه ماه تا دستیابی و تأیید MMR انجام می‌شود؛ در MMR پایدار یا عمیق‌تر، فاصلهٔ ۴–۶ ماه می‌تواند مناسب باشد. افزایش یا نوسان transcript، قطع یا کاهش دوز و برنامهٔ قطع درمان، پایش نزدیک‌تر می‌خواهند.",
+          "legacyLoc": "lesson:4:2",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "cml-milestone-action-20261201",
+          "text": "پاسخ خارج از نقطهٔ مطلوب، دستور خودکار تعویض دارو نیست. در BCR::ABL1 بالاتر از ۱۰٪ در ماه سوم، نتیجه و روند باید با نمونهٔ بعدی و بررسی پایبندی، دوز واقعی و تداخل‌ها ارزیابی شوند؛ ELN تأیید طی ۱–۳ ماه، با نمونهٔ تکراری دست‌کم چهار هفته بعد، را برای گروه نامطلوب ذکر می‌کند. در ماه ششم >۱۰٪ و در ماه دوازدهم >۱٪ نگران‌کننده‌اند، ولی تصمیم نهایی به روند، جهش، سمیت، بیماری همراه و هدف بیمار وابسته است.",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "cml-eln-2025"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "انتخاب TKI بر اساس سمیت و بیماری همراه",
+      "id": "lsn-006",
+      "paragraphs": [
+        {
+          "id": "lsn-006-p01",
+          "text": "Dasatinib با افیوژن پلورال و پرفشاری شریان ریوی ارتباط دارد؛ سابقهٔ بیماری مهم ریوی در انتخاب آن اثر می‌گذارد. تنگی نفس جدید نیازمند افتراق افیوژن، عفونت، آمبولی و بیماری قلبی است. افیوژن عودکننده با وجود کنترل حمایتی ممکن است نشانهٔ عدم تحمل و دلیل تغییر TKI باشد.",
+          "legacyLoc": "lesson:5:0",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "lsn-006-p02",
+          "text": "Nilotinib و ponatinib توجه ویژه به خطر شریانی، فشار خون و عوامل خطر متابولیک می‌خواهند؛ سابقهٔ MI یا بیماری عروق محیطی در انتخاب و ادامهٔ آن‌ها مهم است. Bosutinib بیشتر با اسهال و سمیت کبدی مطرح است؛ imatinib می‌تواند ادم، ناراحتی گوارشی و کرامپ ایجاد کند. انتخاب دارو باید احتمال کنترل بیماری را با سمیت اختصاصی و کیفیت زندگی متعادل کند.",
+          "legacyLoc": "lesson:5:1",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "lsn-006-p03",
+          "text": "در شک به PAH مرتبط با dasatinib، ارزیابی تخصصی و کنارگذاشتن داروی مسبب اهمیت دارد؛ فشار تخمینی اکو به‌تنهایی تشخیص قطعی PAH نیست. تداوم یا شدت علائم، مسیر تأیید همودینامیک و درمان تخصصی را تعیین می‌کند. تجویز خودکار sildenafil یا corticosteroid برای هر تنگی نفس حین TKI مناسب نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ],
+          "legacyLoc": "lesson:5:2"
+        },
+        {
+          "id": "cml-lsn-toxicity-other-p01",
+          "text": "پیش از تغییر TKI به علت سمیت، شدت و ارتباط زمانی عارضه، علت‌های دیگر، تداخل‌ها و اثر قطع یا کاهش دوز بررسی می‌شوند. در بیمار دارای پاسخ پایدار، کاهش دوزِ پایش‌شده گاهی راه حفظ پاسخ و بهبود تحمل است؛ در عارضهٔ شدید قلبی‌عروقی یا ریوی، ادامهٔ همان دارو صرفاً برای حفظ عدد PCR توجیه کافی ندارد.",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ],
+          "legacyLoc": "lesson:5:3"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "cml-eln-2025"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "بارداری: برنامه‌ریزی، پایش و حفاظت مادر و جنین",
+      "id": "lsn-007",
+      "paragraphs": [
+        {
+          "id": "lsn-007-p01",
+          "text": "برنامهٔ بارداری بهتر است پیش از قطع درمان با هماتولوژی و طب مادر و جنین تنظیم شود. سطح و پایداری پاسخ مولکولی، فاز بیماری و دسترسی به پایش مکرر تعیین‌کننده‌اند. در بارداری حین TKI باید فوراً ارزیابی انجام شود؛ به‌ویژه در دورهٔ ارگانوژنز، ادامهٔ خودکار TKI مناسب نیست. داساتینیب در بارداری انتخاب مناسبی نیست.",
+          "legacyLoc": "lesson:6:0",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "lsn-007-p02",
+          "text": "Interferon می‌تواند در بارداری برای کنترل شمارش‌ها به کار رود، ولی حفظ پاسخ مولکولی با آن تضمین نمی‌شود. در شمارش یا علائم نامطلوب، leukapheresis در شرایط منتخب مطرح است. ELN 2025 استفادهٔ انتخابی از imatinib یا nilotinib پس از هفتهٔ ۱۶ را در برخی شرایط کنترل‌نشده بررسی می‌کند؛ این یک تصمیم تخصصی با سنجش خطر و منفعت است، نه اعلام ایمنی عمومی TKI در بارداری.",
+          "legacyLoc": "lesson:6:1",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "cml-eln-2025"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "مقاومت، T315I و جایگاه پیوند آلوژن",
+      "id": "lsn-008",
+      "paragraphs": [
+        {
+          "id": "lsn-008-p01",
+          "text": "در پاسخ نامناسب یا افزایش بی‌توضیح BCR::ABL1، ابتدا پایبندی، دوز و تداخل‌ها بررسی و سپس ارزیابی مغز استخوان، سیتوژنتیک و جهش حوزهٔ کیناز بر حسب وضعیت انجام می‌شود. T315I به چند TKI مقاوم است؛ ponatinib و asciminib از گزینه‌های فعال در شرایط مناسب‌اند، اما انتخاب به سابقهٔ درمان، جهش‌های همراه، خطر عروقی و اندیکاسیون تأییدشده وابسته است.",
+          "legacyLoc": "lesson:7:0",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "lsn-008-p02",
+          "text": "پیوند آلوژن در مقاومت‌های چندگانه، کنترل‌نشدن بیماری با داروهای مناسب یا فاز پیشرفته اهمیت دارد. مقاومت به یک TKI یا وجود دهندهٔ سازگار به‌تنهایی حکم پیوند فوری نیست. در بیمار دارای پیشرفت، شناسایی زودهنگام دهنده و برنامه‌ریزی پیوند باید هم‌زمان با تلاش برای کنترل بیماری انجام شود.",
+          "legacyLoc": "lesson:7:1",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "cml-eln-2025"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "heading": "نقشهٔ تصمیم‌گیری و رمیسیون بدون درمان",
+      "id": "lsn-009",
+      "paragraphs": [
+        {
+          "id": "lsn-009-p01",
+          "text": "مسیر مراقبت چنین است: سرنخ بالینی و اسمیر ← اثبات BCR::ABL1 و تعیین فاز و خطر ← انتخاب TKI متناسب با بیمار ← پایش شمارش، PCR کمی و سمیت. در پاسخ نامناسب، علت قابل اصلاح و جهش بررسی می‌شود؛ در پیشرفت یا سمیت مهم، راهبرد تغییر می‌کند. تفاوت میان پاسخ هماتولوژیک، MMR و پاسخ عمیق باید در هر ویزیت روشن بماند.",
+          "legacyLoc": "lesson:8:0",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        },
+        {
+          "id": "lsn-009-p02",
+          "text": "قطع TKI برای TFR فقط در بیمار منتخبِ فاز مزمن اول، دارای پاسخ عمیق پایدار و دسترسی قابل اعتماد به PCR استاندارد با پاسخ سریع مطرح است. معیارهای حداقلی ELN 2025 شامل بیش از ۵ سال TKI، یا بیش از ۴ سال TKI نسل دوم، و بیش از ۲ سال MR4 یا عمیق‌تر است؛ معیارهای دیگر و سابقهٔ تعویض دارو نیز بررسی می‌شوند. یک PCR منفی برای تصمیم قطع کافی نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ],
+          "legacyLoc": "lesson:8:1"
+        },
+        {
+          "id": "cml-tfr-followup-20261201",
+          "text": "پس از قطع، ELN 2025 سنجش مولکولی هر ۶–۸ هفته در شش ماه نخست، هر دو ماه در ماه‌های ۶–۱۲ و سپس هر ۳–۶ ماه را پیشنهاد می‌کند؛ افزایش transcript نیازمند کوتاه‌ترکردن فاصله است. با از دست رفتن MMR، TKI از سر گرفته می‌شود. TFR به معنی پایان پایش نیست و مراجعه یا آزمایش نامنظم می‌تواند این مسیر را نامناسب کند. پس از شروع مجدد TKI، PCR هر ۴–۶ هفته تا بازیابی MMR و سپس هر سه ماه تا MR4 دنبال می‌شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "cml-eln-2025"
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "cml-eln-2025"
+        }
+      ],
+      "reviewStatus": "draft"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "lsn-001",
+          "heading": "CML biology and the BCR::ABL1 therapeutic target",
+          "paragraphs": [
+            {
+              "id": "lsn-001-p01",
+              "text": "CML is a BCR::ABL1-positive myeloproliferative neoplasm, usually resulting from t(9;22) and the Philadelphia chromosome. Constitutive tyrosine-kinase activity drives myeloid proliferation and is targeted by TKIs. Demonstration of the fusion is central to diagnosis; leukocytosis or a suggestive blood film alone does not establish CML."
+            }
+          ]
+        },
+        {
+          "id": "lsn-002",
+          "heading": "Clinical presentation and the differential of myeloid leukocytosis",
+          "paragraphs": [
+            {
+              "id": "lsn-002-p01",
+              "text": "CML may be detected incidentally on a CBC or present with fatigue, sweating, weight loss, early satiety and splenomegaly. Leukocytosis with a spectrum of granulocytic maturation, basophilia and sometimes eosinophilia or thrombocytosis is suggestive. Myeloid maturation is usually preserved in chronic phase, with relatively few blasts; rising blasts or new symptoms require reassessment."
+            },
+            {
+              "id": "lsn-002-p02",
+              "text": "Infection with a leukemoid reaction, other MPNs and other myeloid neoplasms are alternatives. Leukoerythroblastosis denotes both immature myeloid cells and nucleated red cells, not every left shift. Predominantly mature lymphocytosis or lymphadenopathy suggests a different differential. Ultimately, interpret BCR::ABL1 alongside morphology and clinical context."
+            }
+          ]
+        },
+        {
+          "id": "lsn-003",
+          "heading": "Diagnosis and baseline assessment: beyond a positive PCR",
+          "paragraphs": [
+            {
+              "id": "lsn-003-p01",
+              "text": "At diagnosis, obtain marrow morphology and chromosome banding analysis together with blood or marrow RT-PCR to identify the BCR::ABL1 transcript type. Cytogenetics identifies additional abnormalities, while morphology establishes the blast count; transcript identification enables subsequent quantitative monitoring. ELTS and high-risk additional chromosomal abnormalities inform risk assessment."
+            },
+            {
+              "id": "lsn-003-p02",
+              "text": "Investigate discordant tests: a negative PCR may reflect a rare transcript not covered by the assay, and a negative karyotype may miss a cryptic rearrangement. FISH or additional molecular testing can clarify the diagnosis. Baseline BCR::ABL1 resistance-mutation testing is not routine in newly diagnosed chronic phase; its main role is resistance or an inadequate response."
+            }
+          ]
+        },
+        {
+          "id": "lsn-004",
+          "heading": "Disease phase: distinguish WHO from ICC",
+          "paragraphs": [
+            {
+              "id": "lsn-004-p01",
+              "text": "WHO 2022 removed accelerated phase as a separate category, emphasizing chronic and blast phases with high-risk indicators. ICC 2022 retains accelerated phase, including 10–19% blasts, peripheral-blood basophils ≥20% or selected additional chromosomal abnormalities. Interpret a blast percentage together with the named classification system."
+            },
+            {
+              "id": "lsn-004-p02",
+              "text": "At least 20% blasts in blood or marrow, or extramedullary blast proliferation, prompts evaluation for blast phase; lymphoid transformation also has specific criteria. Rising blasts, basophilia, splenic growth, systemic symptoms, new cytogenetic abnormalities or loss of response signal possible progression. Distinguish cytopenia caused by progression from drug toxicity and other causes."
+            },
+            {
+              "id": "cml-phase-current-caveat-p01",
+              "text": "Blast-phase CML requires lineage assignment by flow cytometry, mutation testing and a combined treatment plan. The aim is usually to control disease and, in a suitable patient, reach a transplantable state. Increasing the TKI dose without assessing lineage, resistance and transplantation is not a complete strategy."
+            }
+          ]
+        },
+        {
+          "id": "lsn-005",
+          "heading": "First-line therapy and quantitative response monitoring",
+          "paragraphs": [
+            {
+              "id": "lsn-005-p01",
+              "text": "In chronic phase, select a TKI according to disease risk, comorbidity, interactions, access and the goal of a deep response. Established options include imatinib, dasatinib, nilotinib and bosutinib; ELN 2025 also includes asciminib where approved for first-line use. Approval or availability in one country does not establish the same indication in every jurisdiction."
+            },
+            {
+              "id": "lsn-005-p02",
+              "text": "Report molecular response as BCR::ABL1 on the International Scale. Favorable ELN 2025 milestones at 3, 6 and 12 months are respectively ≤10%, ≤1% and ≤0.1%. MMR or MR3 is ≤0.1%, and MR4 is ≤0.01%; 1% and 0.1% are distinct response levels. Detectable PCR does not itself mean treatment failure; the quantitative result, assay sensitivity and trajectory matter."
+            },
+            {
+              "id": "lsn-005-p03",
+              "text": "Check counts and differential approximately every two weeks until complete hematologic response, more often with toxicity. Perform molecular testing at least every three months until MMR is achieved and confirmed; stable MMR or deeper response may justify four- to six-month intervals. Rising or fluctuating transcripts, dose interruption or reduction and treatment-discontinuation planning require closer monitoring."
+            },
+            {
+              "id": "cml-milestone-action-20261201",
+              "text": "Missing a favorable milestone is not an automatic instruction to switch therapy. For BCR::ABL1 above 10% at three months, assess the repeat result and trajectory together with adherence, actual dosing and interactions; ELN requires confirmation within one to three months, with a repeat sample at least four weeks later, for the unfavorable category. Above 10% at six months and above 1% at twelve months are concerning, but the decision also depends on kinetics, mutations, toxicity, comorbidity and patient goals."
+            }
+          ]
+        },
+        {
+          "id": "lsn-006",
+          "heading": "Selecting a TKI by toxicity and comorbidity",
+          "paragraphs": [
+            {
+              "id": "lsn-006-p01",
+              "text": "Dasatinib is associated with pleural effusion and pulmonary arterial hypertension; significant lung disease influences its suitability. New dyspnea requires evaluation for effusion, infection, embolism and cardiac disease. Recurrent effusion despite supportive management can establish intolerance and justify a TKI change."
+            },
+            {
+              "id": "lsn-006-p02",
+              "text": "Nilotinib and ponatinib require particular attention to arterial risk, blood pressure and metabolic risk factors; prior MI or peripheral arterial disease influences selection and continuation. Bosutinib commonly raises gastrointestinal and hepatic tolerability issues; imatinib can cause edema, gastrointestinal symptoms and cramps. Balance disease control against drug-specific toxicity and quality of life."
+            },
+            {
+              "id": "lsn-006-p03",
+              "text": "Suspected dasatinib-associated PAH requires specialist assessment and withdrawal of the offending drug; estimated echo pressure alone does not establish PAH. Symptom severity and persistence guide hemodynamic confirmation and specialist treatment. Neither sildenafil nor corticosteroids should be prescribed automatically for every episode of dyspnea during TKI therapy."
+            },
+            {
+              "id": "cml-lsn-toxicity-other-p01",
+              "text": "Before changing a TKI for toxicity, assess severity, timing, competing causes, interactions and the effect of interruption or dose reduction. In a stable responder, monitored dose reduction can sometimes preserve response while improving tolerability. Serious cardiovascular or pulmonary toxicity is not justified merely to preserve a PCR result."
+            }
+          ]
+        },
+        {
+          "id": "lsn-007",
+          "heading": "Pregnancy: planning, monitoring and maternal–fetal protection",
+          "paragraphs": [
+            {
+              "id": "lsn-007-p01",
+              "text": "Plan pregnancy before stopping treatment with hematology and maternal–fetal medicine. Molecular response depth and duration, disease phase and access to frequent monitoring are decisive. Pregnancy during TKI exposure requires prompt assessment; automatic continuation is inappropriate, particularly during organogenesis. Dasatinib is unsuitable in pregnancy."
+            },
+            {
+              "id": "lsn-007-p02",
+              "text": "Interferon can control counts during pregnancy but does not guarantee maintenance of molecular response. Leukapheresis is an option in selected patients with concerning counts or symptoms. ELN 2025 discusses selected use of imatinib or nilotinib after week 16 when disease control requires it; this is an individualized specialist risk–benefit decision, not a declaration that TKIs are generally safe in pregnancy."
+            }
+          ]
+        },
+        {
+          "id": "lsn-008",
+          "heading": "Resistance, T315I and the role of allogeneic transplantation",
+          "paragraphs": [
+            {
+              "id": "lsn-008-p01",
+              "text": "For an inadequate response or unexplained rise in BCR::ABL1, first assess adherence, dosing and interactions, then obtain marrow, cytogenetics and kinase-domain mutation testing as appropriate. T315I confers resistance to several TKIs; ponatinib and asciminib can be active options, but selection depends on prior therapy, compound mutations, vascular risk and the approved indication."
+            },
+            {
+              "id": "lsn-008-p02",
+              "text": "Allogeneic transplantation remains important for multiple-TKI resistance, disease uncontrolled by suitable drugs or advanced phase. Resistance to a single TKI or availability of a matched donor alone does not mandate immediate transplantation. With progression, donor identification and transplant planning should proceed alongside attempts to regain disease control."
+            }
+          ]
+        },
+        {
+          "id": "lsn-009",
+          "heading": "Decision pathway and treatment-free remission",
+          "paragraphs": [
+            {
+              "id": "lsn-009-p01",
+              "text": "The care pathway is: clinical and film suspicion → confirm BCR::ABL1 and establish phase and risk → select an individualized TKI → monitor counts, quantitative PCR and toxicity. With an inadequate response, investigate reversible causes and mutations; with progression or important toxicity, reassess the strategy. Distinguish hematologic response, MMR and deep molecular response at each visit."
+            },
+            {
+              "id": "lsn-009-p02",
+              "text": "A treatment-free remission attempt is restricted to selected patients in first chronic phase with sustained deep response and reliable access to rapid standardized molecular testing. ELN 2025 minimum criteria include more than five years of TKI treatment, or more than four years for a second-generation TKI, and more than two years at MR4 or deeper; other eligibility criteria and switching history also matter. One undetectable PCR result is insufficient."
+            },
+            {
+              "id": "cml-tfr-followup-20261201",
+              "text": "After discontinuation, ELN 2025 recommends molecular monitoring every six to eight weeks for the first six months, every two months during months six to twelve and every three to six months thereafter, with shorter intervals if transcripts rise. Restart TKI when MMR is lost. TFR does not end surveillance, and unreliable attendance or testing can make this strategy unsuitable. After restarting TKI, monitor PCR every four to six weeks until MMR is regained, then every three months until MR4 is regained."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "Independent authored teaching for an internal medicine resident, revised against the listed references on 1 December 2026. Question banks inform topic selection and provenance. The conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were not available and no page-by-page comparison or direct quotation is claimed. Newer references retain their own dates. Draft; formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "cml-eln-2025",
+          "title": "2025 European LeukemiaNet recommendations for the management of chronic myeloid leukemia"
+        }
+      ]
+    }
+  },
+  "assessmentRevisions": {}
+}
