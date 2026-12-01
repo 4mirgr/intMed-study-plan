@@ -1,0 +1,1077 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "rheum-systemic-arthritis",
+  "category": "rheum",
+  "targetPath": "content/rheum/rheum-systemic-arthritis/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "baaef66c86bfb4723223f0af82eaafe86198bdf8b16cdf109403d5f2a48e5eb7",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "پیش‌نویس آموزشی تألیفی بر پایه بانک سؤال فارسی ۱۶صفحه‌ای؛ همه واحدها نیازمند بازبینی مدرس هستند. تصاویر و متن خام منبع خصوصی بازنشر نشده‌اند. ارجاع صفحات برحسب ترتیب PDF است.",
+  "sources": [
+    {
+      "id": "systemic-arthritis-qbank-6e9b7f5a",
+      "title": "آرتریت همراه با بیماری‌های سیستمیک و سایر آرتریت‌ها؛ بانک سؤال فارسی",
+      "type": "question-bank",
+      "edition": "نامشخص؛ شرح منبع به Harrison 2025 اشاره دارد",
+      "sha256": "6e9b7f5ae95899436e91ff2454ea8961d4a8d533c012f9ce78d2c57ee9be60e3",
+      "pageCount": 16,
+      "note": "فایل کاربر؛ حق بازنشر تصاویر احراز نشده؛ فقط بازنویسی آموزشی. کلیدهای منبع معادل تأیید مستقل پزشکی نیستند."
+    },
+    {
+      "id": "charcot-iwgdf-2023-verified",
+      "title": "IWGDF Guidelines on diagnosis and treatment of active Charcot neuro-osteoarthropathy (2023)",
+      "url": "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-08-Charcot-Guideline.pdf",
+      "type": "final-guideline",
+      "checkedAt": "2026-12-01",
+      "note": "توصیه‌های بی‌حرکت‌سازی/offloading تا زیر زانو، تصمیم remission و محدودیت آزمایش‌های خون خوانده شد."
+    },
+    {
+      "id": "dfi-iwgdf-idsa-2023-verified",
+      "title": "IWGDF/IDSA Guidelines on the Diagnosis and Treatment of Diabetes-related Foot Infections (2023)",
+      "url": "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/",
+      "type": "final-guideline",
+      "checkedAt": "2026-12-01",
+      "note": "توصیه‌های MRI، آزمون جایگزین و محدودیت اختصاصیت در Charcot خوانده شد."
+    },
+    {
+      "id": "hemophilia-joint-ukhcdo-2017-reference",
+      "title": "UKHCDO guideline: management of acute joint bleeds and chronic synovitis in haemophilia",
+      "url": "https://www.ukhcdo.org/wp-content/uploads/2017/03/Guidelines-for-the-management-of-acute-joint-bleeds-and-chronic-synovitis-in-haemophilia.pdf",
+      "type": "clinical-guideline",
+      "checkedAt": "2026-12-01",
+      "note": "توصیه‌های آسپیراسیون فقط در اندیکاسیون با پوشش فاکتور، اجتناب NSAID غیرانتخابی و مدیریت درد در متن بازیابی‌شده خوانده شد؛ منبع قدیمی جدا از شرایط درمان پیشگیرانه جدید است."
+    }
+  ],
+  "lesson": [
+    {
+      "id": "rsa-l-orientation",
+      "heading": "شناخت الگو پیش از نام بیماری",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            10,
+            16
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-orientation-1",
+          "text": "دامنه این درس آرتروپاتی نوروپاتیک، اختلالات خونی، ذخیره آهن، استئوآرتروپاتی هیپرتروفیک، اختلالات چربی، PVNS و آکرومگالی است. شدت تخریب همیشه با شدت درد یا التهاب متناسب نیست: شارکو می‌تواند تخریب شدید با درد اندک داشته باشد؛ همارتروز، PVNS و انفارکتوس سینوویوم نیز ممکن است با تورم مفصل تظاهر کنند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                10,
+                16
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:0:0"
+        },
+        {
+          "id": "rsa-p-orientation-2",
+          "text": "مایع خونی، غیرالتهابی یا حتی نوتروفیل‌دار را باید در زمینه بالینی تفسیر کرد. در بیماری سلول داسی‌شکل، افیوژن استریل نوتروفیلی پس از انفارکتوس سینوویوم ممکن است شبیه عفونت باشد. این مشاهده به‌تنهایی تشخیص عفونت را رد نمی‌کند. در هموفیلی نیز معاینه به‌تنهایی همیشه همارتروز را از مفصل عفونی جدا نمی‌کند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                10,
+                16
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:0:1"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-charcot",
+      "heading": "شارکو: تخریب در زمینه فقدان حس",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            1,
+            2,
+            6,
+            9,
+            11,
+            14,
+            15
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-charcot-1",
+          "text": "Charcot neuroarthropathy تخریب پیشرونده استخوان و مفصل در زمینه نوروپاتی و کاهش حس محافظتی است؛ دیابت از شایع‌ترین زمینه‌هاست و درگیری پا و مچ، به‌ویژه ناحیه میانی پا، اهمیت دارد. پا می‌تواند گرم، متورم و قرمز باشد، در حالی که شدت درد از میزان آسیب کمتر است. آسیب خفیف، شکستگی یا دررفتگی می‌تواند روند را آغاز یا آشکار کند؛ نبود درد شدید دلیل ایمن بودن ادامه بارگذاری نیست.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                1,
+                2,
+                6,
+                9,
+                11,
+                14,
+                15
+              ]
+            },
+            {
+              "sourceId": "charcot-iwgdf-2023-verified"
+            }
+          ],
+          "legacyLoc": "lesson:1:0"
+        },
+        {
+          "id": "rsa-p-charcot-2",
+          "text": "تورم و گرمی پا با درد کم، کاهش حس ارتعاش یا لمس و از دست رفتن قوس کف پا به نفع این الگوست. در مراحل پیشرفته، کف پای محدب یا rocker foot، برجستگی استئوفیت‌ها و کالوس روی سر متاتارس‌ها ایجاد می‌شود. کالوس و زخم می‌توانند به عفونت و استئومیلیت بینجامند؛ بنابراین وجود شارکو مانع هم‌زمانی عفونت نیست.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                1,
+                2,
+                6,
+                9,
+                11,
+                14,
+                15
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:1:1"
+        },
+        {
+          "id": "rsa-p-charcot-3",
+          "text": "رادیوگرافی اولیه ممکن است کاهش فضای مفصل، اسکلروز ساب‌کندرال، استئوفیت و افیوژن نشان دهد؛ سپس قطعه‌قطعه شدن، دررفتگی، کالپس و بی‌نظمی استخوانی آشکار می‌شود. تغییرات مخرب تارسومتاتارسال با آسیب Lisfranc ارتباط دارند. مایع مفصلی معمولاً غیرالتهابی است و گاهی زرد، خونی یا حاوی قطعات غضروف و استخوان است.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                1,
+                2,
+                6,
+                9,
+                11,
+                14,
+                15
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:1:2"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-charcot-workup",
+      "heading": "پای دیابتی: تمایز شارکو از استئومیلیت",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            1,
+            2,
+            5,
+            6,
+            9,
+            16
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-charcot-workup-1",
+          "text": "شارکو و استئومیلیت می‌توانند با پای گرم و متورم و افزایش جذب در اسکن استخوان تظاهر کنند؛ اسکن تکنسیوم به‌تنهایی برای افتراق اختصاصی نیست. وجود زخم، عمق آن، تماس با استخوان، آزمایش‌های التهابی و رادیوگرافی اولیه، احتمال عفونت را روشن می‌کنند. در شک باقی‌مانده، MRI اطلاعات استخوان و بافت نرم را تکمیل می‌کند؛ ادم مغز استخوان ناشی از شارکو می‌تواند اختصاصیت آن را کاهش دهد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                1,
+                2,
+                5,
+                6,
+                9,
+                16
+              ]
+            },
+            {
+              "sourceId": "dfi-iwgdf-idsa-2023-verified"
+            }
+          ],
+          "legacyLoc": "lesson:2:0"
+        },
+        {
+          "id": "rsa-p-charcot-workup-2",
+          "text": "در احتمال استئومیلیت پای دیابتی که پس از معاینه، آزمایش و رادیوگرافی همچنان نامشخص است، MRI روش پیشرفته معمول است. اگر MRI ممکن نباشد یا نتیجه به‌دلیل شارکو مبهم بماند، تصویربرداری لکوسیت نشاندار، FDG-PET یا SPECT می‌توانند با توجه به دسترسی و تجربه مرکز کمک کنند. در موارد منتخب، نمونه استخوان برای کشت و بررسی بافتی لازم می‌شود. تب‌نداشتن یا مارکر التهابی پایین، به‌ویژه در میزبان آسیب‌پذیر، عفونت را مطلقاً رد نمی‌کند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                1,
+                2,
+                5,
+                6,
+                9,
+                16
+              ]
+            },
+            {
+              "sourceId": "dfi-iwgdf-idsa-2023-verified"
+            }
+          ],
+          "legacyLoc": "lesson:2:1"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-charcot-treatment",
+      "heading": "درمان شارکو: حفاظت مکانیکی",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            2,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-charcot-treatment-1",
+          "text": "در شک به شارکوی فعال، حفاظت مکانیکی را تا تکمیل بررسی به تأخیر نیندازید. بی‌حرکت‌سازی و offloading مناسب، غالباً با وسیله تا زیر زانو و نظارت تیم پای دیابتی، برای جلوگیری از تغییر شکل ضروری است. وسایل کمکی می‌توانند بارگذاری را کاهش دهند؛ نوع وسیله، خطر زخم و توانایی بیمار باید سنجیده شود. زمان درمان عدد ثابتی مانند هشت هفته نیست و ممکن است چند ماه طول بکشد؛ فروکش التهاب، دمای پوست، تصویر و وضعیت عملکرد در تصمیم انتقال به کفش یا بریس محافظ دخیل‌اند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                2,
+                13,
+                14,
+                15
+              ]
+            },
+            {
+              "sourceId": "charcot-iwgdf-2023-verified"
+            }
+          ],
+          "legacyLoc": "lesson:3:0"
+        },
+        {
+          "id": "rsa-p-charcot-treatment-2",
+          "text": "درمان موفق بیماری زمینه‌ای معمولاً آسیب مفصلی تثبیت‌شده را برنمی‌گرداند. در مفصل ناپایدار، فیوژن می‌تواند درد و عملکرد را بهبود دهد. در بیمار دارای نوروپاتی حسی ارثی نیز تثبیت مفصل مطرح است و نباید صرف تورم مزمن بی‌درد را به نقرس یا عفونت نسبت داد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                2,
+                13,
+                14,
+                15
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:3:1"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-sickle",
+      "heading": "بیماری سلول داسی‌شکل: انفارکتوس، عفونت و AVN",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            2,
+            5,
+            15,
+            16
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-sickle-1",
+          "text": "داکتیلیت یا سندرم hand-foot معمولاً پیش از پنج‌سالگی رخ می‌دهد: تورم منتشر، گرمی و حساسیت دست و پا یک تا سه هفته طول می‌کشد و اغلب با آسیب اندک یا بدون آسیب پایدار بهبود می‌یابد. بالا رفتن پریوست و استخوان‌سازی زیرپریوست از یافته‌های گذرای رادیوگرافی‌اند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                2,
+                5,
+                15,
+                16
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:4:0"
+        },
+        {
+          "id": "rsa-p-sickle-2",
+          "text": "در بیماری داسی‌شکل، درد استخوان و افیوژن می‌توانند از انفارکتوس و التهاب استریل ناشی شوند، اما عفونت باید فعالانه ارزیابی شود. Salmonella با استئومیلیت، به‌ویژه استخوان‌های بلند، ارتباط شناخته‌شده دارد؛ Staphylococcus aureus نیز مهم است و در آرتریت سپتیک، استافیلوکوک و استرپتوکوک از عوامل اصلی‌اند. افیوژن غیرالتهابی یا حتی مایع استریل نوتروفیلی ممکن است در بحران رخ دهد، ولی ظاهر مایع به‌تنهایی برای کنار گذاشتن کشت و ارزیابی عفونت کافی نیست.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                2,
+                5,
+                15,
+                16
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:4:1"
+        },
+        {
+          "id": "rsa-p-sickle-3",
+          "text": "AVN سر فمور می‌تواند با درد مکانیکی هیپ و محدودیت حرکت تظاهر کند. رادیوگرافی ممکن است افزایش دانسیته، تغییرات لکه‌ای و در مراحل دیررس مسطح‌شدن سر فمور را نشان دهد؛ MRI برای مراحل اولیه حساس‌تر است. در تخریب شدید با درد و افت عملکرد، تعویض مفصل قابل بررسی است. وجود بیماری داسی‌شکل، نقرس یا علل کریستالی را منتفی نمی‌کند؛ در مفصل حاد متورم، بررسی کریستال و کشت بر اساس احتمال بالینی لازم است.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                2,
+                5,
+                15,
+                16
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:4:2"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-hemophilia",
+      "heading": "هموفیلی: همارتروز و مرز عفونت",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            3,
+            12,
+            13
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-hemophilia-1",
+          "text": "همارتروز خودبه‌خودی در هموفیلی درمان‌نشده می‌تواند از پس از یک‌سالگی آغاز شود و با تکرار به آرتروپاتی دفورمان، فیبروز و محدودیت حرکت بینجامد. زانو، مچ پا و آرنج از محل‌های شایع‌اند. مفصل گرم، متورم و حساس و حتی تب خفیف می‌تواند ناشی از خونریزی باشد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                3,
+                12,
+                13
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:5:0"
+        },
+        {
+          "id": "rsa-p-hemophilia-2",
+          "text": "تورم ناشی از همارتروز ممکن است چند روز باقی بماند و بازگشت کامل عملکرد دیرتر رخ دهد؛ باقی‌ماندن افیوژن در ۴۸ ساعت به‌تنهایی عفونت را اثبات نمی‌کند. تب، درد نامتناسب یا رو به افزایش، علائم عمومی و پاسخ نامناسب به درمان هموستاتیک باید شک به آرتریت سپتیک را بالا ببرند. تصمیم ارزیابی عفونت نباید به عبور از یک آستانه دمای ثابت وابسته باشد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                3,
+                12,
+                13
+              ]
+            },
+            {
+              "sourceId": "hemophilia-joint-ukhcdo-2017-reference"
+            }
+          ],
+          "legacyLoc": "lesson:5:1"
+        },
+        {
+          "id": "rsa-p-hemophilia-3",
+          "text": "در شک به آرتریت سپتیک، هماهنگی فوری با هماتولوژی برای پوشش هموستاتیک و با تیم مفصل برای نمونه‌گیری لازم است. پس از تأمین پوشش مناسب، آرتروسنتز با روش استریل، کشت و بررسی مایع انجام می‌شود و آنتی‌بیوتیک تجربی مناسب بدون تأخیر خطرناک آغاز می‌گردد؛ بیمار بدحال نباید برای کامل‌شدن همه بررسی‌ها بی‌درمان بماند. هموفیلی منع مطلق آرتروسنتز نیست، ولی آسپیراسیون روتین هر همارتروز نیز توصیه نمی‌شود.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                3,
+                12,
+                13
+              ]
+            },
+            {
+              "sourceId": "hemophilia-joint-ukhcdo-2017-reference"
+            }
+          ],
+          "legacyLoc": "lesson:5:2"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-hemophilia-management",
+      "heading": "کنترل خونریزی، تسکین و عوارض مزمن",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            3,
+            13
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-hemophilia-management-1",
+          "text": "کنترل سریع خونریزی با درمان هموستاتیک متناسب با نوع هموفیلی، سابقه مهارکننده و درمان پیشگیرانه فعلی انجام می‌شود. در بیمار فاقد مهارکننده، جایگزینی فاکتور VIII یا IX اهمیت دارد؛ در حضور مهارکننده، عامل bypassing مانند rFVIIa یا aPCC با نظر مرکز هموفیلی انتخاب می‌شود. دریافت emicizumab انتخاب و ایمنی عوامل bypassing را تغییر می‌دهد و aPCC نباید بدون بررسی این زمینه تجویز شود. حفاظت موقت مفصل، وضعیت راحت و بازتوانی تدریجی پس از کنترل خونریزی لازم‌اند؛ بی‌حرکت‌سازی طولانی یا وضعیت اجباری می‌تواند به عملکرد آسیب بزند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                3,
+                13
+              ]
+            },
+            {
+              "sourceId": "hemophilia-joint-ukhcdo-2017-reference"
+            }
+          ],
+          "legacyLoc": "lesson:6:0"
+        },
+        {
+          "id": "rsa-p-hemophilia-management-2",
+          "text": "برای درد، paracetamol اغلب انتخاب اولیه مناسب‌تری است. NSAIDهای غیرانتخابی مانند naproxen با اثر بر پلاکت و خطر خونریزی معمولاً نامناسب‌اند؛ COX-2 انتخابی اثر پلاکتی مشابه ندارد، اما همچنان نیازمند بررسی خطر قلبی‌عروقی، کلیوی و گوارشی و کوتاه‌ترین دوره مؤثر است. در سینوویت مزمن با خونریزی‌های مکرر، سینووکتومی یا رادیوسینووکتومی و در تخریب شدید با درد ناتوان‌کننده، تعویض مفصل می‌توانند مطرح باشند؛ تمام این مداخلات به برنامه هموستاتیک نیاز دارند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                3,
+                13
+              ]
+            },
+            {
+              "sourceId": "hemophilia-joint-ukhcdo-2017-reference"
+            }
+          ],
+          "legacyLoc": "lesson:6:1"
+        },
+        {
+          "id": "rsa-p-hemophilia-management-3",
+          "text": "خونریزی ایلیوپسواس ممکن است هیپ را در فلکسیون دردناک نگه دارد، درحالی‌که روتاسیون محفوظ است؛ این الگو با درگیری داخل‌مفصلی تفاوت دارد. آسپیراسیون ساده کیست خونریزی‌دهنده عضله می‌تواند خونریزی را تشدید کند. در عفونت ثانویه کیست، درناژ پس از اصلاح کمبود فاکتور ضرورت می‌یابد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                3,
+                13
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:6:2"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-iron",
+      "heading": "هموکروماتوز: OA در محل نامعمول",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            3
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-iron-1",
+          "text": "درد مکانیکی، خشکی کوتاه صبحگاهی و بزرگی استخوانی MCP دوم و سوم دوطرفه باید ذخیره آهن را مطرح کند. این الگو شبیه OA است، اما محل درگیری برای OA اولیه معمول نیست. در ادامه ممکن است مفاصل بزرگ‌تر هم گرفتار شوند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:7:0"
+        },
+        {
+          "id": "rsa-p-iron-2",
+          "text": "کاهش فضای مفصلی، اسکلروز و کیست ساب‌کندرال و استئوفیت قلاب‌مانند یا Hook-like در MCP کمک‌کننده‌اند؛ استئوفیت قلابی اختصاصی مطلق نیست. مایع سینوویال معمولاً غیرالتهابی است و رسوب CPP در بخشی از بیماران می‌تواند زمینه آرتریت CPP ایجاد کند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:7:1"
+        },
+        {
+          "id": "rsa-p-iron-3",
+          "text": "بررسی آهن، TIBC و Ferritin و محاسبه اشباع ترانسفرین در این زمینه مناسب است. افزایش اشباع ترانسفرین برای شناسایی زودهنگام مطرح شده و افزایش Ferritin به‌تنهایی اختصاصی ذخیره آهن نیست. RF منفی به‌تنهایی تشخیص هموکروماتوز را اثبات نمی‌کند؛ ترکیب الگوی مفصل و تصویر اهمیت دارد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:7:2"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-hoa",
+      "heading": "HOA و تظاهر پارانئوپلاستیک",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            4,
+            5,
+            7,
+            8,
+            14,
+            15
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-hoa-1",
+          "text": "استئوآرتروپاتی هیپرتروفیک یا HOA با clubbing و در مراحل پیشرفته با استخوان‌سازی جدید پریوست شناخته می‌شود. درگیری استخوانی اغلب دوطرفه و متقارن است. مچ دست، مچ پا و زانو بیشتر از مفاصل کوچک دست علامت‌دار می‌شوند و مایع مفصل غالباً غیرالتهابی است.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                4,
+                5,
+                7,
+                8,
+                14,
+                15
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:8:0"
+        },
+        {
+          "id": "rsa-p-hoa-2",
+          "text": "شکل اولیه یا pachydermoperiostosis ممکن است از بلوغ با پوست ضخیم، خشن و چرب و تعریق زیاد آغاز شود. شکل ثانویه شایع‌تر است و با بدخیمی داخل قفسه سینه، بیماری چرکی مزمن ریه، بعضی بیماری‌های هیپوکسمیک، بیماری مادرزادی قلب و سندرم هپاتوپولمونری ارتباط دارد. تغییرات پوستی برجسته شکل اولیه در شکل ثانویه معمول نیست.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                4,
+                5,
+                7,
+                8,
+                14,
+                15
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:8:1"
+        },
+        {
+          "id": "rsa-p-hoa-3",
+          "text": "درد استخوان بلند یا مفصل همراه clubbing و پریوستوز، hypertrophic osteoarthropathy را مطرح می‌کند؛ درد یا افیوژن گاهی پیش از clubbing آشکار می‌شود. بدترشدن درد با آویزان‌کردن و بهبود با بالابردن اندام از سرنخ‌هاست. جست‌وجوی کارسینوم ریه، بیماری پلور و علل مزمن قلبی‌ریوی اهمیت دارد. در مکانیسم پیشنهادی، عبور مگاکاریوسیت‌ها یا پلاکت‌ها و آزادشدن میانجی‌هایی مانند PDGF و VEGF نقش دارند؛ این مدل جایگزین یافتن علت زمینه‌ای نیست.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                4,
+                5,
+                7,
+                8,
+                14,
+                15
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:8:2"
+        },
+        {
+          "id": "rsa-p-hoa-4",
+          "text": "درمان HOA بر کنترل علت، مانند تومور ریه یا عفونت مزمن چرکی ریه، همراه تسکین درد و بهبود عملکرد تکیه دارد. وجود پنومونی یا عفونت همراه باید مستقل و بر اساس معیارهای بالینی درمان شود. افیوژن ناشی از HOA معمولاً التهاب شدیدی ندارد، اما عدد شمارش سلول منفرد تشخیص را قطعی نمی‌کند؛ در شک به عفونت یا کریستال، آسپیراسیون و بررسی مناسب لازم است.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                4,
+                5,
+                7,
+                8,
+                14,
+                15
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:8:3"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-lipid",
+      "heading": "تظاهرات مرتبط با اختلال چربی و دارو",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            9,
+            10,
+            12,
+            14
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-lipid-1",
+          "text": "در هیپرکلسترولمی فامیلیال، حملات مهاجر و عودکننده درد یا تورم از چند روز تا دو هفته، با بهبودی بین حملات و بدون تخریب مفصل توصیف شده است. تاندونیت آشیل یا پاتلا می‌تواند پیش از گزانتوم ظاهر شود. گزانتوم تاندونی درون فیبرهای تاندون است و نوع tuberous به‌صورت توده زیرجلدی روی سطح اکستانسور دیده می‌شود.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                9,
+                10,
+                12,
+                14
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:9:0"
+        },
+        {
+          "id": "rsa-p-lipid-2",
+          "text": "در برخی اختلال‌های ارثی شدید چربی همراه گزانتوم، حملات درد مفصل یا بافت اطراف آن ممکن است گذرا و بدون شواهد واضح آرتریت کریستالی باشند. محل دقیق درد، تورم عینی و ویژگی مایع سینوویال باید مشخص شوند؛ عدد WBC منفرد برای نام‌گذاری این الگو کافی نیست. ASO مثبت نیز به‌تنهایی علت روماتیسمی درد را تعیین نمی‌کند و نباید سرنخ‌های گزانتوم، تاندون و الگوی عودکننده را کنار بزند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                9,
+                10,
+                12,
+                14
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:9:1"
+        },
+        {
+          "id": "rsa-p-lipid-3",
+          "text": "اختلال چربی نیازمند درمان قلبی‌عروقی مناسب است، اما عارضه عضلانی دارو باید از بیماری مفصل افتراق یابد. Statin می‌تواند میالژی یا میوپاتی ایجاد کند؛ ضعف پروگزیمال و CK بالا که پس از قطع دارو پایدار می‌ماند، بررسی میوپاتی نکروزان خودایمنی و anti-HMGCR را مطرح می‌کند. Niacin و bempedoic acid می‌توانند با افزایش اسیداوریک یا نقرس همراه باشند؛ درد تازه نباید بدون بررسی، به همان بیماری زمینه‌ای نسبت داده شود.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                9,
+                10,
+                12,
+                14
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:9:2"
+        },
+        {
+          "id": "rsa-p-lipid-4",
+          "text": "تظاهرات نادر اسکلتی‌عضلانی اختلال‌های شدید یا ارثی چربی را نباید به هر هیپرلیپیدمی مختلط شایع تعمیم داد. برخی بیماران ممکن است الگوی التهابی خفیف یا درگیری اطراف مفصل داشته باشند و همه حملات الزاماً مایع غیرالتهابی ندارند. وقتی التهاب عینی وجود دارد، علل شایع‌تر مانند آرتریت کریستالی، روماتیسم التهابی یا عفونت را پیش از انتساب به چربی بررسی کنید.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                9,
+                10,
+                12,
+                14
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:9:3"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-pvns",
+      "heading": "PVNS: سینوویوم پرولیفراتیو و مایع خونی",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            6,
+            7
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-pvns-1",
+          "text": "تورم آهسته و پیشرونده یک مفصل بزرگ یا غلاف تاندون، به‌ویژه همراه مایع خونی، PVNS را مطرح می‌کند. این فرایند با تکثیر تنوسینوویال و مسیر CSF-1 ارتباط دارد و از نظر بالینی در طیف تومور ژانت‌سل تنوسینوویال قرار می‌گیرد. زانو شایع است، اما مچ پا، مچ دست و غلاف تاندون‌ها نیز می‌توانند درگیر شوند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                6,
+                7
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:10:0"
+        },
+        {
+          "id": "rsa-p-pvns-2",
+          "text": "در tenosynovial giant cell tumor منتشر، که پیش‌تر PVNS نامیده می‌شد، رسوب هموسیدرین باعث سیگنال پایین و blooming در توالی‌های حساس به susceptibility مانند gradient echo می‌شود. اروزیون، کیست ساب‌کندرال و گاهی تنگی فضای مفصل ممکن است دیده شوند؛ مایع می‌تواند خونی باشد. تصویربرداری و در صورت لزوم بافت‌شناسی تشخیص را روشن می‌کنند. جراحی مانند سینووکتومی در بیماری قابل برداشت مطرح است و بیماری عودکننده یا غیرقابل برداشت به تصمیم تخصصی جداگانه نیاز دارد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                6,
+                7
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:10:1"
+        }
+      ]
+    },
+    {
+      "id": "rsa-l-acromegaly",
+      "heading": "آکرومگالی و جمع‌بندی افتراق متابولیک",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+          "pages": [
+            16
+          ]
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "rsa-p-acromegaly-1",
+          "text": "آرتروپاتی آکرومگالی معمولاً مایع غیرالتهابی دارد؛ کندروکلسی‌نوز و رهاشدن کریستال CPP می‌تواند حمله CPP آرتریت ایجاد کند. درد مفصل ممکن است پس از درمان آکرومگالی باقی بماند. کمردرد شایع است و رادیوگرافی می‌تواند فضای دیسک طبیعی یا پهن، استئوفیت قدامی و کلسیفیکاسیون لیگامان نشان دهد؛ این یافته‌ها با DISH همپوشانی دارند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                16
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:11:0"
+        },
+        {
+          "id": "rsa-p-acromegaly-2",
+          "text": "در آکرومگالی، ضعف پروگزیمال ممکن است با CK و EMG طبیعی همراه باشد؛ ضعف به‌تنهایی میوزیت التهابی را ثابت نمی‌کند. بزرگ‌شدن بافت نرم می‌تواند به فشار عصب مدیان و تونل کارپال بینجامد و علائم عروقی نیز ممکن‌اند. CPP آرتریت در آکرومگالی یا هموکروماتوز، عفونت مفصل در هموفیلی یا بیماری داسی‌شکل، و افیوژن استریل پس از انفارکتوس، مسیرهای تشخیصی متفاوتی دارند؛ تشخیص متابولیک زمینه‌ای نباید جای بررسی مسئله حاد را بگیرد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "systemic-arthritis-qbank-6e9b7f5a",
+              "pages": [
+                16
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:11:1"
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "rsa-l-orientation",
+          "heading": "Recognize the pattern before naming the disease",
+          "paragraphs": [
+            {
+              "id": "rsa-p-orientation-1",
+              "text": "This lesson covers neuropathic arthropathy, blood disorders, iron overload, hypertrophic osteoarthropathy, lipid disorders, PVNS and acromegaly. Destruction does not always track pain or inflammation: Charcot can cause severe destruction with little pain, while hemarthrosis, PVNS and synovial infarction may all produce joint swelling."
+            },
+            {
+              "id": "rsa-p-orientation-2",
+              "text": "Interpret bloody, noninflammatory or even neutrophil-rich synovial fluid within its clinical context. In sickle cell disease, a sterile neutrophilic effusion after synovial infarction can resemble infection; that observation alone does not exclude infection. Examination alone also cannot always distinguish hemarthrosis from a septic joint in hemophilia."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-charcot",
+          "heading": "Charcot: destruction with loss of protective sensation",
+          "paragraphs": [
+            {
+              "id": "rsa-p-charcot-1",
+              "text": "Charcot neuroarthropathy is progressive bone and joint destruction in the setting of neuropathy and loss of protective sensation. Diabetes is a common setting, and the foot and ankle, particularly the midfoot, are important sites. The foot can be warm, swollen and red despite pain that seems mild relative to the injury. Minor trauma, fracture or dislocation can initiate or reveal the process; absence of severe pain does not make continued loading safe."
+            },
+            {
+              "id": "rsa-p-charcot-2",
+              "text": "A warm, swollen foot with little pain, reduced vibration or touch sensation and loss of the arch supports this pattern. Advanced disease may produce a convex rocker-bottom foot, prominent osteophytes and callus over metatarsal heads. Callus and ulceration can lead to infection and osteomyelitis; Charcot does not exclude concurrent infection."
+            },
+            {
+              "id": "rsa-p-charcot-3",
+              "text": "Early radiographs may show joint-space loss, subchondral sclerosis, osteophytes and effusion, followed by fragmentation, dislocation, collapse and bony disorganization. Destructive tarsometatarsal changes are associated with Lisfranc injury. Synovial fluid is usually noninflammatory and may be yellow, bloody or contain cartilage and bone fragments."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-charcot-workup",
+          "heading": "Diabetic foot: distinguish Charcot from osteomyelitis",
+          "paragraphs": [
+            {
+              "id": "rsa-p-charcot-workup-1",
+              "text": "Charcot and osteomyelitis can both cause a warm swollen foot and increased bone-scan uptake; technetium scintigraphy alone is insufficiently specific. Ulcer presence and depth, contact with bone, inflammatory markers and initial radiographs clarify infection probability. If doubt persists, MRI evaluates bone and soft tissue; Charcot-related marrow edema can reduce its specificity."
+            },
+            {
+              "id": "rsa-p-charcot-workup-2",
+              "text": "For suspected diabetic-foot osteomyelitis that remains uncertain after examination, laboratory testing and radiographs, MRI is the usual advanced study. When MRI cannot be performed or is equivocal because of Charcot, labeled-leukocyte imaging, FDG-PET or SPECT may help according to availability and local expertise. Selected cases require bone sampling for culture and histology. Absence of fever or low inflammatory markers, particularly in a vulnerable host, does not categorically exclude infection."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-charcot-treatment",
+          "heading": "Charcot treatment: mechanical protection",
+          "paragraphs": [
+            {
+              "id": "rsa-p-charcot-treatment-1",
+              "text": "Do not defer mechanical protection while completing the evaluation of suspected active Charcot. Appropriate immobilization and offloading, commonly with a knee-high device under diabetic-foot-team supervision, are essential to prevent deformity. Assistive devices can reduce loading; consider device type, ulcer risk and patient capacity. Treatment is not fixed at 8 weeks and may take months. Inflammatory remission, skin temperature, imaging and function guide transition to protective footwear or bracing."
+            },
+            {
+              "id": "rsa-p-charcot-treatment-2",
+              "text": "Successful treatment of the underlying disease generally does not reverse established joint injury. Fusion can improve pain and function in an unstable joint. Stabilization also matters in hereditary sensory neuropathy; chronic painless swelling should not automatically be labeled gout or infection."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-sickle",
+          "heading": "Sickle cell disease: infarction, infection and AVN",
+          "paragraphs": [
+            {
+              "id": "rsa-p-sickle-1",
+              "text": "Dactylitis, or hand–foot syndrome, usually occurs before age 5. Diffuse swelling, warmth and tenderness of hands and feet last approximately 1–3 weeks and often resolve with little or no permanent injury. Transient radiographs may show periosteal elevation and subperiosteal new bone."
+            },
+            {
+              "id": "rsa-p-sickle-2",
+              "text": "In sickle cell disease, bone pain and effusion can result from infarction and sterile inflammation, but actively evaluate infection. Salmonella is classically associated with osteomyelitis, particularly long bones; Staphylococcus aureus is also important, and staphylococci and streptococci are major causes of septic arthritis. A crisis may produce a noninflammatory or even sterile neutrophilic effusion, but fluid appearance alone cannot justify omitting cultures and infection assessment."
+            },
+            {
+              "id": "rsa-p-sickle-3",
+              "text": "Femoral-head AVN can cause mechanical hip pain and restricted movement. Radiographs may show increased density, patchy changes and later flattening; MRI is more sensitive early. Hip replacement can be considered for severe destruction with pain and functional loss. Sickle cell disease excludes neither gout nor other crystal disease; assess crystals and culture an acutely swollen joint according to clinical probability."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-hemophilia",
+          "heading": "Hemophilia: hemarthrosis versus infection",
+          "paragraphs": [
+            {
+              "id": "rsa-p-hemophilia-1",
+              "text": "Spontaneous hemarthrosis in untreated hemophilia can begin after age 1, and recurrent bleeding can cause deforming arthropathy, fibrosis and limited motion. Knees, ankles and elbows are common sites. Bleeding itself can produce warmth, swelling, tenderness and even a low-grade fever."
+            },
+            {
+              "id": "rsa-p-hemophilia-2",
+              "text": "Hemarthrosis-related swelling may persist for days, with full function returning later; an effusion remaining at 48 hours alone does not establish infection. Fever, disproportionate or increasing pain, systemic symptoms and an inadequate hemostatic response should increase concern for septic arthritis. Investigation must not depend on crossing one fixed temperature threshold."
+            },
+            {
+              "id": "rsa-p-hemophilia-3",
+              "text": "Suspected septic arthritis requires immediate coordination with hematology for hemostatic coverage and the joint team for sampling. With appropriate coverage, perform aseptic arthrocentesis, culture and fluid analysis, and initiate suitable empiric antibiotics without dangerous delay; an unstable patient should not remain untreated while every investigation is completed. Hemophilia is not an absolute contraindication to arthrocentesis, but routine aspiration of every hemarthrosis is not recommended."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-hemophilia-management",
+          "heading": "Bleeding control, analgesia and chronic complications",
+          "paragraphs": [
+            {
+              "id": "rsa-p-hemophilia-management-1",
+              "text": "Control bleeding promptly with hemostatic treatment matched to hemophilia type, inhibitor history and current prophylaxis. Without an inhibitor, factor VIII or IX replacement is central; with inhibitors, a bypassing agent such as rFVIIa or aPCC is selected with the hemophilia center. Emicizumab changes bypassing-agent selection and safety, and aPCC must not be used without considering this background. Temporary joint protection, a comfortable position and gradual rehabilitation after hemostasis are important; prolonged immobilization or a forced position can impair function."
+            },
+            {
+              "id": "rsa-p-hemophilia-management-2",
+              "text": "Paracetamol is often the preferred initial analgesic. Nonselective NSAIDs such as naproxen are generally unsuitable because of platelet effects and bleeding risk. Selective COX-2 agents do not have the same platelet effect, but still require cardiovascular, kidney and gastrointestinal risk assessment and the shortest effective course. Chronic synovitis with recurrent bleeding may prompt synovectomy or radiosynovectomy; severe destruction with disabling pain may warrant replacement. Every intervention needs a hemostatic plan."
+            },
+            {
+              "id": "rsa-p-hemophilia-management-3",
+              "text": "Iliopsoas bleeding may hold the hip in painful flexion while rotation remains preserved, differing from intra-articular disease. Simple aspiration of a hemorrhagic muscle cyst can worsen bleeding. Secondary infection of such a collection may require drainage after correction of the factor deficiency."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-iron",
+          "heading": "Hemochromatosis: osteoarthritis in an unusual distribution",
+          "paragraphs": [
+            {
+              "id": "rsa-p-iron-1",
+              "text": "Mechanical pain, brief morning stiffness and bilateral bony enlargement of the second and third MCP joints should suggest iron overload. The pattern resembles osteoarthritis, but the distribution is atypical for primary OA. Larger joints can become involved later."
+            },
+            {
+              "id": "rsa-p-iron-2",
+              "text": "Joint-space narrowing, subchondral sclerosis and cysts, and hook-like MCP osteophytes support the pattern, although hook osteophytes are not absolutely specific. Synovial fluid is usually noninflammatory, while CPP deposition in some patients can cause acute CPP arthritis."
+            },
+            {
+              "id": "rsa-p-iron-3",
+              "text": "Measure iron, TIBC and ferritin and calculate transferrin saturation. Elevated transferrin saturation helps early recognition; elevated ferritin alone is not specific for iron overload. Negative RF does not establish hemochromatosis; integrate the joint distribution and imaging."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-hoa",
+          "heading": "HOA and paraneoplastic presentation",
+          "paragraphs": [
+            {
+              "id": "rsa-p-hoa-1",
+              "text": "Hypertrophic osteoarthropathy (HOA) features clubbing and, in advanced stages, periosteal new bone. Bone involvement is often bilateral and symmetric. Wrists, ankles and knees are more often symptomatic than the small hand joints, and synovial fluid is generally noninflammatory."
+            },
+            {
+              "id": "rsa-p-hoa-2",
+              "text": "Primary HOA, or pachydermoperiostosis, can begin around puberty with thick, coarse, oily skin and excessive sweating. Secondary HOA is more common and is associated with intrathoracic malignancy, chronic suppurative lung disease, selected hypoxemic disorders, congenital heart disease and hepatopulmonary syndrome. The prominent skin changes of primary HOA are not typical of the secondary form."
+            },
+            {
+              "id": "rsa-p-hoa-3",
+              "text": "Long-bone or joint pain with clubbing and periostosis suggests HOA; pain or effusion can precede obvious clubbing. Dependency-related worsening and improvement with elevation are clues. Investigate lung carcinoma, pleural disease and chronic cardiopulmonary causes. A proposed mechanism involves megakaryocyte or platelet passage and release of mediators such as PDGF and VEGF; this model does not replace identifying the underlying cause."
+            },
+            {
+              "id": "rsa-p-hoa-4",
+              "text": "Treat HOA by controlling its cause, such as a lung tumor or chronic suppurative infection, while relieving pain and improving function. Concurrent pneumonia or other infection needs independent clinical assessment and treatment. HOA effusions are generally not highly inflammatory, but one cell count does not establish the diagnosis; aspirate and investigate when infection or crystals are suspected."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-lipid",
+          "heading": "Manifestations related to lipid disorders and medication",
+          "paragraphs": [
+            {
+              "id": "rsa-p-lipid-1",
+              "text": "In familial hypercholesterolemia, migratory recurrent episodes of pain or swelling lasting days to 2 weeks have been described, with recovery between attacks and no joint destruction. Achilles or patellar tendinitis may precede xanthomas. Tendon xanthomas lie within tendon fibers, whereas tuberous xanthomas form subcutaneous masses over extensor surfaces."
+            },
+            {
+              "id": "rsa-p-lipid-2",
+              "text": "Selected severe inherited lipid disorders with xanthomas can cause transient joint or periarticular pain without clear crystal arthritis. Establish the pain site, objective swelling and synovial-fluid characteristics; a single WBC count does not define the pattern. Positive ASO alone does not establish a rheumatic cause and must not override xanthoma, tendon and recurrence clues."
+            },
+            {
+              "id": "rsa-p-lipid-3",
+              "text": "Lipid disorders require appropriate cardiovascular treatment, but distinguish medication-related muscle injury from joint disease. Statins can cause myalgia or myopathy; persistent proximal weakness and elevated CK after withdrawal should prompt assessment for immune-mediated necrotizing myopathy and anti-HMGCR. Niacin and bempedoic acid can be associated with hyperuricemia or gout; do not automatically attribute new pain to the existing disorder."
+            },
+            {
+              "id": "rsa-p-lipid-4",
+              "text": "Do not generalize rare musculoskeletal manifestations of severe inherited lipid disorders to every common mixed hyperlipidemia. Selected patients may have mild inflammatory or periarticular patterns, so not every attack must produce noninflammatory fluid. With objective inflammation, investigate common causes such as crystal arthritis, inflammatory rheumatic disease or infection before attributing it to lipids."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-pvns",
+          "heading": "PVNS: proliferative synovium and bloody fluid",
+          "paragraphs": [
+            {
+              "id": "rsa-p-pvns-1",
+              "text": "Slowly progressive swelling of a large joint or tendon sheath, especially with bloody fluid, suggests PVNS. This process is associated with tenosynovial proliferation and the CSF-1 pathway and lies within the tenosynovial giant-cell tumor spectrum. The knee is common, but ankle, wrist and tendon sheaths can also be involved."
+            },
+            {
+              "id": "rsa-p-pvns-2",
+              "text": "In diffuse tenosynovial giant-cell tumor, formerly termed PVNS, hemosiderin causes low signal and blooming on susceptibility-sensitive sequences such as gradient echo. Erosions, subchondral cysts and sometimes joint-space loss can occur; fluid may be bloody. Imaging and, when needed, histology clarify diagnosis. Resectable disease may require surgery such as synovectomy; recurrent or unresectable disease needs a separate specialist decision."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-acromegaly",
+          "heading": "Acromegaly and the metabolic differential",
+          "paragraphs": [
+            {
+              "id": "rsa-p-acromegaly-1",
+              "text": "Acromegalic arthropathy generally produces noninflammatory fluid; chondrocalcinosis and CPP crystal release can trigger CPP arthritis. Joint pain may persist after acromegaly treatment. Back pain is common, and radiographs can show normal or widened disc spaces, anterior osteophytes and ligament calcification, overlapping with DISH."
+            },
+            {
+              "id": "rsa-p-acromegaly-2",
+              "text": "In acromegaly, proximal weakness may coexist with normal CK and EMG; weakness alone does not establish inflammatory myositis. Soft-tissue enlargement can compress the median nerve and cause carpal tunnel syndrome, and vascular symptoms can occur. CPP arthritis in acromegaly or hemochromatosis, joint infection in hemophilia or sickle cell disease, and sterile effusion after infarction have different pathways. An underlying metabolic diagnosis does not replace evaluating the acute problem."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "An independent lesson for private internal-medicine resident study. Prose and selected important references were reviewed on 1 December 2026. Its conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were unavailable; page-by-page matching or direct quotation is not claimed. External checks are bounded to the cited sections and do not certify every legacy statement or assessment key. Sources retain their actual dates and types. Draft: formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "systemic-arthritis-qbank-6e9b7f5a",
+          "title": "User-supplied Persian question bank: arthritis with systemic disease and other arthritides"
+        },
+        {
+          "id": "charcot-iwgdf-2023-verified",
+          "title": "IWGDF Guidelines on diagnosis and treatment of active Charcot neuro-osteoarthropathy (2023)"
+        },
+        {
+          "id": "dfi-iwgdf-idsa-2023-verified",
+          "title": "IWGDF/IDSA Guidelines on the Diagnosis and Treatment of Diabetes-related Foot Infections (2023)"
+        },
+        {
+          "id": "hemophilia-joint-ukhcdo-2017-reference",
+          "title": "UKHCDO guideline: management of acute joint bleeds and chronic synovitis in haemophilia"
+        }
+      ]
+    }
+  },
+  "assessmentRevisions": {}
+}

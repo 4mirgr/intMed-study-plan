@@ -1,0 +1,931 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "cardio-pulm-htn",
+  "category": "cardio",
+  "targetPath": "content/cardio/cardio-pulm-htn/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "57643f7039ccdbf2891ed065e726d16d5dbe21cb9d46340f7a4b565830e2ef87",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "درسنامه تألیفی و پیش‌نویس بازبینی، متناسب با رزیدنت داخلی؛ بر پایه فایل ارسالی و منابع مستقل مشخص‌شده. دسترسی مستقیم به متن اشتراکی یا تأیید نهایی مدرس ادعا نمی‌شود.",
+  "sources": [
+    {
+      "id": "review-source-35c49353-2eb",
+      "title": "telegram-620.jpg",
+      "type": "telegram-review",
+      "note": ""
+    },
+    {
+      "id": "upload-a716481bdfaf",
+      "title": "5-پولمونری-هایپرتانسیون-1-.pdf",
+      "status": "reference",
+      "checkedAt": "2026-12-01",
+      "fileName": "5-پولمونری-هایپرتانسیون-1-.pdf",
+      "sha256": "a716481bdfaf25638d83891e841829d1214bfa52e543f64afecaca7a80a515f8",
+      "pageCount": 16,
+      "provenance": "user-upload",
+      "rights": "Private study; public redistribution rights not established.",
+      "verification": "All native-text pages extracted and read; embedded raster figures inventoried and contact sheets visually checked. Source key conflicts are not promoted to clinical facts.",
+      "type": "user-supplied-pdf"
+    },
+    {
+      "id": "esc-ers-ph-2022",
+      "title": "ESC/ERS 2022؛ راهنمای نهایی پرفشاری خون ریوی",
+      "status": "final",
+      "checkedAt": "2026-12-01",
+      "verification": "Published final guideline text read: haemodynamic definitions, V/Q, vasoreactivity, initial therapy, groups2/3 and CTEPH. Not labelled a 2025/2026 guideline.",
+      "url": "https://doi.org/10.1093/eurheartj/ehac237",
+      "type": "clinical-guideline"
+    },
+    {
+      "id": "fda-sotatercept-2024",
+      "title": "FDA؛ تأیید اولیه sotatercept در PAH بزرگسالان، ۲۶ مارس ۲۰۲۴",
+      "status": "reference",
+      "checkedAt": "2026-12-01",
+      "verification": "FDA approval date, adult WHOgroup1 population and adjunct trial context verified. Not represented as ESC2022 recommendation or complete current prescribing label.",
+      "url": "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-winrevair",
+      "type": "clinical-reference"
+    }
+  ],
+  "lesson": [
+    {
+      "heading": "تعریف و طبقه‌بندی همودینامیک",
+      "id": "lsn-001",
+      "paragraphs": [
+        {
+          "id": "lsn-001-p01",
+          "text": "پرفشاری خون ریوی در استراحت با mPAP بیش از ۲۰ mmHg در RHC تعریف می‌شود. برای تشخیص فنوتیپ، PAWP و PVR باید همراه فشار متوسط گزارش شوند. PVR از اختلاف mPAP و PAWP تقسیم بر برون‌ده قلبی محاسبه و با Wood unit بیان می‌شود؛ فشار شریان ریوی بالا در اکو، به‌تنهایی جای اندازه‌گیری همودینامیک و تعیین علت را نمی‌گیرد.",
+          "legacyLoc": "lesson:0:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                3,
+                4,
+                13,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lsn-001-p02",
+          "text": "در حضور mPAP>۲۰، فنوتیپ پره‌کاپیلاری با PAWP≤۱۵ و PVR>۲ WU تعریف می‌شود. PAWP>۱۵ به نفع پست‌کاپیلاری است: PVR≤۲ نوع ایزوله و PVR>۲ نوع ترکیبی را مشخص می‌کند. پره‌کاپیلاری بودن مساوی PAH نیست؛ بیماری ریه، CTEPH و بعضی اختلال‌های چندعاملی نیز همین فنوتیپ را دارند. در بیمار دارای همپوشانی علل، گروه بالینی با علت غالب تعیین می‌شود.",
+          "legacyLoc": "lesson:0:1",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                3,
+                4,
+                13,
+                16
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-ers-ph-2022"
+        },
+        {
+          "sourceId": "upload-a716481bdfaf",
+          "pages": [
+            3,
+            4,
+            13,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "از شک بالینی تا تأیید تشخیص",
+      "id": "lsn-002",
+      "paragraphs": [
+        {
+          "id": "lsn-002-p01",
+          "text": "تنگی نفس فعالیتی بی‌توضیح، خستگی، سنکوپ فعالیتی، P2 بلند و علائم نارسایی راست، PH را مطرح می‌کنند. اکو احتمال PH و ساختار قلب چپ/راست را بررسی می‌کند؛ PFT و DLCO، تصویربرداری ریه، اکسیژناسیون و آزمایش‌های هدفمند برای تعیین علت به کار می‌روند. سنکوپ، پیشرفت سریع یا نارسایی راست شدید، ارجاع فوری‌تر به مرکز PH را لازم می‌کند.",
+          "legacyLoc": "lesson:1:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                1,
+                2,
+                10,
+                11,
+                14,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lsn-002-p02",
+          "text": "RHC در شرایطی که تأیید PH و طبقه‌بندی آن بر درمان اثر می‌گذارد، در مرکز مجرب انجام می‌شود. آزمون‌های غیرتهاجمی و کاتتریسم یک زنجیره خشک و ثابت برای همه بیماران نیستند؛ شدت و احتمال بیماری ترتیب را تعیین می‌کند. V/Q برای کشف یا رد CTEPH در PH مشکوک/جدید اهمیت دارد و CTPA منفیِ معمول به‌تنهایی جای آن را نمی‌گیرد.",
+          "legacyLoc": "lesson:1:1",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                1,
+                2,
+                10,
+                11,
+                14,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-ers-ph-2022"
+        },
+        {
+          "sourceId": "upload-a716481bdfaf",
+          "pages": [
+            1,
+            2,
+            10,
+            11,
+            14,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "درمان هدفمند PAH و انتخاب بیمار مناسب",
+      "id": "lsn-003",
+      "paragraphs": [
+        {
+          "id": "lsn-003-p01",
+          "text": "پس از تأیید PAH گروه ۱، درمان با طبقه عملکردی، ظرفیت فعالیت، BNP/NT-proBNP، عملکرد RV و همودینامیک فردی‌سازی می‌شود. در بسیاری از بیماران بدون همبودی قلبی‌ریوی مهم و با خطر پایین/متوسط، ترکیب اولیه ERA با PDE5 inhibitor مطرح است؛ بیمار پرخطر ممکن است از رژیم شامل prostacyclin تزریقی سود ببرد. هدف، رسیدن و ماندن در وضعیت کم‌خطر است، نه صرفاً کاهش یک فشار در اکو.",
+          "legacyLoc": "lesson:2:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                5,
+                6,
+                8,
+                9,
+                12,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lsn-003-p02",
+          "text": "تست vasoreactivity برای شناسایی پاسخ‌دهندگان مناسب CCB با دوز بالا، در PAH ایدیوپاتیک، ارثی یا ناشی از دارو توصیه می‌شود. پاسخ مثبت شامل افت mPAP حداقل ۱۰ mmHg تا مقدار نهایی ≤۴۰، همراه برون‌ده قلبی ثابت یا بیشتر است. تست منفی، CCB با دوز بالا را توجیه نمی‌کند. riociguat با PDE5 inhibitor نباید هم‌زمان مصرف شود؛ خطر افت شدید فشار وجود دارد.",
+          "legacyLoc": "lesson:2:1",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                5,
+                6,
+                8,
+                9,
+                12,
+                14
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-ers-ph-2022"
+        },
+        {
+          "sourceId": "upload-a716481bdfaf",
+          "pages": [
+            5,
+            6,
+            8,
+            9,
+            12,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "CTEPH؛ فرصت درمان علت زمینه‌ای",
+      "id": "lsn-004",
+      "paragraphs": [
+        {
+          "id": "lsn-004-p01",
+          "text": "در تنگی نفس پایدار پس از PE یا PH بی‌توضیح، CTEPH باید فعالانه جست‌وجو شود؛ نداشتن سابقه شناخته‌شده PE آن را رد نمی‌کند. نقص پرفیوژن mismatch در V/Q، تصویربرداری اختصاصی عروق و همودینامیک، همراه زمینه بالینی و مدت ضدانعقاد، مسیر تأیید را می‌سازند. CTEPD بدون PH در استراحت نیز ممکن است علامت‌دار باشد و با CTEPH یکسان نیست.",
+          "legacyLoc": "lesson:3:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                1,
+                9,
+                10,
+                14,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lsn-004-p02",
+          "text": "در CTEPH، ضدانعقاد درمانی طولانی‌مدت و معمولاً مادام‌العمر و ارزیابی تیم چندتخصصی لازم است. Pulmonary endarterectomy برای ضایعات قابل جراحی درمان انتخابی است؛ امکان جراحی بر پایه آناتومی، خطر و تجربه مرکز تعیین می‌شود. BPA و riociguat در بیماری غیرقابل‌جراحی یا PH باقیمانده/راجعه پس از جراحی نقش دارند و می‌توانند بخشی از درمان چندوجهی باشند. محل دیستال لخته یا فشار بالا به‌تنهایی حکم قطعی عدم جراحی نیست.",
+          "legacyLoc": "lesson:3:1",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                1,
+                9,
+                10,
+                14,
+                16
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-ers-ph-2022"
+        },
+        {
+          "sourceId": "upload-a716481bdfaf",
+          "pages": [
+            1,
+            9,
+            10,
+            14,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "بیماری‌های همراه و بارداری",
+      "id": "lsn-005",
+      "paragraphs": [
+        {
+          "id": "lsn-005-p01",
+          "text": "اسکلروز سیستمیک، شانت مادرزادی، پرفشاری پورت، HIV و بعضی داروها می‌توانند با PAH همراه باشند؛ هم‌زمانی بیماری قلب چپ یا ریه نیز باید بررسی شود. PAH مرتبط با بافت همبند بر اساس خطر و فنوتیپ درمان می‌شود؛ نام بیماری زمینه‌ای به‌تنهایی الزام شروع prostacyclin تزریقی نیست. DLCO بسیار پایین یا هیپوکسمی نامتناسب باید احتمال بیماری عروقی/پارانشیمی دیگر را مطرح کند.",
+          "legacyLoc": "lesson:4:0",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                2,
+                5,
+                7,
+                8,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lsn-005-p02",
+          "text": "بارداری در PAH با خطر مهم مادر و جنین همراه است و مشاوره پیش از بارداری و پیشگیری مؤثر ضروری‌اند. در بارداری موجود، تصمیم‌گیری باید مشترک، فردی و در تیم مجرب PH/طب مادر و جنین باشد؛ برچسب کلی جای گفت‌وگو درباره شدت، کنترل بیماری و گزینه‌ها را نمی‌گیرد. ERAها و riociguat برای بارداری مناسب نیستند و بازبینی فوری دارو لازم است.",
+          "legacyLoc": "lesson:4:1",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                2,
+                5,
+                7,
+                8,
+                11
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-ers-ph-2022"
+        },
+        {
+          "sourceId": "upload-a716481bdfaf",
+          "pages": [
+            2,
+            5,
+            7,
+            8,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ph-groups-treatment",
+      "heading": "گروه‌های ۲ و ۳؛ از نسخه یکسان پرهیز کنید",
+      "paragraphs": [
+        {
+          "id": "ph-groups-treatment-p1",
+          "text": "در PH ناشی از قلب چپ، درمان نارسایی قلب و بیماری دریچه‌ای، کنترل حجم و عوامل همراه اولویت دارد. PAWP بالا ممکن است با نوسان حجم یا خطای اندازه‌گیری پنهان/آشکار شود؛ در فنوتیپ مشکوک به HFpEF، تفسیر دقیق یا آزمون تکمیلی در مرکز تخصصی لازم است. داروهای اختصاصی PAH درمان روتین همه بیماران گروه ۲ نیستند و بعضی می‌توانند زیان‌بار باشند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                3,
+                4,
+                13,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ph-groups-treatment-p2",
+          "text": "در گروه ۳، درمان بیماری ریوی، اکسیژن در اندیکاسیون مناسب، توان‌بخشی و ارزیابی پیوند محورند. راهنمای ۲۰۲۲ برای موارد منتخب PH همراه ILD، نقش درمان تخصصی مانند inhaled treprostinil یا بررسی PDE5 inhibitor در PH شدید را مطرح می‌کند؛ این استثناها به COPD یا هر فشار بالای اکو تعمیم داده نمی‌شوند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                3,
+                4,
+                13,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-ers-ph-2022"
+        },
+        {
+          "sourceId": "upload-a716481bdfaf",
+          "pages": [
+            3,
+            4,
+            13,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ph-drugs-safety",
+      "heading": "مسیرهای دارویی و ایمنی",
+      "paragraphs": [
+        {
+          "id": "ph-drugs-safety-p1",
+          "text": "ERAها مسیر endothelin را مهار می‌کنند؛ PDE5 inhibitor و محرک sGC مسیر NO–cGMP را تقویت می‌کنند؛ prostacyclin analogues و agonist گیرنده IP مسیر prostacyclin را هدف می‌گیرند. انتخاب ترکیب با مرحله بیماری، تحمل و شواهد انجام می‌شود. افت فشار، ادم، کم‌خونی، سمیت کبدی یا عوارض اختصاصی هر دارو باید پایش شوند و قطع ناگهانی prostacyclin تزریقی می‌تواند خطرناک باشد.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "fda-sotatercept-2024"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                5,
+                6,
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ph-drugs-safety-p2",
+          "text": "Sotatercept یک درمان افزوده با هدف‌گیری پیام‌رسانی activin است که نخستین تأیید FDA آن برای PAH بزرگسالان در مارس ۲۰۲۴ انجام شد. این تغییر پس از راهنمای ESC/ERS 2022 رخ داده و نباید به‌عنوان متن همان راهنما معرفی شود. انتخاب بیمار و پایش آن نیازمند برچسب دارویی جاری و تیم PH است؛ این دارو جایگزین تشخیص گروه PH یا درمان فوری نارسایی راست نیست.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "fda-sotatercept-2024"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                5,
+                6,
+                8,
+                9
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-ers-ph-2022"
+        },
+        {
+          "sourceId": "fda-sotatercept-2024"
+        },
+        {
+          "sourceId": "upload-a716481bdfaf",
+          "pages": [
+            5,
+            6,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ph-followup",
+      "heading": "پایش پاسخ و نارسایی بطن راست",
+      "paragraphs": [
+        {
+          "id": "ph-followup-p1",
+          "text": "در پیگیری، تغییر WHO functional class، ظرفیت فعالیت، 6MWD، BNP/NT-proBNP، اکسیژناسیون، اکو و در موارد منتخب همودینامیک مهم‌اند. بهبود فشار به‌تنهایی، در حضور افت برون‌ده و RV رو به نارسایی، ممکن است نشانه بهبود واقعی نباشد. هدف درمانی کم‌خطر باید به‌طور تکرارشونده ارزیابی و درمان بر اساس پاسخ تشدید شود.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                2,
+                5,
+                6,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ph-followup-p2",
+          "text": "سنکوپ جدید، افت فشار، افزایش ادم یا آسیت، بدترشدن کلیه و افزایش لاکتات می‌توانند نارسایی راست پیشرفته را نشان دهند. مدیریت نیازمند یافتن محرک‌هایی مانند عفونت، آریتمی، PE یا قطع دارو، تنظیم محتاطانه حجم و مراقبت تخصصی است. تجویز بی‌هدف مایع فراوان یا قطع ناگهانی درمان زمینه‌ای می‌تواند وضعیت RV را بدتر کند.",
+          "reviewStatus": "draft",
+          "sourceRefs": [
+            {
+              "sourceId": "esc-ers-ph-2022"
+            },
+            {
+              "sourceId": "upload-a716481bdfaf",
+              "pages": [
+                2,
+                5,
+                6,
+                8
+              ]
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "esc-ers-ph-2022"
+        },
+        {
+          "sourceId": "upload-a716481bdfaf",
+          "pages": [
+            2,
+            5,
+            6,
+            8
+          ]
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "lsn-001",
+          "heading": "Haemodynamic definitions and classification",
+          "paragraphs": [
+            {
+              "id": "lsn-001-p01",
+              "text": "Resting PH is defined by mPAP above20 mmHg at RHC. PAWP and PVR must accompany mean pressure to characterize the phenotype. PVR equals (mPAP−PAWP)/cardiac output in Wood units; a high echocardiographic pressure estimate does not replace haemodynamic confirmation and aetiological assessment."
+            },
+            {
+              "id": "lsn-001-p02",
+              "text": "With mPAP>20, precapillary PH requires PAWP≤15 and PVR>2 WU. PAWP>15 defines postcapillary PH: PVR≤2 indicates isolated and PVR>2 combined post/precapillary PH. Precapillary PH is not synonymous with PAH: lung disease, CTEPH and some multifactorial disorders share it. When causes overlap, classification reflects the predominant cause."
+            }
+          ]
+        },
+        {
+          "id": "lsn-002",
+          "heading": "From clinical suspicion to confirmation",
+          "paragraphs": [
+            {
+              "id": "lsn-002-p01",
+              "text": "Unexplained exertional dyspnoea, fatigue, exertional syncope, loud P2 and right-heart-failure signs suggest PH. Echocardiography estimates PH probability and assesses both sides of the heart; PFT/DLCO, lung imaging, oxygenation and targeted laboratory studies identify causes. Syncope, rapid progression or severe right-heart failure warrant expedited PH-centre referral."
+            },
+            {
+              "id": "lsn-002-p02",
+              "text": "RHC is performed in experienced centres when confirmation and classification will affect management. Non-invasive tests and catheterization do not form one rigid sequence for every patient; severity and pre-test probability determine timing. V/Q scanning is important for detecting or excluding CTEPH in suspected/new PH; a routine negative CTPA does not automatically replace it."
+            }
+          ]
+        },
+        {
+          "id": "lsn-003",
+          "heading": "Targeted PAH therapy and patient selection",
+          "paragraphs": [
+            {
+              "id": "lsn-003-p01",
+              "text": "After group 1 PAH is established, treatment is individualized using functional class, exercise capacity, BNP/NT-proBNP, RV function and haemodynamics. Many low/intermediate-risk patients without major cardiopulmonary comorbidities are considered for initial ERA plus PDE5-inhibitor therapy; high-risk patients may require a regimen including parenteral prostacyclin. The goal is sustained low-risk status, not merely a lower echo pressure."
+            },
+            {
+              "id": "lsn-003-p02",
+              "text": "Vasoreactivity testing to select high-dose CCB responders is recommended in idiopathic, heritable and drug-associated PAH. A positive response is an mPAP fall of at least10 mmHg to≤40 with unchanged or increased cardiac output. A negative test does not justify high-dose CCB treatment. Riociguat must not be combined with a PDE5 inhibitor because of severe hypotension risk."
+            }
+          ]
+        },
+        {
+          "id": "lsn-004",
+          "heading": "CTEPH: an opportunity to treat the cause",
+          "paragraphs": [
+            {
+              "id": "lsn-004-p01",
+              "text": "Persistent dyspnoea after PE or unexplained PH requires active consideration of CTEPH; no recognized PE history does not exclude it. Mismatched V/Q defects, dedicated vascular imaging and haemodynamics, interpreted with clinical context and anticoagulation duration, establish the diagnosis. CTEPD without resting PH may also be symptomatic and is distinct from CTEPH."
+            },
+            {
+              "id": "lsn-004-p02",
+              "text": "CTEPH requires long-term, generally lifelong therapeutic anticoagulation and multidisciplinary assessment. Pulmonary endarterectomy is preferred for operable lesions, with operability based on anatomy, risk and centre expertise. BPA and riociguat have roles in inoperable disease or persistent/recurrent PH after surgery and may be combined in multimodal care. Distal lesions or high pressure alone do not automatically establish inoperability."
+            }
+          ]
+        },
+        {
+          "id": "lsn-005",
+          "heading": "Comorbidities and pregnancy",
+          "paragraphs": [
+            {
+              "id": "lsn-005-p01",
+              "text": "Systemic sclerosis, congenital shunts, portal hypertension, HIV and some drugs can be associated with PAH; coexisting left-heart or lung disease must also be assessed. Connective-tissue-disease PAH is treated by risk and phenotype; the underlying diagnosis alone does not mandate initial parenteral prostacyclin. Very low DLCO or disproportionate hypoxaemia should prompt evaluation for other vascular or parenchymal disease."
+            },
+            {
+              "id": "lsn-005-p02",
+              "text": "Pregnancy in PAH carries substantial maternal and fetal risk; preconception counselling and effective contraception are essential. Established pregnancy requires individualized shared decisions in an experienced PH/maternal-fetal team; a blanket label does not replace discussion of disease severity, control and options. ERAs and riociguat are inappropriate in pregnancy and require immediate specialist medication review."
+            }
+          ]
+        },
+        {
+          "id": "ph-groups-treatment",
+          "heading": "Groups2 and3: avoid one treatment for all PH",
+          "paragraphs": [
+            {
+              "id": "ph-groups-treatment-p1",
+              "text": "In left-heart-disease PH, prioritize heart-failure/valve treatment, volume management and comorbidity care. Volume status or measurement error can conceal or reveal elevated PAWP; an HFpEF phenotype may require expert interpretation or additional testing. PAH-specific drugs are not routine treatment for all group 2 patients and some may be harmful."
+            },
+            {
+              "id": "ph-groups-treatment-p2",
+              "text": "For group 3PH, optimize lung disease, indicated oxygen, rehabilitation and transplant assessment. The 2022 guideline allows specialist consideration of therapies such as inhaled treprostinil for selected PH-ILD and PDE5 inhibition in severe PH-ILD; these exceptions do not apply automatically to COPD or every elevated echo pressure."
+            }
+          ]
+        },
+        {
+          "id": "ph-drugs-safety",
+          "heading": "Drug pathways and safety",
+          "paragraphs": [
+            {
+              "id": "ph-drugs-safety-p1",
+              "text": "ERAs inhibit endothelin signalling; PDE5 inhibitors and sGC stimulators augment NO–cGMP; prostacyclin analogues and IP-receptor agonists target the prostacyclin pathway. Combinations depend on disease stage, tolerability and evidence. Monitor hypotension, oedema, anaemia, hepatotoxicity and drug-specific adverse effects; abrupt interruption of parenteral prostacyclin can be dangerous."
+            },
+            {
+              "id": "ph-drugs-safety-p2",
+              "text": "Sotatercept is an adjunct activin-signalling therapy first approved by the FDA for adult PAH in March2024. This postdates the ESC/ERS 2022 guideline and must not be represented as its recommendation. Selection and monitoring require the current prescribing label and a PH team; it does not replace PH-group classification or urgent right-heart-failure care."
+            }
+          ]
+        },
+        {
+          "id": "ph-followup",
+          "heading": "Follow-up and right-ventricular failure",
+          "paragraphs": [
+            {
+              "id": "ph-followup-p1",
+              "text": "Follow-up assesses WHO functional class, exercise capacity,6MWD, BNP/NT-proBNP, oxygenation, echocardiography and selected haemodynamics. Lower pressure alone may not represent recovery if cardiac output falls and RV function deteriorates. Reassess the low-risk treatment goal repeatedly and escalate according to response."
+            },
+            {
+              "id": "ph-followup-p2",
+              "text": "New syncope, hypotension, worsening oedema/ascites, kidney dysfunction or rising lactate may indicate advanced RV failure. Management identifies triggers such as infection, arrhythmia, PE or treatment interruption, adjusts volume carefully and uses specialist care. Unselected large-volume fluids or abrupt withdrawal of background therapy can worsen RV status."
+            }
+          ]
+        }
+      ],
+      "mcq": [
+        {
+          "id": "ph-mcq-5",
+          "stem": "A 32-year-old woman with treated idiopathic PAH has sustained low-risk status and near-normal resting haemodynamics. She asks about a future pregnancy. Which advice best matches ESC/ERS 2022?",
+          "options": [
+            "With controlled disease pregnancy has no added risk and needs no counselling",
+            "Individual counselling and shared decisions with a PH/maternal-fetal team, discussing risks, options and effective contraception while planning",
+            "Risk occurs only in the third trimester so preconception assessment is unnecessary",
+            "Stopping all PAH drugs without supervision makes pregnancy safe"
+          ],
+          "explanation": "Pregnancy in PAH remains hazardous. For well-controlled disease with a low-risk profile and near-normal resting haemodynamics, the final 2022 guideline recommends individual counselling and shared decisions; uncontrolled disease or RV dysfunction carries greater risk. This is neither automatic pregnancy clearance nor permission to stop treatment without supervision.",
+          "optionExplanations": [
+            "Low-risk PAH does not make pregnancy risk-free.",
+            "Correct: integrates risk, clinical status and informed preferences within specialist care.",
+            "Risk is not confined to one trimester and preconception planning matters.",
+            "Unplanned withdrawal can destabilize PAH; medication changes require specialist review."
+          ]
+        },
+        {
+          "id": "ph-mcq-7",
+          "stem": "A 54-year-old woman with systemic sclerosis has confirmed group 1 PAH without important left-heart disease or ILD. She has WHO-FC IV symptoms, syncope, RAP 22 mmHg, CI 1.7 L/min/m² and PVR 14 WU. Which initial strategy best fits this high-risk phenotype?",
+          "options": [
+            "Oral dual therapy alone without assessing the need for parenteral therapy",
+            "Consider combination therapy including IV/subcutaneous prostacyclin, such as IV epoprostenol, in a specialist PH centre",
+            "High-dose CCB without a proven vasoreactivity response",
+            "Coadminister riociguat and sildenafil"
+          ],
+          "explanation": "WHO-FC IV, syncope, elevated RAP and low CI indicate high-risk disease. ESC/ERS 2022 supports considering initial combination therapy including parenteral prostacyclin in high-risk PAH. The indication follows risk and haemodynamics, not the systemic-sclerosis label alone. The expert team determines the regimen and transplant assessment.",
+          "optionExplanations": [
+            "This severe phenotype requires assessment for parenteral prostacyclin rather than dismissing it.",
+            "Correct: treatment is matched to disease severity and RV failure.",
+            "High-dose CCB requires a valid positive response in an appropriate subgroup, which is not established here.",
+            "This combination risks severe hypotension and must not be used."
+          ]
+        },
+        {
+          "id": "ph-mcq-9",
+          "stem": "A 35-year-old man with idiopathic PAH undergoes inhaled-nitric-oxide testing. mPAP falls from 54 to 36 mmHg and CO rises from 5.0 to 5.1 L/min. Which treatment may be considered after specialist assessment with close follow-up?",
+          "options": [
+            "High-dose CCB in a selected patient with monitoring for sustained response",
+            "Immediate lung transplant solely because the test is positive",
+            "Mandatory IV epoprostenol for every responder",
+            "Aggressive anticoagulation as a direct consequence of a positive test"
+          ],
+          "explanation": "An mPAP reduction of at least 10 to a final value ≤40 with unchanged or increased CO defines a positive response. In idiopathic, heritable or drug-associated PAH, it can identify selected high-dose-CCB candidates, but long-term response must be confirmed. Inhaled nitric oxide or iloprost are recommended agents; IV adenosine is no longer recommended because of adverse effects.",
+          "optionExplanations": [
+            "Correct: all numerical response criteria are met and follow-up is required.",
+            "A positive test alone does not indicate immediate transplantation.",
+            "Treatment depends on individual risk and response; it is not mandatory for all responders.",
+            "The test does not create an independent anticoagulation indication."
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "ph-fc-3",
+          "front": "How is the PH work-up matched to severity and clinical probability?",
+          "back": "Clinical suspicion and echo establish probability; left-heart assessment, PFT/DLCO and lung evaluation, V/Q for CTEPH and targeted tests identify causes. RHC is performed in experienced centres when confirmation/classification affects treatment. There is no single rigid sequence, and warning signs may accelerate referral and RHC."
+        },
+        {
+          "id": "ph-fc-5",
+          "front": "Which PAH subgroups undergo vasoreactivity testing for CCB selection, and what defines a response?",
+          "back": "Idiopathic, heritable or drug-associated PAH; mPAP fall ≥10 to ≤40 mmHg with unchanged/increased CO. Inhaled nitric oxide or iloprost are recommended; IV adenosine is no longer recommended. A positive test identifies selected high-dose-CCB candidates who still need close follow-up."
+        },
+        {
+          "id": "ph-fc-7",
+          "front": "How should pregnancy counselling in PAH be approached?",
+          "back": "Pregnancy carries substantial risk and requires preconception counselling and effective contraception. With well-controlled low-risk disease and near-normal haemodynamics, ESC/ERS 2022 recommends individual counselling and shared decisions; uncontrolled disease or RV dysfunction carries much greater risk. Existing pregnancy requires an experienced PH/maternal-fetal team and medication review."
+        },
+        {
+          "id": "ph-fc-9",
+          "front": "Does systemic sclerosis alone determine the need for parenteral prostacyclin?",
+          "back": "No. First identify the PH mechanism, including PAH, ILD and left-heart disease. In PAH, risk, RV status and haemodynamics guide therapy; high-risk patients may be considered for combination therapy including IV/subcutaneous prostacyclin. A connective-tissue diagnosis does not replace risk assessment."
+        },
+        {
+          "id": "ph-fc-11",
+          "front": "When is sleep-disordered breathing assessed in the PH work-up?",
+          "back": "Suspected sleep-disordered breathing or hypoventilation can prompt overnight oxygenation testing or polysomnography as appropriate. This may occur alongside other aetiological studies; there is no universal rule to do it only after RHC or never early. Isolated OSA without hypoventilation or associated disease is usually not a cause of significant PH."
+        }
+      ]
+    }
+  },
+  "assessmentRevisions": {
+    "mcq": [
+      {
+        "id": "ph-mcq-5",
+        "stem": "زن ۳۲ساله با PAH ایدیوپاتیکِ تحت درمان، وضعیت کم‌خطر پایدار و همودینامیک استراحت نزدیک طبیعی، درباره بارداری آینده مشاوره می‌خواهد. کدام توصیه با راهنمای ESC/ERS 2022 سازگارتر است؟",
+        "options": [
+          "با کنترل بیماری، بارداری هیچ خطر اضافه‌ای ندارد و مشاوره لازم نیست",
+          "مشاوره فردی و تصمیم‌گیری مشترک در تیم PH و طب مادر و جنین، همراه توضیح خطرها، گزینه‌ها و پیشگیری مؤثر تا تعیین برنامه",
+          "خطر فقط در سه‌ماهه سوم وجود دارد و ارزیابی پیش از بارداری لازم نیست",
+          "با قطع خودسرانه همه داروهای PAH، بارداری ایمن می‌شود"
+        ],
+        "correctIndex": 1,
+        "explanation": "بارداری در PAH همچنان خطر مهم دارد. راهنمای نهایی ۲۰۲۲ در بیمار با کنترل خوب، وضعیت کم‌خطر و همودینامیک نزدیک طبیعی، مشاوره فردی و تصمیم مشترک را توصیه می‌کند؛ در بیماری کنترل‌نشده یا RV نارس خطر بیشتر است. هیچ‌یک به معنی تأیید خودکار بارداری یا قطع خودسرانه درمان نیست.",
+        "optionExplanations": [
+          "کم‌خطر بودن مساوی بی‌خطر شدن بارداری نیست.",
+          "پاسخ درست؛ خطر، وضعیت بیمار و ترجیح آگاهانه را در مراقبت تخصصی ترکیب می‌کند.",
+          "خطر به یک سه‌ماهه محدود نیست و برنامه‌ریزی پیش از بارداری اهمیت دارد.",
+          "قطع بی‌برنامه درمان می‌تواند کنترل PAH را مختل کند؛ بازبینی دارو باید تخصصی باشد."
+        ],
+        "origin": "authored",
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "esc-ers-ph-2022"
+          }
+        ],
+        "authoredRevision": 1
+      },
+      {
+        "id": "ph-mcq-7",
+        "stem": "زن ۵۴ساله مبتلا به اسکلروز سیستمیک، PAH گروه ۱ تأییدشده و بدون بیماری مهم قلب چپ یا ILD دارد. WHO-FC IV، سنکوپ، RAP=۲۲ mmHg، CI=۱٫۷ L/min/m² و PVR=۱۴ WU گزارش شده است. کدام راهبرد اولیه برای این فنوتیپ پرخطر مناسب‌تر است؟",
+        "options": [
+          "درمان دوگانه خوراکی به‌تنهایی و حذف ارزیابی نیاز به درمان تزریقی",
+          "بررسی رژیم ترکیبی شامل prostacyclin وریدی/زیرجلدی، مانند epoprostenol وریدی، در مرکز تخصصی PH",
+          "CCB با دوز بالا بدون اثبات پاسخ vasoreactivity",
+          "تجویز هم‌زمان riociguat و sildenafil"
+        ],
+        "correctIndex": 1,
+        "explanation": "WHO-FC IV، سنکوپ، RAP بالا و CI پایین نشان‌دهنده فنوتیپ پرخطرند. ESC/ERS 2022 بررسی ترکیب اولیه شامل prostacyclin تزریقی را در PAH پرخطر توصیه می‌کند؛ علت انتخاب، ارزیابی خطر و همودینامیک است، نه صرفاً برچسب اسکلروز سیستمیک. رژیم نهایی و ارزیابی پیوند با تیم تخصصی تعیین می‌شوند.",
+        "optionExplanations": [
+          "در این فنوتیپ شدید، حذف ارزیابی prostacyclin تزریقی مناسب نیست.",
+          "پاسخ درست؛ درمان با شدت بیماری و نارسایی RV هماهنگ شده است.",
+          "CCB دوز بالا نیازمند پاسخ مثبت معتبر در زیرگروه مناسب است و این اطلاعات ارائه نشده‌اند.",
+          "این ترکیب خطر افت شدید فشار دارد و نباید تجویز شود."
+        ],
+        "origin": "authored",
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "esc-ers-ph-2022"
+          }
+        ],
+        "authoredRevision": 1
+      },
+      {
+        "id": "ph-mcq-9",
+        "stem": "مرد ۳۵ساله با PAH ایدیوپاتیک در تست حاد با nitric oxide استنشاقی، کاهش mPAP از ۵۴ به ۳۶ mmHg و افزایش CO از ۵٫۰ به ۵٫۱ L/min دارد. کدام درمان می‌تواند پس از ارزیابی تخصصی و با پایش نزدیک مطرح شود؟",
+        "options": [
+          "CCB با دوز بالا در بیمار منتخب و پایش پاسخ پایدار",
+          "پیوند فوری ریه صرفاً به‌دلیل مثبت‌شدن تست",
+          "الزام epoprostenol وریدی برای تمام پاسخ‌دهندگان",
+          "ضدانعقاد تهاجمی به‌عنوان پیامد مستقیم مثبت‌شدن تست"
+        ],
+        "correctIndex": 0,
+        "explanation": "کاهش mPAP حداقل ۱۰ تا مقدار نهایی ≤۴۰ همراه CO ثابت یا بیشتر، معیار پاسخ مثبت است. در PAH ایدیوپاتیک، ارثی یا ناشی از دارو، پاسخ مثبت می‌تواند انتخاب CCB دوز بالا را توجیه کند، ولی پاسخ درازمدت باید تأیید شود. nitric oxide یا iloprost استنشاقی از عوامل توصیه‌شده‌اند؛ adenosine وریدی به‌دلیل عوارض دیگر توصیه نمی‌شود.",
+        "optionExplanations": [
+          "پاسخ درست؛ معیارهای عددی کامل رعایت شده‌اند و پیگیری الزامی است.",
+          "تست مثبت به‌تنهایی اندیکاسیون پیوند فوری نیست.",
+          "درمان با خطر و پاسخ فردی انتخاب می‌شود؛ الزام یکسان وجود ندارد.",
+          "نتیجه تست، اندیکاسیون مستقل ضدانعقاد ایجاد نمی‌کند."
+        ],
+        "origin": "authored",
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "esc-ers-ph-2022"
+          }
+        ],
+        "authoredRevision": 1
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "ph-fc-3",
+        "front": "رویکرد تشخیصی PH چگونه با شدت و احتمال بیماری تطبیق داده می‌شود؟",
+        "back": "از شک بالینی و اکو برای برآورد احتمال شروع می‌شود؛ بررسی قلب چپ، PFT/DLCO و ریه، V/Q برای CTEPH و آزمایش‌های هدفمند، علت را روشن می‌کنند. RHC زمانی که تأیید و طبقه‌بندی پیامد درمانی دارد در مرکز مجرب انجام می‌شود. ترتیب برای همه ثابت نیست و علائم خطر می‌توانند ارجاع و RHC را جلو بیندازند.",
+        "tags": [
+          "diagnosis",
+          "algorithm"
+        ],
+        "origin": "authored",
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "esc-ers-ph-2022"
+          }
+        ],
+        "authoredRevision": 1
+      },
+      {
+        "id": "ph-fc-5",
+        "front": "vasoreactivity برای انتخاب CCB در کدام زیرگروه‌ها و با چه معیار پاسخی انجام می‌شود؟",
+        "back": "در PAH ایدیوپاتیک، ارثی یا ناشی از دارو؛ افت mPAP≥۱۰ تا ≤۴۰ mmHg با CO ثابت یا بیشتر. nitric oxide یا iloprost استنشاقی توصیه می‌شوند؛ adenosine وریدی دیگر توصیه نمی‌شود. تست مثبت تنها بیمار منتخب را برای CCB دوز بالا با پیگیری دقیق مطرح می‌کند.",
+        "tags": [
+          "treatment",
+          "vasoreactivity",
+          "PAH"
+        ],
+        "origin": "authored",
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "esc-ers-ph-2022"
+          }
+        ],
+        "authoredRevision": 1
+      },
+      {
+        "id": "ph-fc-7",
+        "front": "مشاوره بارداری در PAH چگونه انجام می‌شود؟",
+        "back": "بارداری خطر مهم دارد و مشاوره پیش از بارداری و پیشگیری مؤثر ضروری‌اند. در کنترل خوب، وضعیت کم‌خطر و همودینامیک نزدیک طبیعی، ESC/ERS 2022 مشاوره فردی و تصمیم مشترک را توصیه می‌کند؛ بیماری کنترل‌نشده یا RV نارس خطر بسیار بیشتری دارد. بارداری موجود باید در تیم مجرب PH/طب مادر و جنین و با بازبینی داروها مدیریت شود.",
+        "tags": [
+          "PAH",
+          "pregnancy",
+          "contraindication"
+        ],
+        "origin": "authored",
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "esc-ers-ph-2022"
+          }
+        ],
+        "authoredRevision": 1
+      },
+      {
+        "id": "ph-fc-9",
+        "front": "آیا اسکلروز سیستمیک به‌تنهایی انتخاب prostacyclin تزریقی را تعیین می‌کند؟",
+        "back": "خیر؛ ابتدا مکانیسم PH، از جمله PAH، ILD و بیماری قلب چپ، مشخص می‌شود. در PAH، طبقه خطر، وضعیت RV و همودینامیک انتخاب درمان را هدایت می‌کنند؛ در خطر بالا، ترکیب شامل prostacyclin وریدی/زیرجلدی قابل بررسی است. برچسب بافت همبند جای ارزیابی خطر را نمی‌گیرد.",
+        "tags": [
+          "PAH",
+          "scleroderma",
+          "treatment"
+        ],
+        "origin": "authored",
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "esc-ers-ph-2022"
+          }
+        ],
+        "authoredRevision": 1
+      },
+      {
+        "id": "ph-fc-11",
+        "front": "چه زمانی اختلال تنفس در خواب در علت‌یابی PH بررسی می‌شود؟",
+        "back": "در شک بالینی به اختلال تنفس در خواب یا هیپوونتیلاسیون، بررسی شبانه اکسیژناسیون یا polysomnography متناسب مطرح است. این ارزیابی ممکن است هم‌زمان با سایر بررسی‌های علت‌یابی انجام شود و یک قاعده ثابت «همیشه بعد از RHC» یا «هرگز خط اول» ندارد. OSA به‌تنهایی، بدون هیپوونتیلاسیون یا بیماری همراه، معمولاً علت PH مهم نیست.",
+        "tags": [
+          "diagnosis",
+          "pitfall"
+        ],
+        "origin": "authored",
+        "reviewStatus": "draft",
+        "sourceRefs": [
+          {
+            "sourceId": "esc-ers-ph-2022"
+          }
+        ],
+        "authoredRevision": 1
+      }
+    ]
+  }
+}
