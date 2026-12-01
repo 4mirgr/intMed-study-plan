@@ -647,6 +647,223 @@
             "Once-weekly dosing is not the standard correction schedule in this guidance."
           ]
         }
+      ],
+      "lesson": [
+        {
+          "id": "lsn-001",
+          "heading": "Absolute and functional iron deficiency",
+          "paragraphs": [
+            {
+              "id": "lsn-001-p01",
+              "text": "Absolute iron deficiency reflects depleted stores; functional iron restriction means inadequate iron reaches the marrow despite stores that may still be present. Inflammation increases hepcidin, limiting intestinal absorption and macrophage iron release, while increased erythropoietic demand can expose limited availability. Both processes can coexist. Before escalating an ESA for an inadequate response, evaluate iron status, inflammation, bleeding and other causes. Whether iron is required, and by which route, depends on the disease context, laboratory findings and prior response."
+            }
+          ]
+        },
+        {
+          "id": "lsn-002",
+          "heading": "Progression of iron deficiency",
+          "paragraphs": [
+            {
+              "id": "lsn-002-p01",
+              "text": "Iron deficiency progresses along a continuum. The first stage is negative iron balance: overt anemia or microcytosis may be absent, while ferritin declines, total iron-binding capacity rises and transferrin saturation falls."
+            },
+            {
+              "id": "lsn-002-p02",
+              "text": "The next stage is iron-deficient erythropoiesis. Microcytosis and hypochromia can appear in peripheral blood even before hemoglobin falls below the normal threshold."
+            },
+            {
+              "id": "lsn-002-p03",
+              "text": "Overt iron-deficiency anemia is the final stage, with a clear decline in hemoglobin accompanied by prominent microcytosis, hypochromia and increased RDW."
+            }
+          ]
+        },
+        {
+          "id": "lsn-003",
+          "heading": "Laboratory diagnosis and other microcytic anemias",
+          "paragraphs": [
+            {
+              "id": "lsn-003-p01",
+              "text": "Low ferritin is the strongest usual clue to depleted iron stores, but the diagnostic threshold depends on context. For an adult with anemia, AGA favors a cutoff of 45 ng/mL rather than 15. Very low values are highly specific; however, inflammation or chronic disease can conceal coexisting deficiency by raising ferritin. Interpret ferritin with transferrin saturation, the CBC trajectory and clinical evidence. Bone marrow sampling is not a routine first test for iron deficiency."
+            },
+            {
+              "id": "lsn-003-p02",
+              "text": "Ferritin is an acute-phase protein and may be normal or high despite iron restriction in IBD, cancer, CKD or heart failure. Low transferrin saturation, often below 20%, supports restricted availability but is not one definitive criterion independent of ferritin and disease context. Reticulocyte hemoglobin or soluble transferrin receptor can help in equivocal cases, though availability and standardization differ. Use disease-specific guidance for intravenous iron thresholds in CKD or heart failure."
+            },
+            {
+              "id": "lsn-003-p03",
+              "text": "Thalassemia trait commonly causes microcytosis disproportionate to the degree of anemia: relatively mild anemia with marked MCV reduction. RDW is often normal or only mildly increased rather than markedly elevated as in typical iron deficiency, and ferritin is generally normal or high."
+            }
+          ]
+        },
+        {
+          "id": "lsn-004",
+          "heading": "Who needs gastrointestinal evaluation?",
+          "paragraphs": [
+            {
+              "id": "lsn-004-p01",
+              "text": "In adult men and postmenopausal women with confirmed iron-deficiency anemia, investigate gastrointestinal blood loss or lesions, including malignancy. AGA recommends bidirectional endoscopy—upper GI examination and colon evaluation—even when asymptomatic. Anemia severity, symptoms, previous investigations and procedural risk influence sequence and urgency. A hemoglobin response to iron does not make the underlying cause unimportant."
+            },
+            {
+              "id": "lsn-004-p02",
+              "text": "In premenopausal women, assess menstrual losses and pregnancy, but do not assume menstruation excludes gastrointestinal causes. AGA conditionally suggests bidirectional endoscopy even for asymptomatic patients; age, plausible alternative causes, alarm features, family history and preferences inform shared decisions. In a low-GI-risk patient with plausible menstrual loss, an initial iron trial and response follow-up may be reasonable within that discussion. Inadequate response, recurrence or alarm symptoms strengthen the indication for further investigation."
+            }
+          ]
+        },
+        {
+          "id": "lsn-005",
+          "heading": "Principles of oral iron treatment",
+          "paragraphs": [
+            {
+              "id": "lsn-005-p01",
+              "text": "Oral ferrous salts such as sulfate, fumarate and gluconate are common choices. No formulation has established universal superiority; cost and tolerability matter. Prescribe by elemental iron because tablet contents differ. For example, a common ferrous sulfate tablet containing 325 mg of the salt generally provides about 65 mg elemental iron. Check the actual product and formulation before prescribing."
+            },
+            {
+              "id": "lsn-005-p02",
+              "text": "Oral iron generally need not be taken more than once daily. The hepcidin rise after dosing can limit absorption of closely spaced doses, while frequent dosing can increase GI adverse effects. Alternate-day treatment is better tolerated by some patients and can provide similar or adequate absorption, but is not necessarily superior for everyone. Adjust the schedule according to elemental dose, deficiency severity, tolerance and hemoglobin/ferritin response."
+            },
+            {
+              "id": "lsn-005-p03",
+              "text": "An empty stomach improves absorption, but adjust administration if GI intolerance threatens adherence. Tea, coffee and some food components reduce nonheme iron absorption and should not be taken simultaneously with the supplement. AGA advises adding vitamin C to aid absorption; this does not establish a fixed juice volume or one universally superior regimen. Tolerability and correction of the cause matter more than insisting on one dietary instruction."
+            },
+            {
+              "id": "lsn-005-p04",
+              "text": "Treatment usually continues for at least 3 months to normalize hemoglobin and replenish stores. Stopping immediately after hemoglobin normalizes increases the risk of early recurrence."
+            },
+            {
+              "id": "lsn-005-p05",
+              "text": "An inadequate response should prompt assessment of adherence, continued bleeding and malabsorption. Warning patterns include no reticulocytosis after 1 week or a hemoglobin rise of less than 1 g/dL after 2 weeks of regular treatment."
+            }
+          ]
+        },
+        {
+          "id": "lsn-006",
+          "heading": "When to use intravenous iron",
+          "paragraphs": [
+            {
+              "id": "lsn-006-p01",
+              "text": "Consider intravenous iron when oral treatment is not tolerated, stores fail to improve despite an adequate trial, or absorption is substantially impaired, as in some post-bariatric settings. Ongoing bleeding, active IBD or limited time for correction may strengthen the choice. Hemoglobin alone is not a universal trigger for intravenous iron or RBC transfusion; symptoms, rate of decline, stability and urgency matter. In CKD, heart failure and cancer, match thresholds to the specific guidance, infection status and iron burden rather than transferring one disease’s targets to another."
+            },
+            {
+              "id": "lsn-006-p02",
+              "text": "Ferric carboxymaltose can deliver a large dose in one or two administrations, making it a commonly used preparation when time is limited, such as before elective surgery."
+            }
+          ]
+        },
+        {
+          "id": "lsn-007",
+          "heading": "Board-relevant summary",
+          "paragraphs": [
+            {
+              "id": "lsn-007-p01",
+              "text": "The pathway is confirmation of deficiency, identification of its cause and assessment of treatment response. Low ferritin supports deficiency; normal ferritin during inflammation does not exclude it, and TSAT requires context. Bidirectional GI evaluation is important in adult men and postmenopausal women, with individualized decisions before menopause. Give oral iron at most daily or on alternate days in suitable patients. Inadequate response requires assessment of adherence, bleeding and malabsorption; intolerance or poor absorption can favor intravenous iron. To distinguish thalassemia, integrate disproportionate microcytosis, RBC count and specific testing with iron status."
+            }
+          ]
+        },
+        {
+          "id": "anemia25-evaluation",
+          "heading": "Approach to anemia: assess marrow response before relying on MCV",
+          "paragraphs": [
+            {
+              "id": "anemia25-evaluation-p1",
+              "text": "The CBC, reticulocyte count and peripheral smear complement one another in anemia. A high absolute reticulocyte count suggests an appropriate production response and directs attention toward bleeding or hemolysis. A low or inappropriately normal response suggests underproduction. The raw reticulocyte percentage can mislead in severe anemia because its denominator—the circulating RBC number—is reduced."
+            },
+            {
+              "id": "anemia25-evaluation-p2",
+              "text": "In severe anemia, the raw reticulocyte percentage can overstate marrow output. The corrected percentage is approximately reticulocyte percentage × patient hematocrit/reference hematocrit; using the hemoglobin ratio is a practical approximation. For example, a reticulocyte count of 9% with hemoglobin 5 versus a reference of 15 gives approximately 3%. The reticulocyte production index additionally incorporates a maturation factor, so 3% is not the definitive RPI without that factor. An absolute count needs no denominator correction but still requires interpretation relative to anemia severity."
+            }
+          ]
+        },
+        {
+          "id": "anemia25-mcv",
+          "heading": "MCV branches and the role of bone marrow examination",
+          "paragraphs": [
+            {
+              "id": "anemia25-mcv-p1",
+              "text": "When production is inadequate, MCV narrows the differential. Microcytosis with low ferritin favors iron deficiency; normal or high ferritin directs consideration of inflammation, thalassemia or sideroblastic anemia according to context. Anemia of inflammation can be normocytic or microcytic. MCV is a guide, not a definitive test: combined deficiencies or coexisting disease can return it to the normal range."
+            },
+            {
+              "id": "anemia25-mcv-p2",
+              "text": "Do not exclude early iron deficiency because an anemia is normocytic. Alongside ferritin, assess renal function, inflammation, metabolic disease and, when clinically indicated, plasma-cell disease or marrow injury. Unexplained hypoproliferative anemia despite adequate iron stores, associated cytopenias or an abnormal smear may require marrow evaluation; biopsy is not the first step for every normocytic anemia."
+            },
+            {
+              "id": "anemia25-mcv-p3",
+              "text": "In macrocytosis, RBC and neutrophil morphology matter. Oval macrocytes with hypersegmented neutrophils prompt B12/folate evaluation; round macrocytes may accompany alcohol use or liver disease. Drugs and MDS are other possibilities, interpreted with the clinical context and other blood-cell lineages."
+            }
+          ]
+        },
+        {
+          "id": "anemia25-confirm-erythrocytosis",
+          "heading": "High hemoglobin or hematocrit: persistence and hypoxia first",
+          "paragraphs": [
+            {
+              "id": "anemia25-confirm-erythrocytosis-p1",
+              "text": "High hemoglobin or hematocrit starts an erythrocytosis evaluation; it does not itself establish PV. Previous CBCs, repeat testing when euvolemic, and assessment of diuretics or dehydration help distinguish persistence from hemoconcentration. Mild asymptomatic elevation may allow scheduled repeat testing, but marked elevation, hyperviscosity symptoms or possible thrombosis warrant earlier assessment. Set the interval according to clinical urgency."
+            },
+            {
+              "id": "anemia25-confirm-erythrocytosis-p2",
+              "text": "Evaluate oxygen saturation, smoking, sleep apnea, cardiopulmonary disease and altitude exposure. Apparently normal saturation does not exclude sleep apnea, high-oxygen-affinity hemoglobin or carboxyhemoglobinemia. EPO and JAK2 testing are ordered according to pretest probability and sometimes concurrently; investigation should not be confined to a rigid sequence. Radionuclide RBC-mass measurement is not a routine first test in many centers because access is limited."
+            }
+          ]
+        },
+        {
+          "id": "anemia25-secondary",
+          "heading": "High EPO with apparently normal saturation: secondary causes",
+          "paragraphs": [
+            {
+              "id": "anemia25-secondary-p1",
+              "text": "High EPO generally directs evaluation toward secondary causes: hypoxia, renal disease, EPO-producing tumors and selected inherited oxygen-sensing disorders. In smokers, normal pulse oximetry does not exclude carbon monoxide exposure; carboxyhemoglobin measurement may prevent premature attribution to PV."
+            },
+            {
+              "id": "anemia25-secondary-p2",
+              "text": "In a nonsmoker with high EPO and no apparent hypoxia, assess family history, high-affinity hemoglobin and renal disease. Targeted abdominal/pelvic imaging may identify renal tumors or cysts and selected hepatic or other EPO-producing tumors. Do not infer a specific tumor from EPO alone; localizing symptoms, examination and previous tests guide the evaluation."
+            }
+          ]
+        },
+        {
+          "id": "anemia25-primary",
+          "heading": "Low or normal EPO: linking the evaluation to PV, ET and PMF",
+          "paragraphs": [
+            {
+              "id": "anemia25-primary-p1",
+              "text": "Low EPO with persistent erythrocytosis increases the likelihood of a primary process such as PV, while normal EPO does not exclude it. Interpret JAK2 testing with counts, splenic examination and diagnostic criteria. When suspicion remains substantial despite negative JAK2 V617F, exon 12 testing and marrow examination may be required. A negative result, especially from a limited assay, does not necessarily end the investigation."
+            },
+            {
+              "id": "anemia25-primary-p2",
+              "text": "Leukocytosis, thrombocytosis, splenomegaly or thrombosis at unusual sites increase suspicion for a myeloproliferative neoplasm. Marrow examination can contribute to PV diagnosis and distinction from other MPNs; its need depends on the complete criteria and clinical circumstances. Genetics and morphology are complementary. Specific PV, ET and PMF criteria and treatments are addressed in the separate MPN topic."
+            },
+            {
+              "id": "anemia25-primary-p3",
+              "text": "Phlebotomy is central to PV control, but phlebotomy alone is not a complete plan for every patient. Treatment depends on thrombotic risk, symptoms, bleeding and individual factors. Do not automatically transfer PV phlebotomy indications or targets to secondary erythrocytosis."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "Private resident-level lesson draft with independent teaching prose and explicit references. Source checks on 1 December 2026 focused on revised claims and do not independently validate every legacy claim. The conceptual scope aligns with Harrison 22e (2025), but subscription chapter text was unavailable; no direct quotation, page reference or page-by-page concordance is claimed. Guidelines retain their actual dates and evidence types. Formal physician approval has not been recorded. Sections lacking retrievable citations are labelled as legacy text requiring review. Existing library assessments and flashcards are preserved and are not duplicated here.",
+      "sources": [
+        {
+          "id": "aga-ida-evaluation-2020",
+          "title": "AGA gastrointestinal evaluation of iron deficiency anemia (2020)"
+        },
+        {
+          "id": "aga-iron-management-2024",
+          "title": "AGA Clinical Practice Update: management of iron deficiency anemia (2024)"
+        },
+        {
+          "id": "cmaj-erythrocytosis-2020",
+          "title": "Investigation and management of erythrocytosis (CMAJ, 2020)"
+        },
+        {
+          "id": "legacy-unverified-heme-iron-anemia",
+          "title": "Legacy lesson text: exact source not independently verified"
+        },
+        {
+          "id": "merck-anemia-evaluation",
+          "title": "Merck Manual Professional: evaluation of anemia"
+        },
+        {
+          "id": "pdf-anemia-polycythemia-2025-d8b03d16",
+          "title": "User-supplied teaching/question-bank PDF: anemia and polycythemia"
+        }
       ]
     }
   },

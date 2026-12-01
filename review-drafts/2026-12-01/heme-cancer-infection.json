@@ -644,6 +644,182 @@
       "reviewStatus": "draft"
     }
   ],
-  "i18n": {},
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "lsn-001",
+          "heading": "Febrile neutropenia: immediate assessment and treatment",
+          "paragraphs": [
+            {
+              "id": "lsn-001-p01",
+              "text": "Febrile neutropenia is an emergency. Rapid history and examination include the mouth, catheter site, skin and perianal region, with blood cultures obtained promptly. Begin broad-spectrum empirical antipseudomonal antibiotics without delay, aiming for treatment within about one hour of recognizing the condition. Sampling or waiting for a repeat CBC must not delay treatment in a high-risk patient."
+            },
+            {
+              "id": "lsn-001-p02",
+              "text": "Monotherapy options include ceftazidime, cefepime, imipenem, meropenem and piperacillin-tazobactam. Vancomycin is not routinely added; specific indications include hemodynamic instability or severe sepsis, progressive organ injury, or clinical suspicion of skin, soft-tissue or catheter infection."
+            },
+            {
+              "id": "lsn-001-p03",
+              "text": "Fever may resolve over 24–72 hours, but treatment decisions depend on stability, the infectious focus and organism, culture findings, the neutropenia trajectory and local protocols. Documented infection requires an appropriate course for that infection. In selected patients whose unexplained fever has resolved, narrowing or stopping treatment can be considered. Do not stop treatment universally after 72 hours or substitute a vague dose reduction for a precise decision about narrowing the spectrum or discontinuation."
+            }
+          ]
+        },
+        {
+          "id": "lsn-002",
+          "heading": "Antimicrobial prophylaxis",
+          "paragraphs": [
+            {
+              "id": "lsn-002-p01",
+              "text": "Select antimicrobial prophylaxis according to the type and duration of immune dysfunction. ASCO/IDSA identifies profound, prolonged neutropenia—ANC below 100/µL for more than 7 days—as one high-risk setting for antibacterial and antifungal prophylaxis; other risk factors also matter. Most patients with solid tumors do not need universal prophylaxis. Mold-active coverage may be indicated during AML induction and other high-risk settings. HSV-seropositive patients receiving leukemia induction or allogeneic transplantation are candidates for acyclovir prophylaxis. PJP prophylaxis depends on the regimen and expected risk; TMP-SMX is commonly used. Assess local resistance, drug interactions, renal and hepatic function, and C. difficile risk before prescribing."
+            }
+          ]
+        },
+        {
+          "id": "lsn-003",
+          "heading": "Neutropenic enterocolitis (typhlitis)",
+          "paragraphs": [
+            {
+              "id": "lsn-003-p01",
+              "text": "Suspect neutropenic enterocolitis in a neutropenic patient with fever, abdominal pain and tenderness, distension, and sometimes bloody diarrhea. The cecum is the most common site, but adjacent bowel may be involved. Blood cultures may grow enteric flora such as E. coli, but negative cultures do not exclude the condition."
+            },
+            {
+              "id": "lsn-003-p02",
+              "text": "Plain abdominal radiographs are nonspecific and may show thumbprinting. Contrast-enhanced abdominal CT is the preferred imaging test, demonstrating bowel-wall thickening and adjacent edematous fat stranding. Avoid colonoscopy and sigmoidoscopy because the inflamed or necrotic bowel wall carries a substantial perforation risk."
+            },
+            {
+              "id": "lsn-003-p03",
+              "text": "Initial management is conservative: broad-spectrum intravenous antibiotics, bowel rest, nasogastric decompression when needed, and nutritional support. Piperacillin-tazobactam or a carbapenem provides an appropriate spectrum; if cefepime or ceftazidime is used, add metronidazole for anaerobic coverage. Surgery is reserved for perforation, uncontrolled bleeding or progressive deterioration, rather than routine initial treatment."
+            }
+          ]
+        },
+        {
+          "id": "lsn-004",
+          "heading": "Central-line-associated bloodstream infection",
+          "paragraphs": [
+            {
+              "id": "lsn-004-p01",
+              "text": "Catheter removal is often preferred in CLABSI; tunnel or pocket infection, clinical deterioration and persistent bacteremia are important considerations. Successful salvage is less likely with S. aureus, mycobacteria or Candida, favoring early removal with appropriate therapy. For a stable patient with a permanent catheter, limited vascular access, no tunnel or pocket infection, a less invasive organism and clearing cultures, salvage with systemic treatment and, when feasible, antibiotic lock may be considered. This is individualized; identifying coagulase-negative staphylococci alone does not establish that the catheter should be retained."
+            }
+          ]
+        },
+        {
+          "id": "lsn-005",
+          "heading": "Invasive fungal disease",
+          "paragraphs": [
+            {
+              "id": "lsn-005-p01",
+              "text": "In leukemia or transplantation, persistent fever despite initial therapy—particularly with respiratory symptoms or a pulmonary nodule—requires reassessment. A nodule with a halo sign raises concern for invasive fungal disease in a high-risk patient, but does not establish the diagnosis or identify the organism. A reverse halo consists of central ground-glass opacity surrounded by a denser rim; it is not simply any opacity within a nodule and is not specific for mucormycosis."
+            },
+            {
+              "id": "lsn-005-p02",
+              "text": "Previous antifungal prophylaxis affects treatment selection. Without mold-active prophylaxis, or after fluconazole alone, mold-active treatment may be needed before diagnostic completion, guided by specialist assessment. Voriconazole is one option for suspected aspergillosis, but does not cover all fungi equally. Breakthrough disease during mold-active prophylaxis should prompt assessment of resistance, interactions, drug exposure and alternative pathogens rather than automatic reuse of the same agent."
+            }
+          ]
+        },
+        {
+          "id": "lsn-006",
+          "heading": "Skin syndromes in infection and hematologic malignancy",
+          "paragraphs": [
+            {
+              "id": "lsn-006-p01",
+              "text": "Ecthyma gangrenosum begins as an erythematous papule that rapidly becomes necrotic and ulcerated. It can result from local inoculation or hematogenous seeding. Pseudomonas aeruginosa is the most common cause, but other gram-negative organisms and fungi such as Fusarium can produce a similar lesion."
+            },
+            {
+              "id": "lsn-006-p02",
+              "text": "Sweet syndrome, or acute febrile neutrophilic dermatosis, causes fever with painful papules, nodules, plaques and sometimes bullae; biopsy shows a dense neutrophilic infiltrate. Fever is compatible with this noninfectious syndrome. Associated conditions include hematologic malignancies, especially AML. Pathergy—lesion development after minor trauma such as catheter placement—can mimic infection. In a neutropenic patient, do not label fever and skin lesions as Sweet syndrome before evaluating infection; biopsy and cultures should fit the lesion and clinical status. Choose anti-inflammatory treatment after adequate diagnostic assessment and exclusion of relevant infectious causes."
+            },
+            {
+              "id": "lsn-006-p03",
+              "text": "Hepatosplenic candidiasis, or chronic disseminated candidiasis, is suggested by persistent fever and abdominal or right-upper-quadrant pain after partial neutrophil recovery, with multiple target-like or bull’s-eye lesions in the liver and/or spleen on ultrasound or CT."
+            }
+          ]
+        },
+        {
+          "id": "lsn-007",
+          "heading": "Vaccination in patients with cancer",
+          "paragraphs": [
+            {
+              "id": "lsn-007-p01",
+              "text": "Recommended nonlive vaccines, including influenza and COVID-19 vaccines, are important in patients with cancer. Responses may be weaker after hematologic treatments, particularly B-cell depletion. A reduced response is not a reason to omit all vaccines; tailor the schedule to the vaccine and immune status."
+            },
+            {
+              "id": "lsn-007-p02",
+              "text": "Avoid live vaccines during substantial immune suppression. A history of cancer or one year elapsed since chemotherapy does not, by itself, determine current immune competence. Household members and caregivers should receive their appropriate vaccines. If a child develops a rash after a live vaccine and has close contact with an immunocompromised patient, follow vaccine-specific and treating-team precautions."
+            },
+            {
+              "id": "lsn-007-p03",
+              "text": "Review vaccination status when cancer is diagnosed. When feasible, give indicated vaccines 2–4 weeks before treatment, but do not make urgent cancer treatment contingent on completing every vaccine dose. Many nonlive vaccines can also be given during or after therapy. Timing depends on the vaccine, B-cell-depleting treatment, transplantation and immune recovery; there is no single best day within a chemotherapy cycle for all vaccines."
+            }
+          ]
+        },
+        {
+          "id": "lsn-008",
+          "heading": "Board-relevant summary",
+          "paragraphs": [
+            {
+              "id": "lsn-008-p01",
+              "text": "Febrile neutropenia requires rapid assessment and empirical antipseudomonal therapy; add vancomycin only for a defined indication. Typhlitis requires CT and supportive/antibiotic management, with surgery for complications or deterioration; negative blood cultures do not exclude it. Investigate invasive fungi in a high-risk patient with persistent fever or pulmonary nodules; a halo sign is not diagnostic. Catheter salvage depends on organism, tunnel or pocket involvement, follow-up cultures and patient stability. Vaccination and prophylaxis depend on immune dysfunction and treatment context, rather than the cancer label or one blood count."
+            }
+          ]
+        },
+        {
+          "id": "ci25-risk-outpatient",
+          "heading": "Selecting outpatient care: ANC alone is insufficient",
+          "paragraphs": [
+            {
+              "id": "ci25-risk-outpatient-p1",
+              "text": "Calculate ANC as WBC × (percentage neutrophils plus bands)/100. An ANC of 600 in a chemotherapy recipient, particularly with further decline expected, does not justify ignoring fever. Assess depth and expected duration of neutropenia, count trajectory and clinical condition together. T-cell dysfunction, B-cell depletion and neutropenia create different infection risks."
+            },
+            {
+              "id": "ci25-risk-outpatient-p2",
+              "text": "Outpatient management of febrile neutropenia is appropriate only for a stable, low-risk patient after clinical assessment and a validated tool such as MASCC, with reliable support and rapid hospital access. Inability to take oral medication, substantial comorbidity, organ dysfunction or a concerning focus argues against this route. Give the first empirical antibiotic dose within one hour of triage and observe for at least four hours before discharge. A fluoroquinolone plus amoxicillin-clavulanate is one recommended oral regimen in eligible patients; prior fluoroquinolone prophylaxis argues against automatically using that pathway. Failure to improve within 2–3 days requires reassessment and consideration of admission."
+            }
+          ]
+        },
+        {
+          "id": "ci25-pulmonary-cns",
+          "heading": "Persistent fever and focal findings: pulmonary and CNS evaluation",
+          "paragraphs": [
+            {
+              "id": "ci25-pulmonary-cns-p1",
+              "text": "In neutropenic pneumonia, choose microbiology and imaging according to the presentation. Early BAL may help with diffuse or multifocal disease. For an accessible nodule, biopsy versus a bronchoscopic approach depends on clinical stability, thrombocytopenia and local expertise. Interpret blood and sputum cultures, respiratory viral PCR and fungal markers such as galactomannan with their limitations."
+            },
+            {
+              "id": "ci25-pulmonary-cns-p2",
+              "text": "For suspected PJP, evaluate an appropriate respiratory specimen using PCR and complementary tests. A positive PCR can also reflect colonization and must be integrated with symptoms, imaging and immune status; peripheral-blood PCR is not a standard substitute for pulmonary evaluation. In prolonged neutropenia with a brain lesion, fungi, Nocardia and Toxoplasma are important possibilities. CT appearance alone cannot identify the pathogen. Further imaging and safe, targeted sampling should be planned with infectious-disease and hematology teams according to the patient’s condition."
+            },
+            {
+              "id": "ci25-pulmonary-cns-p3",
+              "text": "Persistent fever with hepatic or splenic lesions, especially during neutrophil recovery, suggests chronic disseminated candidiasis. Target-like imaging does not determine the species or susceptibility. IDSA recommends an echinocandin or lipid amphotericin B initially, followed, when susceptibility and clinical status permit, by fluconazole. Treatment generally continues until imaging lesions resolve, which can require several months; stopping prematurely risks relapse. Prior prophylaxis, stability, interactions and organ involvement influence the final selection."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "Private resident-level lesson draft with independent teaching prose and explicit references. Source checks on 1 December 2026 focused on revised claims and do not independently validate every legacy claim. The conceptual scope aligns with Harrison 22e (2025), but subscription chapter text was unavailable; no direct quotation, page reference or page-by-page concordance is claimed. Guidelines retain their actual dates and evidence types. Formal physician approval has not been recorded. Sections lacking retrievable citations are labelled as legacy text requiring review. Existing library assessments and flashcards are preserved and are not duplicated here.",
+      "sources": [
+        {
+          "id": "asco-idsa-fn-outpatient-2018",
+          "title": "ASCO/IDSA outpatient management of fever and neutropenia (2018)"
+        },
+        {
+          "id": "asco-idsa-prophylaxis-2018",
+          "title": "ASCO/IDSA antimicrobial prophylaxis in cancer-related immunosuppression (2018)"
+        },
+        {
+          "id": "asco-vaccination-2024",
+          "title": "ASCO vaccination of adults with cancer (2024); guideline clinical insights"
+        },
+        {
+          "id": "idsa-candidiasis-2016",
+          "title": "IDSA candidiasis guideline (2016): chronic disseminated candidiasis"
+        },
+        {
+          "id": "pdf-cancer-infection-2025-d0b8d64d",
+          "title": "User-supplied teaching/question-bank PDF: infections in patients with cancer"
+        }
+      ]
+    }
+  },
   "assessmentRevisions": {}
 }

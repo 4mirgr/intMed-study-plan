@@ -692,6 +692,188 @@
       ]
     }
   ],
-  "i18n": {},
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "sarc-les-pattern",
+          "heading": "From a multisystem pattern to a diagnostic hypothesis",
+          "paragraphs": [
+            {
+              "id": "sarc-p-pattern-1",
+              "text": "Dry cough or dyspnea, bilateral hilar lymphadenopathy, ankle arthritis, erythema nodosum and ocular inflammation together increase the likelihood of sarcoidosis. Investigate the multisystem pattern; no individual component establishes diagnosis. Erythema nodosum causes tender red-to-purple nodules over the anterior shins. With ankle arthritis and these lesions, a chest radiograph is appropriate to look for intrathoracic involvement."
+            },
+            {
+              "id": "sarc-p-pattern-2",
+              "text": "Parotid swelling with fever, uveitis and peripheral facial palsy suggests Heerfordt syndrome, or uveoparotid fever. Dry mouth in this setting does not necessarily mean Sjögren syndrome. Naming the syndrome does not remove the need for organ assessment or an infectious differential."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-diagnosis",
+          "heading": "Diagnosis: tissue in context and exclusion of alternatives",
+          "paragraphs": [
+            {
+              "id": "sarc-p-diagnosis-1",
+              "text": "Sarcoidosis diagnosis rests on a compatible clinical and imaging pattern, nonnecrotizing granulomatous inflammation in suitable tissue when needed, and exclusion of alternatives. Noncaseating granulomas alone do not establish it; consider TB, fungal infection, occupational exposure, medication and malignancy in context. BAL can assist infection and cellular assessment, but a negative PPD or one laboratory marker cannot replace microbiologic and clinical evaluation."
+            },
+            {
+              "id": "sarc-p-diagnosis-2",
+              "text": "No serum biomarker alone establishes sarcoidosis. Elevated ACE is neither definitive diagnosis nor an automatic indication for treatment; its supporting value varies with the clinical context and assay. A BAL CD4/CD8 ratio above 3.5 supports a compatible phenotype, but a normal ratio does not exclude sarcoidosis. Peripheral-blood cell ratios do not replace this assessment."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-biopsy",
+          "heading": "Choose the biopsy site",
+          "paragraphs": [
+            {
+              "id": "sarc-p-biopsy-1",
+              "text": "Choose the lowest-risk site likely to yield diagnostic tissue, such as a specific skin lesion, superficial node or conjunctival lesion. Shin erythema nodosum is a nonspecific reactive panniculitis and is generally not an ideal site for demonstrating sarcoid granulomas. With a highly characteristic phenotype such as Löfgren syndrome, specialists may omit biopsy with close follow-up; atypical features or a plausible alternative change that decision."
+            },
+            {
+              "id": "sarc-p-biopsy-2",
+              "text": "When mediastinal or hilar nodes require sampling, EBUS-guided sampling is generally preferred over mediastinoscopy initially, considering local yield and risk. Transbronchial biopsy may help with parenchymal infiltrates. Surgery is considered after evaluating less invasive alternatives and the diagnostic need. FDG-PET/CT can locate active, accessible tissue in selected cases but is not mandatory for all patients."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-baseline",
+          "heading": "Initial evaluation: detect clinically silent organ disease",
+          "paragraphs": [
+            {
+              "id": "sarc-p-baseline-1",
+              "text": "Complete a multisystem history and examination with chest imaging and pulmonary-function testing. ATS 2020 addresses baseline eye examination, ECG, CBC, creatinine, alkaline phosphatase and serum calcium to detect silent involvement; recommendation strength and evidence certainty differ. Measure both 25(OH)D and 1,25(OH)₂D when vitamin-D metabolism needs assessment, particularly before deciding on supplementation. Not every test is required at every visit."
+            },
+            {
+              "id": "sarc-p-baseline-2",
+              "text": "Uveitis can be asymptomatic, so baseline ophthalmic assessment and prompt evaluation of visual changes matter. Urinary calcium can be assessed with stones, hypercalcemia, nephrocalcinosis or a renal problem, but universal testing in asymptomatic patients is not established. Extensive bone imaging or routine echocardiography or Holter monitoring in every patient without relevant features does not replace targeted evaluation; each test should answer a defined clinical question."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-lung",
+          "heading": "Lungs, imaging and disproportionate dyspnea",
+          "paragraphs": [
+            {
+              "id": "sarc-p-lung-1",
+              "text": "CT may show small perilymphatic nodules along bronchovascular bundles and subpleural surfaces, interlobular septal thickening and mediastinal or hilar lymphadenopathy. Dense masses with architectural distortion can occur. CT helps define extent and guide sampling, but is not universally required in every patient."
+            },
+            {
+              "id": "sarc-p-lung-2",
+              "text": "Advanced lung disease may include fibrosis, bronchiectasis, cysts or cavities. A new cavity in an immunosuppressed patient warrants investigation for infection, including fungi and mycobacteria, rather than automatically increasing steroids. Disproportionate dyspnea, low DLCO or exertional desaturation raise concern for pulmonary hypertension. Echocardiography estimates probability, and right-heart catheterization, when indicated, establishes the diagnosis and hemodynamic type."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-cardiac",
+          "heading": "Cardiac warning signs matter despite a normal echocardiogram",
+          "paragraphs": [
+            {
+              "id": "sarc-p-cardiac-1",
+              "text": "Syncope or presyncope, palpitations, new conduction block and arrhythmia are cardiac warning signs in sarcoidosis. Normal left-ventricular function on echocardiography does not remove the need to investigate a new ECG finding. Further assessment can include Holter monitoring, signal-averaged ECG and cardiac imaging; contrast-enhanced cardiac MRI is an important preferred study for suspected myocardial involvement."
+            },
+            {
+              "id": "sarc-p-cardiac-2",
+              "text": "Syncope, conduction disease, ventricular arrhythmia or impaired ventricular function require prompt cardiology and electrophysiology assessment. Pacemaker, ICD and ablation decisions depend on rhythm, ventricular function, sudden-death risk and evidence of inflammation or scar; one imaging finding alone does not prescribe a device. Cardiac MRI and FDG-PET provide complementary information in context, while patchy disease can produce a negative myocardial biopsy. Reverse redistribution was described with older thallium or technetium scans but does not replace current risk assessment."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-eye",
+          "heading": "Eye and nerve disease: prevent irreversible damage",
+          "paragraphs": [
+            {
+              "id": "sarc-p-eye-1",
+              "text": "Uveitis is an important ocular manifestation and may be anterior, posterior or panuveitis, often bilateral. Redness, pain, photophobia or impaired vision require prompt examination; absence of symptoms does not exclude silent involvement. Chronic inflammation can cause synechiae, glaucoma, cataract and macular edema with permanent visual damage. Location and severity guide local versus systemic treatment."
+            },
+            {
+              "id": "sarc-p-eye-2",
+              "text": "Sudden visual loss from optic neuropathy is an emergency requiring urgent specialist evaluation and immunosuppressive treatment; stable chest imaging does not reduce ocular urgency. A conjunctival nodule may offer a low-risk biopsy site but must not delay treatment of immediately threatened vision. Neuropathic pain is not necessarily active granulomatous disease responsive to more immunosuppression; impaired vibration, position sense or reflexes warrants assessment of large-fiber neuropathy with nerve-conduction studies."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-calcium",
+          "heading": "Calcium, vitamin D and the kidneys",
+          "paragraphs": [
+            {
+              "id": "sarc-p-calcium-1",
+              "text": "Granuloma macrophages can express extrarenal 1α-hydroxylase and produce calcitriol outside normal regulation. Increased calcium absorption causes hypercalciuria and sometimes hypercalcemia with suppressed PTH; normal or low 25(OH)D does not exclude this mechanism. Vitamin-D supplementation or intense sunlight can worsen it. Supplement decisions should consider calcium, kidney function and, when needed, both vitamin-D metabolites."
+            },
+            {
+              "id": "sarc-p-calcium-2",
+              "text": "Kidney injury can result from hypercalcemia, hypercalciuria, stones, nephrocalcinosis or granulomatous interstitial nephritis. Sterile pyuria, mild proteinuria or a relatively bland sediment may occur, but not every creatinine rise is direct granulomatous infiltration. Severe symptomatic hypercalcemia is an emergency: assess volume and kidney function and provide individualized supportive and calcium-lowering treatment while controlling the cause. Glucocorticoids reduce granuloma-derived calcitriol but do not replace careful resuscitation or other necessary urgent measures."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-systemic",
+          "heading": "Skin, lymph nodes and less common manifestations",
+          "paragraphs": [
+            {
+              "id": "sarc-p-systemic-1",
+              "text": "Lupus pernio denotes chronic red-purple facial lesions, particularly around the nose, and is associated with a less favorable prognosis. Peripheral nodes may be discrete, mobile and painless; cervical, axillary, epitrochlear and inguinal nodes can be involved. Splenomegaly and hypodense splenic nodules may be clinically silent. A normal CBC or LDH alone does not exclude malignancy."
+            },
+            {
+              "id": "sarc-p-systemic-2",
+              "text": "Gastrointestinal and genital sarcoidosis are rare. Gastric involvement can cause pain, early satiety, nausea or weight loss; epididymal disease can present as a mass. Nonnecrotizing granulomas at these sites still require consideration of infection, Crohn disease and malignancy; negative H. pylori or normal tumor markers do not complete the differential. Integrate histology, the multisystem phenotype and targeted exclusion of alternatives."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-treatment",
+          "heading": "Who needs treatment, and for what goal?",
+          "paragraphs": [
+            {
+              "id": "sarc-p-treatment-1",
+              "text": "Treatment aims to prevent death or organ disability and improve quality of life. Elevated ACE or granulomas alone do not independently justify immunosuppression. Asymptomatic hilar lymphadenopathy without functional decline or threatened organs can be followed. Cardiac, neurologic or visual threat and important progressive lung injury may instead require treatment; base the decision on organ outcomes and symptom burden."
+            },
+            {
+              "id": "sarc-p-treatment-2",
+              "text": "Glucocorticoids are first-line when treatment is needed. A common starting range is prednisone equivalent approximately 20–40 mg/day or 0.5 mg/kg/day, followed by response-guided tapering; these figures are not a patient-specific prescription. Higher doses are not necessarily more effective in typical disease and add toxicity. CNS disease, extensive myocardial inflammation or sight-threatening eye disease requires specialist decisions and potentially more intensive treatment."
+            },
+            {
+              "id": "sarc-p-treatment-3",
+              "text": "Methotrexate is a commonly used second-line steroid-sparing drug, selected according to hepatic and kidney function, alcohol use, pregnancy plans and tolerance. Azathioprine, leflunomide and mycophenolate are alternatives. Hydroxychloroquine may help skin disease or hypercalcemia but is not recommended as pulmonary treatment. Resistant disease or inability to taper steroids may prompt infliximab or adalimumab; adalimumab has ocular evidence. Etanercept has not been effective for sarcoidosis."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-safety",
+          "heading": "Monitoring, medication safety and prognosis",
+          "paragraphs": [
+            {
+              "id": "sarc-p-safety-1",
+              "text": "Use the lowest effective glucocorticoid dose for the shortest feasible duration, monitoring bone health, weight, blood pressure, glucose and ocular complications. Dosing and tapering vary by organ, response and relapse; no fixed maintenance number suits everyone. Review more closely after initiation or dose changes and less frequently once stable; worsening symptoms, function or tests warrant earlier reassessment. Continued need for a substantial dose should prompt consideration of steroid-sparing treatment."
+            },
+            {
+              "id": "sarc-p-safety-2",
+              "text": "Methotrexate is generally accompanied by folic acid and CBC, hepatic and kidney monitoring; substantial alcohol use, liver disease and kidney impairment affect safety. Leflunomide also requires blood-count and liver monitoring, and cholestyramine can accelerate elimination in severe toxicity. Hydroxychloroquine requires retinal screening and interaction review. Screen for latent infection, including TB, before anti-TNF treatment; heart failure and active infection importantly constrain infliximab selection."
+            },
+            {
+              "id": "sarc-p-safety-3",
+              "text": "Features associated with a less favorable prognosis include lupus pernio, chronic uveitis, older age, chronic hypercalcemia, nephrocalcinosis, pulmonary hypertension, fibrotic lung disease, sinus disease, cystic bone lesions, neurosarcoidosis and cardiac involvement. Isolated hilar adenopathy does not carry the same prognostic burden as pulmonary fibrosis or cardiac disease. No single factor replaces assessment of organ-function trends."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "An independent lesson for private internal-medicine resident study. Prose and selected important references were reviewed on 1 December 2026. Its conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were unavailable; page-by-page matching or direct quotation is not claimed. External checks are bounded to the cited sections and do not certify every legacy statement or assessment key. Sources retain their actual dates and types. Draft: formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "title": "User-supplied Persian sarcoidosis question bank: 46 questions in two series"
+        },
+        {
+          "id": "sarc-ats-2020-verified",
+          "title": "Diagnosis and Detection of Sarcoidosis: Official ATS Clinical Practice Guideline (2020)"
+        },
+        {
+          "id": "sarc-ers-2021-verified",
+          "title": "ERS clinical practice guidelines on treatment of sarcoidosis (2021)"
+        }
+      ]
+    }
+  },
   "assessmentRevisions": {}
 }

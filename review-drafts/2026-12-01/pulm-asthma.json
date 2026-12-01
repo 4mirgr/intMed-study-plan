@@ -918,6 +918,325 @@
           "front": "Does total IgE below 1,000 IU/mL exclude ABPA?",
           "back": "No. ISHAM 2024 generally uses total IgE at least 500 IU/mL, interpreted with fungal sensitization and other diagnostic components. Values below 500 can occur in selected patients with strong supporting evidence; the number alone neither confirms nor excludes ABPA."
         }
+      ],
+      "lesson": [
+        {
+          "id": "lsn-001",
+          "heading": "Definition, burden and epidemiology",
+          "paragraphs": [
+            {
+              "id": "lsn-001-p01",
+              "text": "Asthma causes episodic airflow obstruction with airway hyperresponsiveness, usually accompanied by airway inflammation. Obstruction is generally reversible, although a subset develops a partly irreversible component. Inflammation is commonly eosinophilic, but other patterns or no obvious inflammatory-cell signal can occur. Episodic dyspnea, wheeze and cough may arise spontaneously or after triggers, with or without chest tightness and increased mucus. Exacerbations can result in hospitalization or death."
+            },
+            {
+              "id": "lsn-001-p02",
+              "text": "Asthma is a highly prevalent chronic disease with substantial morbidity and mortality, affecting about 262 million people worldwide. The historical estimates presented here are 7.9% prevalence in the United States versus approximately 4.3% globally, with increasing prevalence associated with rural-to-urban migration. It is more common in children than adults, 8.4% versus 7.7%; in childhood boys are affected about twice as often as girls, whereas women predominate in adulthood. In the United States, asthma accounted for 1.8 million emergency visits and 189,000 admissions in 2016, with an estimated annual economic cost of about $82 billion in 2013. Prevalence and morbidity are higher among Black Americans and highest in Puerto Rican populations. Mortality rose during the 1960s in association with excessive inhaled beta2-agonist use; subsequent improvement has been attributed to greater ICS use, although further decline has stalled since 2006."
+            }
+          ]
+        },
+        {
+          "id": "lsn-002",
+          "heading": "Pathophysiology: acute and chronic airway obstruction",
+          "paragraphs": [
+            {
+              "id": "lsn-002-p01",
+              "text": "Several pathobiologic processes can cause asthma obstruction alone or together, changing over time and with external exposures. Airway hyperresponsiveness is excessive acute narrowing in response to inhaled stimuli that produce little or no response in healthy airways. Part arises directly from smooth muscle, demonstrated by direct agents such as histamine or methacholine. Much apparent hyperresponsiveness can also be indirect, through inflammatory-cell release of bronchoconstrictors and mediators of edema and mucus, and/or sensory-nerve activation. Airway-wall thickness correlates with disease duration and severity and can magnify narrowing. Reducing this hyperresponsiveness is a major treatment objective."
+            },
+            {
+              "id": "lsn-002-p02",
+              "text": "Chronic airway inflammation is often eosinophilic; neutrophilic inflammation can predominate or coexist, particularly in more severe asthma, and mixed inflammation is associated with a more severe phenotype. Mast cells are also increased. Airway smooth muscle contributes through stimulus hyperresponsiveness, hypertrophy/hyperplasia that thickens the wall, and chemokine/cytokine production that promotes inflammation and inflammatory-cell survival, particularly mast cells. Remodeling also includes subepithelial collagen deposition with stiffness and impaired relaxation; epithelial disruption with separation of columnar cells and inflammatory cytokine production; angiogenesis; submucosal edema; goblet-cell metaplasia and mucus hypersecretion that can form obstructing plugs; and neuronal proliferation that may contribute to acute bronchospasm and chronic tone."
+            }
+          ]
+        },
+        {
+          "id": "lsn-003",
+          "heading": "Type 2 and non-Type 2 inflammation and mediators",
+          "paragraphs": [
+            {
+              "id": "lsn-003-p01",
+              "text": "Type 2 immunity involves CD4+ Th2 cells producing IL-4, IL-5 and IL-13 in mucosal barrier defense. IL-4 induces B-cell switching to IgE; IgE bound to mast cells and basophils permits allergen-triggered mediator release causing bronchospasm and edema. IL-5 supports eosinophil formation, recruitment and survival. IL-13 promotes hyperresponsiveness, mucus hypersecretion and goblet-cell metaplasia. Allergen exposure can initiate this pathway in sensitized individuals, but nonallergic irritants, pollutants, oxidants, fungi or viruses can release epithelial alarmins that activate type 2 innate lymphoid cells. ILC2 cells produce IL-5 and IL-13, explaining eosinophilia after nonallergic triggers."
+            },
+            {
+              "id": "lsn-003-p02",
+              "text": "Although Type 2 inflammation is common, non-Type 2 processes also occur. Neutrophilic inflammation is more frequent in severe disease resistant to standard anti-inflammatory treatment, sometimes associated with chronic infection such as Mycoplasma and response to macrolides, and is common in reactive airways dysfunction syndrome. A subgroup has paucigranulocytic asthma without clear inflammatory-cell infiltration; its mechanisms remain incompletely understood."
+            },
+            {
+              "id": "lsn-003-p03",
+              "text": "Relevant mediators include IL-4/5/13 in Type 2 inflammation; upstream TSLP, IL-25 and IL-33; IL-9; and IL-6, IL-17, TNF-alpha, IL-1beta and IL-8 in non-Type 2 pathways. Arachidonic-acid mediators include cysteinyl leukotrienes C4/D4/E4 from eosinophils and mast cells, which strongly constrict smooth muscle; noncysteinyl LTB4 from neutrophils, a potent neutrophil chemoattractant; and mast-cell prostaglandin D2. Nitric oxide increases with IL-13 and can be measured in exhaled air. Reactive oxygen species and chemokines also contribute: eotaxin recruits eosinophils, TARC/MDC recruit Th2 cells, and RANTES has multiple proinflammatory actions."
+            }
+          ]
+        },
+        {
+          "id": "lsn-004",
+          "heading": "Genetic risks, exposures and triggers",
+          "paragraphs": [
+            {
+              "id": "lsn-004-p01",
+              "text": "Asthma has strong genetic susceptibility; family and twin studies estimate heritability at 25–80%, complicated by epigenetic effects of environmental exposures. Recurrently associated loci include ORMDL3/GSDMB at 17q21, ADAM33, DPP-10, TSLP, IL-12, IL-33, ST2, HLA-DQB1/2, TLR1, IL-13 and IL6R. Associations differ by ancestry, such as PYHIN1 in African ancestry, and known polymorphisms account for only about 7.2% of risk. Atopy—a genetic tendency to make allergen-specific IgE—explains an important part of susceptibility. NHANES III linked about half of asthma at ages 6–59 to atopy; high-risk allergens include house-dust mites, indoor molds, cockroaches and pets."
+            },
+            {
+              "id": "lsn-004-p02",
+              "text": "Risk factors and exposures include allergen exposure in atopy; occupational asthma, estimated at 10–25% of adult asthma and common in nursing and cleaning; and air pollution from major roads, nitrogen dioxide, carbon monoxide, open fuels and indoor gas appliances. Occupational disease can be immunologic with a latency period, or irritant-induced RADS after a single high-concentration exposure without true sensitization, in which return to the same environment may be possible. Other associations include childhood rhinovirus/RSV, Mycoplasma in Taiwanese adults, smoking, obesity, low vitamin D and maternal sugar intake. Maternal/passive smoke approximately doubles childhood risk, while active smoking can increase adolescent/young-adult risk up to fourfold. Allergic airway mycosis is another setting: ABPA generally requires fungal sensitization, total IgE at least 500 IU/mL and additional diagnostic components; prednisolone or itraconazole monotherapy are initial options for acute disease needing treatment, rather than a mandatory combination for everyone. Very intense exercise in elite athletes can cause exercise-induced airway narrowing without classic risk factors and may require exercise challenge. These exposures correspond to the legacy risk-factor grouping labelled Table 298-1."
+            },
+            {
+              "id": "lsn-004-p03",
+              "text": "Airway-narrowing triggers include allergens causing immediate bronchoconstriction and a late response at 2–24 hours; irritants; viral infection with increased responsiveness for 4–6 weeks; exercise or cold dry air; pollution; and drugs, including beta-blockers even in eye drops, aspirin/NSAIDs in AERD, and ACE inhibitors associated with cough. Occupational exposure, hormonal changes and pregnancy also matter. Comorbidities that complicate control include chronic rhinosinusitis with or without polyps, obesity, GERD, inducible laryngeal obstruction, COPD, anxiety/depression and sleep apnea. Major mimics include heart failure, COPD, alpha1-antitrypsin deficiency, tumor/foreign-body obstruction, inducible laryngeal obstruction, obliterative bronchiolitis, bronchiectasis and tracheobronchomalacia. The legacy trigger and comorbidity groupings carry labels Table 298-2 and Table 298-3, respectively."
+            }
+          ]
+        },
+        {
+          "id": "lsn-005",
+          "heading": "Diagnosis and assessment",
+          "paragraphs": [
+            {
+              "id": "lsn-005-p01",
+              "text": "A compatible history includes recurrent wheeze, dyspnea, chest tightness or cough linked to triggers. A low-dose ICS trial can help in milder presentations, but objective spirometric evidence or documented hyperresponsiveness is important because more than one-third of clinically labelled patients may not meet objective criteria. Further assessment identifies aggravating factors and targetable mechanisms, including relevant allergen avoidance. Patients requiring regular medium-dose ICS/LABA merit a more formal review of comorbidities and mimics, corresponding to the legacy Table 298-3 grouping."
+            },
+            {
+              "id": "lsn-005-p02",
+              "text": "Asthma spirometry may show reduced FEV1 and FEV1/FVC below the lower limit of normal with a concave flow-volume loop, but can be normal between attacks or after treatment. In adults, GINA 2025 uses an FEV1 or FVC increase of at least 12% and at least 200 mL from the pre-bronchodilator value as evidence of variability. A different lung-function interpretation standard uses change greater than 10% of the predicted value; its denominator differs and it must not be conflated with the GINA diagnostic criterion. Average daily PEF variability greater than 10% over two weeks supports variability in adults, with technique and recording quality important. Lung volumes and DLCO are often normal in uncomplicated asthma, while severe obstruction can produce air trapping and increased volumes. Oscillometry can complement airway-mechanics assessment but does not replace valid diagnostic confirmation."
+            },
+            {
+              "id": "lsn-005-p03",
+              "text": "When pulmonary-function results are inconclusive, methacholine or mannitol challenge may help. Methacholine PD20 is the dose causing a 20% FEV1 fall; the legacy teaching describes a cumulative PD20 at or below 400 micrograms as hyperresponsive, with protocol-dependent interpretation. Exercise or cold-dry-air challenge with an FEV1 fall of at least 10% is considered positive, and specific occupational/environmental allergen challenge is performed in specialist centers. Adjunctive tests include blood eosinophils, often at least 300/µL without oral or high-dose inhaled steroids, linked to severity and Type 2-targeted response; marked eosinophilia warrants evaluation for EGPA or primary eosinophilic disorders. Total IgE and skin testing/RAST inform allergic phenotype and anti-IgE eligibility; values above 1,000 IU/mL raise concern for ABPA rather than establishing it. FeNO reflects IL-13-related Type 2 inflammation: historical ranges above 35–40 ppb untreated and 20–25 ppb on medium/high ICS suggest Type 2 activity, with adherence and ongoing inflammation both relevant. In poorly responsive disease, chest CT can assess bronchiectasis or structural abnormalities and induced sputum can characterize inflammatory phenotype. Persistent irreversible obstruction can warrant alpha1-antitrypsin assessment."
+            }
+          ]
+        },
+        {
+          "id": "lsn-006",
+          "heading": "Trigger reduction, immunotherapy and vaccination",
+          "paragraphs": [
+            {
+              "id": "lsn-006-p01",
+              "text": "Comprehensive management includes reducing relevant exposures. Removing the causative occupational exposure may improve or resolve symptoms. Reduce secondhand smoke and cannabis-combustion exposure; consider removing a symptom-associated pet, controlling pests with proven IgE sensitization, and mattress/pillow covers when sensitization and symptoms coexist, although dust/mold-control evidence varies. Allergen immunotherapy improves allergic rhinitis; evidence for isolated asthma varies and anaphylaxis risk requires careful selection, generally controlled mild-to-moderate disease. Evidence and eligibility for sublingual approaches require specific assessment. Respiratory infection is an important trigger: annual influenza and appropriate pneumococcal vaccination are emphasized, with COVID-19 and RSV vaccination according to applicable recommendations."
+            }
+          ]
+        },
+        {
+          "id": "lsn-007",
+          "heading": "Bronchodilators: beta2-agonists, anticholinergics and theophylline",
+          "paragraphs": [
+            {
+              "id": "lsn-007-p01",
+              "text": "Bronchodilators relax airway smooth muscle and include beta2-agonists, anticholinergics and theophylline. Beta2 receptors are G-protein-coupled receptors activating adenylate cyclase and cAMP; inhaled drugs provide rapid relief or prevent exercise bronchospasm. Regular exposure can cause tolerance to bronchoprotection and possibly increased responsiveness, more often with position-16 beta2-receptor polymorphisms. Frequent SABA alone without ICS signals poor control and independently correlates with mortality. Albuterol/salbutamol begins acting in 3–5 minutes and lasts 4–6 hours. Salmeterol and formoterol last about 12 hours, but formoterol has SABA-like rapid onset and can be used before exercise. Unlike COPD, asthma must never be treated with LABA monotherapy without ICS. Ultra-long-acting agents such as indacaterol, olodaterol and vilanterol last 24 hours and require an appropriate ICS-containing regimen in asthma. High doses can cause tremor, tachycardia, palpitations, hypertension, hypokalemia and nonhypoxic Type B lactic acidosis through increased glycogenolysis, glycolysis and lipolysis. Historical mortality increases in Australia/New Zealand were associated with potent beta2-agonists."
+            },
+            {
+              "id": "lsn-007-p02",
+              "text": "Anticholinergics oppose cholinergic-nerve-mediated smooth-muscle contraction; inhaled agents are designed for low systemic absorption. Short-acting drugs can add acute bronchodilation but act more slowly and less strongly than beta2-agonists; long-acting agents are termed LAMAs. Adverse effects include dry mouth and, particularly at high exposure or in older adults, acute glaucoma and urinary retention. Theophylline raises cAMP through phosphodiesterase inhibition but is now rarely used because of its narrow therapeutic window, many interactions and weaker bronchodilation."
+            }
+          ]
+        },
+        {
+          "id": "lsn-008",
+          "heading": "Corticosteroids and other controller therapies",
+          "paragraphs": [
+            {
+              "id": "lsn-008-p01",
+              "text": "Corticosteroids regulate transcription, suppressing eosinophil survival/recruitment/proliferation, inflammatory cytokines and NF-kappaB activity. ICS is the foundation of persistent-asthma treatment, reducing hyperresponsiveness, improving lung function and preventing exacerbations and death with less systemic toxicity. Maintenance treatment is often twice daily, with adjustment of ICS dose or addition of LABA according to severity; adherence is often poor, with historical refill rates as low as 25% annually. GINA’s anti-inflammatory-reliever approach uses ICS-formoterol instead of albuterol alone across treatment levels, including Step 1, because formoterol has rapid onset suitable for as-needed use. NAEPP supports ICS-formoterol maintenance-and-reliever treatment at Steps 3 and 4. OCS is reserved for selected uncontrolled disease despite optimized treatment, or acute exacerbations; adults generally receive prednisolone 40–50 mg daily for 5–7 days, and courses shorter than 2 weeks usually require no taper. Oral therapy is appropriate when swallowing and absorption are adequate; admission alone does not make IV treatment superior. Injectable treatment is selected for specific circumstances or inability to take oral therapy. Chronic systemic adverse effects include diabetes, osteoporosis, cataract/glaucoma, bruising, central obesity, hypertension, ulcers, depression and cardiovascular risk. Assess bone health and infection risk; PJP prophylaxis depends on dose, duration, concurrent treatments and individual risk rather than one dose alone. High-dose ICS can still increase bruising, osteoporosis and ocular effects; local thrush is reduced by a spacer and mouth rinsing, while dysphonia can reflect vocal-muscle effects. Growth suppression can occur in children."
+            },
+            {
+              "id": "lsn-008-p02",
+              "text": "Leukotriene modifiers include CysLT1 antagonists such as montelukast and 5-lipoxygenase inhibition with zileuton. LTRAs are less effective than daily ICS, especially for exacerbation prevention; concern about childhood growth alone does not justify routinely preferring montelukast to ICS. Discuss serious neuropsychiatric risks before montelukast and match dose/formulation to age. Zileuton can raise liver enzymes and inhibits CYP1A2. These drugs may help AERD and selected exercise-induced symptoms or associated rhinitis, with add-on benefit reassessed when used alongside ICS/LABA. Cromolyn sodium is an older mast-cell stabilizer whose limited availability and role do not establish superiority over standard ICS-containing therapy."
+            }
+          ]
+        },
+        {
+          "id": "lsn-009",
+          "heading": "Targeted biologics in severe asthma",
+          "paragraphs": [
+            {
+              "id": "lsn-009-p01",
+              "text": "Omalizumab binds the Fc region of free IgE, limiting Fc-epsilon-RI binding and mast-cell/basophil activation and down-regulating receptor expression. For eligible severe allergic asthma, first optimize ICS/LABA and assess clinically relevant sensitization and pretreatment IgE. Subcutaneous dosing is usually every 2–4 weeks according to weight, IgE, age, indication and the locally approved table; a universal maximum of 300 mg every two weeks is inappropriate. The initial response trial generally lasts at least four months and assesses exacerbations, control and OCS needs. Higher FeNO or eosinophils predict greater benefit in some datasets, but no single threshold replaces eligibility criteria. Other selected indications include chronic spontaneous urticaria and nasal polyps. Anaphylaxis is uncommon, reported at about 0.2%."
+            },
+            {
+              "id": "lsn-009-p02",
+              "text": "IL-5-pathway treatments include mepolizumab and reslizumab against IL-5 and benralizumab against its receptor. They can rapidly reduce circulating eosinophils, within a day. Common selection patterns include medium/high-dose ICS/LABA, at least two OCS-treated exacerbations annually and eosinophils around 300/µL or higher, allowing for suppression by maintenance OCS; exacerbations may fall by about half or more. Mepolizumab also has a nasal-polyp indication. Dupilumab blocks IL-4R-alpha shared by IL-4/IL-13 signaling and can benefit patients with FeNO around 20–25 ppb even without blood eosinophilia. Trials show exacerbation reductions of at least 50%, possible greater FEV1 effects than anti-IL-5, and OCS-sparing benefit even without high biomarkers; FeNO/IgE decline, while blood eosinophils can transiently rise. Selected indications also include atopic dermatitis, nasal polyps, eosinophilic esophagitis and exacerbation-prone eosinophilic COPD. Tezepelumab targets upstream TSLP, lowering FeNO, eosinophils and IgE, with some efficacy even without high FeNO/eosinophils; reported exacerbation reductions are 50–70%, while the legacy evidence did not establish benefit for atopic eczema or OCS dose reduction. Bronchial thermoplasty ablates smooth muscle over three bronchoscopies and has been proposed for highly selected severe asthma, with significant morbidity and limited evidence; historical teaching notes restricted use outside trials and device-production changes. Macrolides help a selected subgroup poorly responsive to other treatment. Controlled trials of acupuncture/yoga have not shown clear specific asthma efficacy beyond substantial placebo effects. Developing approaches include IL-33, OX-40 and mucin-production pathways."
+            }
+          ]
+        },
+        {
+          "id": "lsn-010",
+          "heading": "Stepwise treatment and acute exacerbations",
+          "paragraphs": [
+            {
+              "id": "lsn-010-p01",
+              "text": "GINA and NAEPP use stepwise treatment after correcting exposures, comorbidities, adherence and inhaler technique; poor technique or adherence may account for up to half of poor control. Control assessment includes daytime symptoms at most twice weekly, night waking, reliever use except before exercise, exacerbations, lung function, activity, satisfaction and treatment toxicity. The legacy teaching framework lists night waking at most twice monthly and at most one annual exacerbation, while current control and risk must be assessed separately. Escalation generally adds LABA to ICS rather than simply increasing ICS indefinitely. In milder asthma, as-needed anti-inflammatory reliever treatment can be sufficient when symptoms trigger use: ICS-formoterol has been studied without maintenance therapy in mild disease and as the reliever added to maintenance doses in more severe disease. GINA therefore uses ICS-formoterol as a reliever across steps, including Step 1; ICS/SABA is another anti-inflammatory alternative to albuterol alone. NAEPP recommends ICS-formoterol maintenance-and-reliever treatment at Steps 3 and 4 and concomitant ICS with SABA at Step 2. LTRA can be an alternative in selected Step-2 settings but is less attractive given montelukast’s neuropsychiatric warning. LTRA and LAMA can be add-ons at Steps 4/5, while cost and phenotype generally reserve biologics for Step 5 or beyond. Legacy table labels are 298-2/298-3 for triggers/comorbidities, 298-4 for control and 298-5 for stepwise treatment."
+            },
+            {
+              "id": "lsn-010-p02",
+              "text": "During an exacerbation, rapidly assess symptoms, consciousness, oxygenation and PEF/FEV1 while starting repeated inhaled bronchodilator treatment. Add oxygen for hypoxemia and ipratropium for severe attacks. Give systemic corticosteroids early for moderate/severe disease or inadequate initial response; do not wait 1–2 hours before starting. Oral administration is suitable when swallowing and absorption are adequate; IV therapy is not inherently superior and is chosen for inability to take oral treatment or another clinical indication. Reassess clinical response and lung function; PEF alone cannot decide admission or discharge. Magnesium has a role in selected severe attacks, while antibiotics require evidence of infection. Normal or high PaCO2 despite continuing distress, especially with fatigue, altered consciousness or hypoxemia, warns of respiratory failure and needs immediate airway/ICU assessment. Sedating agitation does not treat the attack. NIV and heliox are not routine substitutes for necessary intubation; selected use requires experienced supervision. Mechanical ventilation must account for air trapping and high pressures. Permissive hypercapnia is an ICU decision, not an instruction to administer bicarbonate routinely. Previous ICU admission/intubation and other risk factors in the legacy Table 298-6 grouping increase mortality risk."
+            }
+          ]
+        },
+        {
+          "id": "lsn-011",
+          "heading": "Special settings: exercise, pregnancy, AERD, severe asthma, older adults and COPD overlap",
+          "paragraphs": [
+            {
+              "id": "lsn-011-p01",
+              "text": "Exercise limitation often reflects poor underlying asthma control and should prompt the same stepwise assessment. Gradual warm-up and a mask in cold air may improve exercise tolerance. Pre-exercise SABA raises the ventilatory threshold for bronchospasm; LABA lasts longer but must not be used alone. LTRA can provide ongoing protection for regular exercise without LABA-type tachyphylaxis. Keep an appropriate rapid reliever—SABA or ICS-formoterol—available. In elite athletes, epithelial injury may contribute to exercise-induced airway narrowing; conditioning inspired air and ipratropium have also been reported useful."
+            },
+            {
+              "id": "lsn-011-p02",
+              "text": "Asthma may improve, worsen or remain unchanged during pregnancy, but treatment goals remain the same. Poor control, particularly exacerbations, is associated with adverse fetal outcomes, so standard effective medication should not be stopped because of disproportionate concern. Avoid triggers, especially tobacco, which also affects childhood asthma risk. Albuterol, beclomethasone, budesonide and fluticasone have extensive reassuring experience; formoterol and salmeterol data are reassuring. Animal data for montelukast, zafirlukast, omalizumab and ipratropium did not show toxicity, while human biologic data remain limited and antibodies cross the placenta. Chronic OCS exposure has been associated with neonatal adrenal suppression, preeclampsia, low birth weight and a small cleft-palate signal, but uncontrolled asthma presents greater maternal/fetal risk. Do not start allergen immunotherapy during pregnancy; continued established treatment requires specialist review and must not be automatically continued or escalated during an exacerbation or unstable asthma. Avoid PGF2-alpha because of bronchospasm risk."
+            },
+            {
+              "id": "lsn-011-p03",
+              "text": "AERD occurs in roughly 5–10% of adult-onset asthma patients with difficult control, eosinophilia, sinusitis, nasal polyps and severe reactions to cyclooxygenase inhibitors, especially aspirin. Excess leukotriene production follows COX-1 inhibition, possibly through loss of PGE2 effects. Avoid aspirin and other COX-1-inhibiting NSAIDs; selective COX-2 agents and acetaminophen are often tolerated. Leukotriene modifiers can help. Aspirin desensitization can be considered when chronic aspirin/NSAID treatment is needed; dupilumab and IL-5-pathway biologics, some also approved for nasal polyps, increasingly provide alternatives. Selection between these strategies remains individualized."
+            },
+            {
+              "id": "lsn-011-p04",
+              "text": "Severe asthma accounts for about 5–10% of asthma but up to half of care costs. It remains uncontrolled on, or requires, Step-5 treatment after evaluation of mimics, comorbidities, education and exposure reduction. More than half of difficult cases may have adherence/inhaler problems that require active assessment; persistent blood or sputum eosinophilia is also common. Frequent exacerbations increase the likelihood of benefit from Type 2-targeted biologics. Tezepelumab can work without high biomarkers, while management of non-Type 2, neutrophilic or paucigranulocytic disease remains less certain; selected patients benefit from macrolides."
+            },
+            {
+              "id": "lsn-011-p05",
+              "text": "Asthma mortality above age 65 has been reported at about five times that of younger groups even after adjustment for comorbidity. About half of late-onset older patients are current/former smokers, and roughly one-quarter of adult-onset disease is attributed to occupational exposure. Eosinophilic patterns may accompany more severe disease. Beta2-agonist intolerance, such as arrhythmia or tremor, can require treatment adjustment, and coexisting COPD should be assessed. Asthma-COPD overlap describes coexistence rather than one distinct syndrome. Smoking can blunt ICS response; dupilumab is effective and approved in selected exacerbation-prone eosinophilic COPD, and earlier anticholinergic treatment can be considered when both diseases coexist."
+            }
+          ]
+        },
+        {
+          "id": "asth-src-lsn-assessment",
+          "heading": "From clinical suspicion to the right assessment tool",
+          "paragraphs": [
+            {
+              "id": "asth-src-lsn-assessment-p01",
+              "text": "Normal examination, radiographs and spirometry between attacks do not exclude asthma. Diagnosis requires variable respiratory symptoms and evidence of variable expiratory airflow; repeat spirometry during symptoms, PEF recording or bronchial challenge may help when suspicion persists. Methacholine PD20 is the dose causing a 20% FEV1 fall; interpretation depends on laboratory method and protocol rather than one universal dose. Mannitol and other challenges have specialist roles. Established asthma does not require routine repeat challenge in every patient."
+            },
+            {
+              "id": "asth-src-lsn-assessment-p02",
+              "text": "Once asthma is established, assessment can shift from reconfirming the label to identifying targetable inflammation. Absolute blood eosinophils, total IgE and sensitization testing provide complementary information. Oral steroids or high-dose ICS can suppress eosinophils; interpret a low value with treatment and prior results. Marked eosinophilia should prompt consideration of EGPA or a primary eosinophilic disorder."
+            },
+            {
+              "id": "asth-src-lsn-assessment-p03",
+              "text": "FeNO reflects Type 2 inflammation, particularly IL-13 activity, and falls with ICS. Persistent elevation on ICS warrants checking technique and adherence, but does not prove nonadherence. In severe asthma on treatment, FeNO around 20 ppb or higher can indicate residual Type 2 inflammation; this is not interchangeable with initial diagnostic or biologic-eligibility thresholds. Age, atopy, smoking, infection and steroid timing affect interpretation."
+            },
+            {
+              "id": "asth-src-lsn-assessment-p04",
+              "text": "Bronchodilator and anti-inflammatory responses assess variability of obstruction; FeNO and eosinophils describe inflammatory phenotype. Do not equate percentage FEV1 change from baseline with change expressed against predicted FEV1. A normal chest radiograph does not exclude asthma. Low DLCO is not expected in uncomplicated asthma and should prompt evaluation for emphysema, fibrosis, pulmonary vascular disease or anemia."
+            }
+          ]
+        },
+        {
+          "id": "asth-src-lsn-control",
+          "heading": "Stepwise decisions: control, baseline therapy and add-ons",
+          "paragraphs": [
+            {
+              "id": "asth-src-lsn-control-p01",
+              "text": "Assess the preceding four weeks for daytime symptoms, night waking, reliever needs and activity limitation; assess future exacerbation risk separately. SABA for symptoms on more than two days weekly suggests inadequate control, but that count should not be applied unchanged to ICS-formoterol use. Before stepping up, review diagnosis, technique, adherence, exposures and comorbidities. Normal spirometry or improvement from the previous month alone does not prove adequate control."
+            },
+            {
+              "id": "asth-src-lsn-control-p02",
+              "text": "ICS is foundational. A symptomatic patient on SABA alone, or LABA without ICS, lacks appropriate anti-inflammatory treatment; high IgE or eosinophils does not justify bypassing it for a biologic. If low-dose ICS is insufficient, ICS/LABA and, where appropriate, ICS-formoterol maintenance-and-reliever treatment are options. MART means the same ICS-formoterol inhaler used regularly and as needed, not LABA monotherapy."
+            },
+            {
+              "id": "asth-src-lsn-control-p03",
+              "text": "If symptoms persist despite high-dose ICS/LABA and correction of modifiable factors, a LAMA such as tiotropium is an add-on option. Establish the actual ICS dose; merely listing ICS/LABA does not prove Step-5 therapy. Limited bronchodilator response does not itself establish COPD, because chronic asthma can produce persistent obstruction. Evaluate the clinical and exposure context for coexistence."
+            },
+            {
+              "id": "asth-src-lsn-control-p04",
+              "text": "Treat relevant comorbidities. Symptomatic GERD warrants care, but empirical acid suppression solely for asthma generally does not help without reflux symptoms. After good control persists for 2–3 months, consider gradual step-down after risk assessment, baseline documentation and a follow-up plan. Do not completely stop ICS in adults/adolescents. Choose timing cautiously during pregnancy, respiratory infection or before travel; use a stable trajectory rather than one FEV1 result."
+            }
+          ]
+        },
+        {
+          "id": "asth-src-lsn-abpa",
+          "heading": "Brown sputum, eosinophilia or multisystem involvement",
+          "paragraphs": [
+            {
+              "id": "asth-src-lsn-abpa-p01",
+              "text": "Consider ABPA in asthma with poor control, brown mucus plugs or sputum, eosinophilia, hemoptysis or central bronchiectasis. Aspergillus fumigatus is common, with allergic/Type 2 airway inflammation. Fleeting opacities and mucus impaction can occur; normal radiographs or absent bronchiectasis do not exclude disease. Central bronchiectasis is classic but not mandatory."
+            },
+            {
+              "id": "asth-src-lsn-abpa-p02",
+              "text": "ISHAM 2024 evaluates ABPA in a predisposing setting or compatible clinical-radiologic presentation with fungal sensitization and usually total IgE at least 500 IU/mL. A. fumigatus-specific IgE at least 0.35 kUA/L is the preferred sensitization test. Beyond these essentials, usually two of specific IgG positivity, eosinophils at least 500/µL and compatible imaging are required. High-attenuation mucus is highly specific, with exceptions requiring expert interpretation. Total IgE below 1,000 does not exclude ABPA; selected patients below 500 may still have strong supporting evidence."
+            },
+            {
+              "id": "asth-src-lsn-abpa-p03",
+              "text": "For acute ABPA requiring treatment, oral prednisolone or itraconazole monotherapy are initial choices; combination treatment is more relevant to recurrent exacerbations. An asymptomatic patient does not automatically need immediate systemic therapy and should be assessed for activity and progression risk. Azoles have interactions and monitoring requirements. Voriconazole is not a routine first choice but has selected roles; biologics are mainly considered in treatment-dependent or refractory disease. Antifungal therapy is distinct from antibacterial treatment, and montelukast is not ABPA-specific therapy."
+            },
+            {
+              "id": "asth-src-lsn-abpa-p04",
+              "text": "Asthma and sinusitis with neuropathy, pulmonary infiltrates or cardiac disease should raise EGPA. Do not attribute reduced EF or a focal neurologic deficit solely to uncontrolled asthma. Organ-threatening cardiac, renal or GI disease needs urgent specialist induction with glucocorticoids and an agent such as cyclophosphamide or rituximab, rather than asthma therapy alone. In pulmonary eosinophilic disease, chronic eosinophilic pneumonia is often associated with asthma, whereas acute eosinophilic pneumonia can occur after new smoking exposure in a young person without previous asthma."
+            }
+          ]
+        },
+        {
+          "id": "asth-src-lsn-severe",
+          "heading": "Severe asthma: from treatment review to a targetable phenotype",
+          "paragraphs": [
+            {
+              "id": "asth-src-lsn-severe-p01",
+              "text": "Severe asthma is a subset of difficult-to-treat asthma remaining uncontrolled despite a correct diagnosis, good technique/adherence, management of comorbidities and high-dose ICS/LABA, or worsening when that treatment is reduced. Select biologics by phenotype and eligibility: omalizumab for eligible allergic disease; anti-IL-5/IL-5R agents for eosinophilic disease; other options according to Type 2 inflammation and OCS dependence. Low IgE or absent atopy does not exclude nonallergic eosinophilic asthma. Pretreatment IgE and weight determine the applicable omalizumab dosing range."
+            },
+            {
+              "id": "asth-src-lsn-severe-p02",
+              "text": "When clear Type 2 biomarkers are absent, first reassess steroid suppression and mimics. LAMA or azithromycin can be considered in selected adults after assessment of QTc, mycobacterial infection and resistance; a macrolide is not automatic for every severe case. Investigational IL-6 or IL-33 treatments are not equivalent to established care. Allergen immunotherapy in uncontrolled asthma carries a severe-reaction risk and requires appropriate specialist selection."
+            },
+            {
+              "id": "asth-src-lsn-severe-p03",
+              "text": "Tezepelumab blocks TSLP and may help eligible severe asthma, including some patients without clearly elevated Type 2 biomarkers. Reassess exacerbations, control and OCS needs; benefit after failure of another biologic is not guaranteed. Bronchial thermoplasty is not routine for all severe asthma. GINA considers selected use with registry enrollment and emphasizes limited efficacy and long-term safety evidence."
+            }
+          ]
+        },
+        {
+          "id": "asth-src-lsn-special",
+          "heading": "Pregnancy, AERD and exercise",
+          "paragraphs": [
+            {
+              "id": "asth-src-lsn-special-p01",
+              "text": "Poor control and exacerbations during pregnancy increase preterm-birth, low-birth-weight and perinatal risks. Continue ICS-containing treatment and review control every 4–6 weeks. ICS and beta2-agonists have not been associated with an established increase in fetal abnormalities. LABA without ICS remains inappropriate. Decisions about continuing a biologic or changing therapy should balance loss-of-control risk and drug-specific evidence through specialist shared decision-making."
+            },
+            {
+              "id": "asth-src-lsn-special-p02",
+              "text": "Actively treat exacerbations during pregnancy to prevent maternal and fetal hypoxemia. Concern about medication must not delay indicated bronchodilators, oxygen or systemic steroids. Limit maintenance OCS to the lowest need, but a severe attack may require a course. Review bronchospastic obstetric drugs such as PGF2-alpha with the relevant team. Pregnancy and lactation safety are different questions; evaluate the specific medication separately for breastfeeding."
+            },
+            {
+              "id": "asth-src-lsn-special-p03",
+              "text": "AERD combines asthma, chronic rhinosinusitis, nasal polyps and respiratory reactions to COX-1 inhibition. Avoid the trigger drug and optimize airway and nasal disease. Leukotriene modifiers or a biologic may be considered by phenotype and comorbidity. Chronic aspirin needs can justify desensitization only in a specialist center with a continuing-treatment plan. AERD alone is not a universal contraindication to omalizumab."
+            },
+            {
+              "id": "asth-src-lsn-special-p04",
+              "text": "With exercise symptoms, assess overall asthma control first. Regular ICS reduces airway inflammation and exercise-induced narrowing; patients using as-needed ICS-formoterol can also use it before exercise. SABA has a pre-exercise role within a suitable plan, but frequent need should trigger control reassessment. LABA alone is unsafe in asthma. Gradual warm-up and less exposure to cold dry air help. Atopy is a predisposition, whereas exercise, stress and cold air can trigger symptoms."
+            }
+          ]
+        },
+        {
+          "id": "asth-src-lsn-acute",
+          "heading": "Acute exacerbations: reassessment and avoiding misleading decisions",
+          "paragraphs": [
+            {
+              "id": "asth-src-lsn-acute-p01",
+              "text": "During an exacerbation, assess distress, consciousness, oxygenation and PEF/FEV1 while starting treatment. Repeated inhaled SABA, controlled oxygen for hypoxemia, and ipratropium with early systemic steroids for severe attacks are required. Adults commonly receive prednisolone 40–50 mg daily for 5–7 days. Inadequate response may require IV magnesium sulfate and higher-level care. Antibiotics and sedatives are not routine. Epinephrine is not routine asthma-only treatment; anaphylaxis is a different indication."
+            },
+            {
+              "id": "asth-src-lsn-acute-p02",
+              "text": "Tachypneic asthma usually produces low PaCO2; a normalizing or rising value during persistent distress may indicate ventilatory fatigue. Altered consciousness, a silent chest, refractory hypoxemia or acidosis require immediate airway and ICU assessment. One PaCO2 number is not an automatic intubation instruction; trajectory and clinical condition decide. Previous ICU admission or intubation increases future risk even with normal interval function. Sudden symptoms after food or medication also require consideration of anaphylaxis; wheeze must not restrict the diagnosis to asthma."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "Private resident-level lesson draft with independent teaching prose and explicit references. Source checks on 1 December 2026 focused on revised claims and do not independently validate every legacy claim. The conceptual scope aligns with Harrison 22e (2025), but subscription chapter text was unavailable; no direct quotation, page reference or page-by-page concordance is claimed. Guidelines retain their actual dates and evidence types. Formal physician approval has not been recorded. Sections lacking retrievable citations are labelled as legacy text requiring review. Existing library assessments and flashcards are preserved and are not duplicated here.",
+      "sources": [
+        {
+          "id": "asthma-upload-6dfe425a",
+          "title": "User-supplied question-bank PDF: asthma"
+        },
+        {
+          "id": "gina-severe-2025",
+          "title": "GINA Difficult-to-Treat and Severe Asthma Guide (2025)"
+        },
+        {
+          "id": "gina-summary-2025",
+          "title": "GINA 2025 Summary Guide"
+        },
+        {
+          "id": "isham-abpa-2024",
+          "title": "Revised ISHAM-ABPA working group clinical practice guidelines (2024)"
+        },
+        {
+          "id": "legacy-unverified-pulm-asthma",
+          "title": "Legacy lesson text: exact source not independently verified"
+        }
       ]
     }
   },

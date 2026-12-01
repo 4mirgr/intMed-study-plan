@@ -703,6 +703,180 @@
       "reviewStatus": "draft"
     }
   ],
-  "i18n": {},
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "aps-l-suspicion",
+          "heading": "When should APS be investigated?",
+          "paragraphs": [
+            {
+              "id": "aps-p-suspicion-1",
+              "text": "APS links thrombosis, pregnancy morbidity and antiphospholipid antibodies. Venous or arterial thrombosis, especially cerebrovascular events in a young person, and characteristic obstetric complications should raise suspicion. A violaceous reticular skin pattern or thrombocytopenia supports the possibility, but neither establishes disease alone."
+            },
+            {
+              "id": "aps-p-suspicion-2",
+              "text": "The classic aPL panel includes lupus anticoagulant, IgG/IgM anticardiolipin and IgG/IgM anti-β2GPI. ANA can assess associated SLE but does not replace the aPL panel; ANCA and antiplatelet antibodies are not panel components. Request testing in a compatible thrombotic, obstetric or other phenotype; isolated pericardial effusion is not a specific basis for an APS diagnosis."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-phenotypes",
+          "heading": "From large-vessel thrombosis to microvascular disease",
+          "paragraphs": [
+            {
+              "id": "aps-p-phenotypes-1",
+              "text": "Arterial APS may cause TIA, stroke, acute limb ischemia, digital gangrene, retinal arterial occlusion or visceral infarction. aPL supports a related thrombotic mechanism but does not independently establish causation. Assess atherosclerosis, cardiac embolism, vasculitis and other coagulation disorders according to the organ and context."
+            },
+            {
+              "id": "aps-p-phenotypes-2",
+              "text": "Livedo racemosa has a broken, irregular and asymmetric pattern, while livedoid vasculopathy can cause painful papules or lower-limb ulcers. A reticular skin pattern is not the same as a painful ulcer. Valvular disease and thrombocytopenia are also classification domains; assess alternative explanations for these findings."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-laboratory",
+          "heading": "Testing, persistence and the LA paradox",
+          "paragraphs": [
+            {
+              "id": "aps-p-laboratory-1",
+              "text": "IgG/IgM aCL and anti-β2GPI are measured with standardized ELISA-based assays. The aCL assay targets cardiolipin with β2GPI, whereas anti-β2GPI targets β2GPI itself. LA testing measures a functional coagulation effect and is not the same as the immunologic measurement of these two antibodies."
+            },
+            {
+              "id": "aps-p-laboratory-2",
+              "text": "Assess LA with phospholipid-sensitive coagulation assays, generally dRVVT and a sensitive aPTT-based assay; screening, mixing assessment and demonstration of phospholipid dependence contribute to interpretation. Prolonged dRVVT alone does not establish LA. Heparin, VKA and DOACs can interfere; coordinate sampling and methods with the laboratory. Do not stop anticoagulation independently or without weighing thrombosis risk merely to perform testing."
+            },
+            {
+              "id": "aps-p-laboratory-3",
+              "text": "Document aPL persistence by repeating positive testing at least 12 weeks apart. A single positive result can be transient and does not establish APS. Confirming persistence is separate from treating acute thrombosis; a patient with DVT should not remain untreated while awaiting a result 3 months later."
+            },
+            {
+              "id": "aps-p-laboratory-4",
+              "text": "The term lupus anticoagulant refers to a phospholipid-dependent in-vitro effect: PTT may be prolonged despite a thrombotic clinical phenotype. Prolongation alone does not establish bleeding risk or negate the need to treat thrombosis. This does not mean bleeding is impossible, particularly during anticoagulant treatment."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-classification",
+          "heading": "Do not replace clinical diagnosis with research classification",
+          "paragraphs": [
+            {
+              "id": "aps-p-classification-1",
+              "text": "The 2023 ACR/EULAR criteria require an aPL-positive test within 3 years of an associated clinical manifestation for entry, followed by at least 3 clinical points and 3 laboratory points for classification. Clinical domains cover venous thromboembolism, arterial thrombosis, microvascular, obstetric, valvular and hematologic disease. Do not attribute a finding to APS when another explanation is equally or more likely."
+            },
+            {
+              "id": "aps-p-classification-2",
+              "text": "Classification criteria create highly specific research cohorts. Falling below the score threshold does not alone exclude disease in an individual, and meeting it does not eliminate alternative diagnoses. Follow domain weighting and highest-score rules rather than simply adding every finding. Acute thrombosis treatment follows the clinical diagnosis and risk; it must not wait for score completion or repeat antibody testing after 3 months."
+            },
+            {
+              "id": "aps-p-classification-3",
+              "text": "In the 2023 framework, LA and aCL/anti-β2GPI isotype and titer patterns affect laboratory weighting. For the ELISA assays in this framework, moderate titers are 40–79 units and high titers are at least 80; do not transfer these boundaries to every platform or unit without checking method and calibration. DVT with one positive panel may require thrombosis treatment, but aPL persistence requires appropriately timed repetition, generally at least 12 weeks apart."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-risk",
+          "heading": "Antibody carriers differ from thrombotic APS",
+          "paragraphs": [
+            {
+              "id": "aps-p-risk-1",
+              "text": "An aPL carrier without thrombosis or pregnancy morbidity does not necessarily have clinical APS. Risk rises with persistent LA, multiple positivity or persistently high titers, associated SLE and cardiovascular risks. EULAR 2019 recommends low-dose aspirin for high-risk carriers and selected SLE patients without previous events; assess bleeding risk and individual circumstances first. One isolated positive aCL, especially during infection, does not establish a persistent high-risk profile."
+            },
+            {
+              "id": "aps-p-risk-2",
+              "text": "Separate primary prevention from thrombotic APS treatment: not every antibody carrier should receive warfarin or therapeutic LMWH. Smoking cessation, blood-pressure and other vascular-risk control, and suitable prophylaxis during surgery, admission or immobility are important. Pregnancy plans depend on obstetric and thrombotic history, aPL profile and SLE, determining whether aspirin alone or aspirin with heparin is appropriate."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-thrombosis",
+          "heading": "Acute thrombosis and secondary prevention",
+          "paragraphs": [
+            {
+              "id": "aps-p-thrombosis-1",
+              "text": "For a first venous thrombosis in APS, VKA such as warfarin with target INR 2–3 is the reference secondary-prevention treatment. Acute thrombosis first requires effective anticoagulation; transition to VKA uses heparin overlap according to protocol. Unprovoked thrombosis generally warrants long-term treatment. For a provoked event, individualize duration by aPL profile, recurrence risk and bleeding risk."
+            },
+            {
+              "id": "aps-p-thrombosis-2",
+              "text": "For a first arterial APS thrombosis, EULAR 2019 considers VKA with target INR 2–3 or 3–4 according to recurrence and bleeding risk. VKA with INR 2–3 plus low-dose aspirin is another selected option; higher intensity is not mandatory for everyone. Before increasing INR, adding aspirin or switching to LMWH after recurrence, assess adherence, time in therapeutic range, drug interactions and other causes."
+            },
+            {
+              "id": "aps-p-thrombosis-3",
+              "text": "DOACs are not routine VKA substitutes in high-risk APS. With triple positivity or previous arterial thrombosis, recurrent-event concerns, particularly with rivaroxaban, favor VKA. An arterial recurrence on warfarin does not automatically justify switching to a DOAC; establish the event, INR control and correctable factors first. Exceptional alternatives in special circumstances require an informed specialist decision."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-pregnancy",
+          "heading": "Pregnancy: high-risk carriers, obstetric APS and thrombotic APS",
+          "paragraphs": [
+            {
+              "id": "aps-p-pregnancy-1",
+              "text": "For obstetric APS without previous thrombosis, the usual pregnancy strategy is low-dose aspirin with prophylactic heparin, commonly LMWH. For thrombotic APS, aspirin with therapeutic heparin is considered. Antibody carriers without these histories do not automatically require therapeutic heparin; assess maternal, placental, fetal and bleeding risks separately."
+            },
+            {
+              "id": "aps-p-pregnancy-2",
+              "text": "APS pregnancy morbidity includes recurrent early pregnancy loss, fetal death and premature delivery associated with severe preeclampsia or placental insufficiency. Interpretation requires gestational age, number and sequence of events and exclusion of other causes; not every isolated miscarriage is APS. Frequency of a complication is not identical to its research-criteria weight and does not replace dedicated obstetric assessment."
+            },
+            {
+              "id": "aps-p-pregnancy-3",
+              "text": "With recurrent obstetric complications despite aspirin and prophylactic heparin, first reassess adherence, treatment timing and alternative obstetric causes. Increasing heparin to therapeutic intensity, adding HCQ or low-dose first-trimester prednisolone are specialist EULAR 2019 options with limited evidence. IVIG is reserved for highly selected circumstances; none is universal treatment for every aPL-positive woman."
+            },
+            {
+              "id": "aps-p-pregnancy-4",
+              "text": "Thrombotic risk rises postpartum, so define the anticoagulation plan before discharge. After obstetric APS treated with prophylactic heparin during pregnancy, continuing prophylaxis for 6 weeks postpartum can be considered. Thrombotic APS generally requires resumption of therapeutic anticoagulation according to hemostasis and the long-term plan. Aspirin alone is not a universal substitute; also consider bleeding, delivery method and breastfeeding."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-caps",
+          "heading": "CAPS: a multiorgan emergency",
+          "paragraphs": [
+            {
+              "id": "aps-p-caps-1",
+              "text": "Consider catastrophic APS with predominantly small-vessel thrombosis and rapid multiorgan failure. The classic definite framework includes at least 3 organs or systems, simultaneous development or onset within less than 1 week, histologic small-vessel occlusion in at least 1 organ and aPL positivity. Critically ill patients may lack complete documentation; evaluate probable cases while urgently treating, without delaying necessary action for unattainable tissue proof."
+            },
+            {
+              "id": "aps-p-caps-2",
+              "text": "Microangiopathic hemolysis and thrombocytopenia can occur in CAPS and do not exclude it. The urgent differential includes TTP, HUS, DIC, HIT and infection- or malignancy-related thrombosis. Assess injury timing, medication exposure, coagulation, blood film and targeted tests according to pretest probability. A CAPS-like phenotype does not establish every classification criterion or exclude other treatable causes."
+            },
+            {
+              "id": "aps-p-caps-3",
+              "text": "CAPS is generally treated with heparin, glucocorticoids and plasma exchange or IVIG, together with identification and treatment of triggers such as infection. It is a multidisciplinary emergency, and warfarin alone is insufficient during the acute phase. Resistant cases may warrant rituximab or complement inhibition with eculizumab at an experienced center; limited evidence does not justify routine use throughout APS."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-limits",
+          "heading": "When the classic panel is negative or evidence is incomplete",
+          "paragraphs": [
+            {
+              "id": "aps-p-limits-1",
+              "text": "With a strongly suggestive phenotype but a negative classic panel, reassess testing methods and timing, anticoagulant interference, persistence and alternative diagnoses. Noncriteria antibodies such as anti-phosphatidylserine/prothrombin may provide specialist supporting information, but neither replace the classic panel nor automatically establish seronegative APS. Do not base high-risk long-term treatment solely on one noncriteria test."
+            },
+            {
+              "id": "aps-p-limits-2",
+              "text": "Begin with the clinical manifestation: independently confirm thrombosis or the obstetric disorder and treat its urgency, then assess the aPL panel, persistence and alternative explanations. Next define phenotype and risk to choose primary prevention, secondary anticoagulation or a pregnancy strategy. This sequence prevents two major errors: delaying acute treatment to finish testing, and prescribing therapeutic anticoagulation to every antibody-positive individual."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "An independent lesson for private internal-medicine resident study. Prose and selected important references were reviewed on 1 December 2026. Its conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were unavailable; page-by-page matching or direct quotation is not claimed. External checks are bounded to the cited sections and do not certify every legacy statement or assessment key. Sources retain their actual dates and types. Draft: formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "aps-qbank-17388a84",
+          "title": "User-supplied private Persian antiphospholipid-syndrome question bank"
+        },
+        {
+          "id": "aps-criteria-2023-verified",
+          "title": "2023 ACR/EULAR antiphospholipid syndrome classification criteria"
+        },
+        {
+          "id": "aps-eular-2019-verified",
+          "title": "EULAR recommendations for management of antiphospholipid syndrome in adults (2019)"
+        }
+      ]
+    }
+  },
   "assessmentRevisions": {}
 }

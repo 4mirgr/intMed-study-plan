@@ -950,6 +950,435 @@
           "front": "When antibiotics are clinically indicated for a COPD exacerbation, what duration does GOLD 2025 usually recommend?",
           "back": "Usually 5 days, adjusted for severity, response and pathogen. Microbiological confirmation is not required in every case, but a clinical indication such as a likely bacterial exacerbation or need for ventilation is necessary; not every exacerbation needs antibiotics."
         }
+      ],
+      "lesson": [
+        {
+          "id": "copd-supp-assessment",
+          "heading": "Two independent axes: airflow-obstruction severity and treatment pathway",
+          "paragraphs": [
+            {
+              "id": "copd-supp-assessment-abe",
+              "text": "FEV1 describes the physiological severity of airflow obstruction; the A/B/E grouping is based on symptoms and exacerbations during the preceding 12 months. In the GOLD 2025 framework, at least two moderate exacerbations or one exacerbation requiring hospitalisation places a patient in group E, even with a low CAT score or relatively preserved FEV1. LABA+LAMA is the usual initial treatment for this group; triple therapy may be considered with blood eosinophils at least 300/µL. Exacerbation risk and spirometric severity are complementary dimensions, not substitutes for one another."
+            },
+            {
+              "id": "copd-supp-assessment-dyspnea",
+              "text": "At COPD follow-up, first identify the predominant problem: persistent dyspnoea or new exacerbations. Dyspnoea despite one long-acting bronchodilator may justify adding the second class. If LABA+LAMA is being used with adequate technique and adherence, reassess the device, rehabilitation and cardiac, vascular, anaemic or deconditioning-related causes. Dyspnoea alone is not an automatic indication for ICS, roflumilast or antibiotic prophylaxis. Ensifentrine is an additional option to consider in selected patients; its place depends on availability and specialist assessment."
+            },
+            {
+              "id": "copd-supp-assessment-eos",
+              "text": "Use the absolute blood eosinophil count when deciding about ICS: WBC × eosinophil percentage ÷ 100. For example, 4,800 × 2% equals 96/µL, and 5,000 × 3% equals 150/µL. With recurrent exacerbations despite LABA+LAMA, a count of at least 100 supports a greater likelihood of benefit from ICS; preventive benefit increases with higher counts, particularly at least 300. Below 100, benefit is generally less likely. These are approximate points along a continuum; exacerbation history, coexisting asthma and pneumonia risk must inform the decision."
+            }
+          ]
+        },
+        {
+          "id": "copd-supp-escalation",
+          "heading": "Add-on treatment and de-escalation: match the drug to the phenotype",
+          "paragraphs": [
+            {
+              "id": "copd-supp-escalation-azithro",
+              "text": "Preventive azithromycin may be considered for selected patients with recurrent exacerbations despite appropriate treatment, especially former smokers. Optimise inhaler technique, adherence, inhaled treatment and nonpharmacological care first; smoking history or a low eosinophil count alone is not an indication. Assess QTc, hearing, drug interactions and antimicrobial-resistance risk before prolonged treatment. This strategy is distinct from a short antibiotic course for an infectious exacerbation."
+            },
+            {
+              "id": "copd-supp-escalation-roflumilast",
+              "text": "Roflumilast is an option to reduce exacerbations in selected patients with chronic bronchitis, FEV1 below 50% predicted and an exacerbation history, particularly hospitalisation. It is not a rescue bronchodilator or a specific treatment for isolated dyspnoea. Nausea, diarrhoea, reduced appetite and weight loss may limit use; use caution in underweight patients or those with a history of mood disorder. QTc prolongation, hearing loss and antimicrobial resistance are more relevant to preventive macrolide treatment and should not be confused with roflumilast toxicity."
+            },
+            {
+              "id": "copd-supp-escalation-withdrawal",
+              "text": "In a patient receiving LABA+ICS who has recurrent pneumonia but no new exacerbations, reassessing the need for ICS and switching to LABA+LAMA may be appropriate. Pneumonia changes the benefit–harm balance; it does not prove that ICS offers no benefit. Nor is ICS withdrawal guaranteed to leave exacerbation risk unchanged in every stable patient, particularly with high eosinophils or an important exacerbation history. Treatment changes require monitoring."
+            },
+            {
+              "id": "copd-supp-escalation-biologic",
+              "text": "Dupilumab has a role in selected COPD with chronic bronchitis, blood eosinophils at least 300/µL and recurrent exacerbations despite appropriate triple therapy. Calculate the absolute count; for example, 4,900 × 7% equals 343/µL, but one CBC does not establish treatment eligibility. Assess the exacerbation pattern, diagnostic accuracy, adherence, comorbidities and approved prescribing criteria. A biologic is not appropriate for every patient with COPD or after one isolated exacerbation."
+            }
+          ]
+        },
+        {
+          "id": "copd-supp-gas",
+          "heading": "Blood gases: oxygen, NIV and intubation are three separate decisions",
+          "paragraphs": [
+            {
+              "id": "copd-supp-gas-oxygen",
+              "text": "During an acute exacerbation, titrate oxygen to an SpO2 target around 88–92% and assess response clinically and with blood gases. A CO2 rise in some patients is not a reason to withhold oxygen from a hypoxaemic patient. For long-term oxygen intended to improve survival, chronic resting hypoxaemia matters: SpO2 ≤88%, or ≤89% with pulmonary hypertension, right heart failure or erythrocytosis. Do not extrapolate that survival benefit to desaturation only during activity or moderate hypoxaemia; reassess measurements obtained during an acute illness after stability is restored."
+            },
+            {
+              "id": "copd-supp-gas-niv",
+              "text": "In a suitable patient with a COPD exacerbation and acute respiratory acidosis, PaCO2 >45 and pH ≤7.35, NIV reduces intubation and mortality. Hypoxaemia alone, or high CO2 with normal pH, does not by itself establish the same classic indication. NIV does not replace titrated oxygen or drug treatment. Markedly reduced consciousness with inability to protect the airway, cardiovascular instability, unmanageable secretions and an inadequate mask fit can make NIV unsuitable."
+            },
+            {
+              "id": "copd-supp-gas-invasive",
+              "text": "Severely reduced consciousness, respiratory arrest, haemodynamic instability or worsening respiratory failure despite NIV requires urgent assessment for intubation. Once invasive ventilation is started, adequate expiratory time is important to limit air trapping and auto-PEEP. In incomplete exhalation, shortening inspiratory time and reducing the inspiratory-to-expiratory ratio can help; suction is relevant when secretions increase airway resistance, whereas diuretics are not a specific treatment for auto-PEEP."
+            },
+            {
+              "id": "copd-supp-gas-acute",
+              "text": "For initial relief in a COPD exacerbation, use an inhaled SABA with or without a short-acting muscarinic antagonist. In an appropriate patient, prednisone-equivalent approximately 40 mg daily for 5 days speeds recovery; monitor glucose and adverse effects. Antibiotics are selected for an appropriate indication, such as purulent sputum with other evidence of bacterial exacerbation or a need for ventilation, according to severity and local resistance; GOLD 2025 generally recommends a 5-day course. Concurrently provide controlled oxygen, obtain an ABG when needed and assess NIV according to respiratory failure and clinical status."
+            }
+          ]
+        },
+        {
+          "id": "copd-supp-function",
+          "heading": "Rehabilitation, warning signs and selection for advanced treatment",
+          "paragraphs": [
+            {
+              "id": "copd-supp-function-rehab",
+              "text": "Pulmonary rehabilitation improves exercise capacity, dyspnoea and quality of life, and after hospitalisation may reduce readmission risk. This does not imply normalisation of FEV1 or certain elimination of the oxygen requirement. With disabling dyspnoea despite comprehensive treatment, reassess treatable causes and incorporate the patient's goals into palliative care. Symptom-relieving medication, including an opioid in selected cases, requires benefit–risk assessment and monitoring; the evidence and ventilatory risks do not support the same recommendation for every patient."
+            },
+            {
+              "id": "copd-supp-function-surgery",
+              "text": "Selection for LVRS depends on emphysema distribution, lung function and exercise capacity after rehabilitation; upper-lobe predominance combined with low exercise capacity is a recognised favourable pattern. Very low FEV1 together with homogeneous emphysema or very low DLCO increases surgical risk; one of these terms alone does not justify a definitive decision. In very advanced disease, multidisciplinary assessment for volume reduction or transplantation is preferable to automatically prescribing a procedure based on FEV1."
+            },
+            {
+              "id": "copd-supp-function-redflags",
+              "text": "Do not attribute clubbing to COPD; it warrants investigation for a coexisting condition, especially lung malignancy. Reassess comorbid diagnoses and changing function with progressive dyspnoea. Post-bronchodilator obstruction in the context of smoking supports COPD, but an inadequate response on one occasion does not definitively exclude asthma. Low DLCO supports emphysema; it is not necessarily low in every COPD phenotype. Low-dose CT lung-cancer screening is for patients meeting the screening programme's criteria, not every patient with COPD."
+            },
+            {
+              "id": "copd-supp-function-aat",
+              "text": "In severe α1-antitrypsin deficiency, smoking cessation and prevention of harmful exposures are fundamental. A low protein level alone does not establish clinical emphysema or an immediate indication for augmentation therapy; genotype, lung function, associated disease and specialist eligibility criteria must be assessed. In an obese patient with ventilatory failure and a preserved FEV1/FVC ratio, investigate alternatives such as obesity hypoventilation; not all dyspnoea or hypercapnia is COPD."
+            }
+          ]
+        },
+        {
+          "id": "lsn-001",
+          "heading": "Definition and epidemiology",
+          "paragraphs": [
+            {
+              "id": "lsn-001-p01",
+              "text": "COPD is characterised by persistent respiratory symptoms and airflow obstruction. Its three components are emphysema (anatomical destruction of alveoli with airspace enlargement), chronic bronchitis (chronic cough and sputum) and small-airway disease. The classic definition requires chronic spirometric obstruction in the context of harmful environmental exposure: smoking is the commonest cause in the United States, while biomass fuel is important in some countries. Vaping and inhaled cannabis are concerning, particularly among adolescents."
+            },
+            {
+              "id": "lsn-001-p02",
+              "text": "People with a smoking history and similar symptoms or emphysema but without classic spirometric obstruction fall outside the formal definition, yet may have a similar disease trajectory. COPDGene has proposed a multidimensional approach incorporating exposure, symptoms, imaging and physiology."
+            },
+            {
+              "id": "lsn-001-p03",
+              "text": "COPD is the fourth leading cause of death in the United States and affects more than 15 million people there. The global estimate is around 480 million cases, projected to reach 592 million by 2050."
+            }
+          ]
+        },
+        {
+          "id": "lsn-002",
+          "heading": "Pathogenesis and pathology",
+          "paragraphs": [
+            {
+              "id": "lsn-002-p01",
+              "text": "Airflow obstruction results from airway disease and/or emphysema. Both coexist in most patients, but their relative contributions vary. Early obstruction arises predominantly from small-airway disease; more advanced stages generally have extensive emphysema."
+            },
+            {
+              "id": "lsn-002-p02",
+              "text": "Large-airway disease: smoking enlarges mucus glands and causes goblet-cell hyperplasia, producing cough and sputum. Bronchial squamous metaplasia predisposes to cancer and impairs mucociliary clearance."
+            },
+            {
+              "id": "lsn-002-p03",
+              "text": "Small-airway disease: airways ≤2 mm are the principal site of increased resistance. Goblet-cell metaplasia replaces club cells; smooth-muscle hypertrophy, fibrosis, mucus, oedema and cellular infiltration narrow the lumen. Respiratory bronchiolitis occurs with proteolytic destruction of perialveolar elastic fibres; thinning and loss of small airways precede emphysematous destruction."
+            },
+            {
+              "id": "lsn-002-p04",
+              "text": "Parenchymal destruction (emphysema): destruction of gas-exchanging spaces—respiratory bronchioles, alveolar ducts and alveoli—accompanies accumulation of macrophages, neutrophils and CD8+ lymphocytes. Three anatomical patterns are centrilobular (the commonest, smoking-related and upper-lobe predominant), panlobular (α1AT deficiency, lower-lobe predominant) and paraseptal (along the pleural margin). Apart from α1AT deficiency, the mechanisms underlying the different emphysema phenotypes remain incompletely understood."
+            }
+          ]
+        },
+        {
+          "id": "lsn-003",
+          "heading": "Disease mechanisms",
+          "paragraphs": [
+            {
+              "id": "lsn-003-p01",
+              "text": "Emphysema pathogenesis involves four linked events: (1) chronic inhalational exposure in genetically susceptible people recruits inflammatory and immune cells; (2) proteases released by these cells destroy extracellular matrix supporting airways, vessels and gas-exchanging surfaces; (3) structural cells die through oxidative injury, senescence and proteolytic loss of cell–matrix attachments; and (4) impaired repair of elastin and other matrix components leads to airspace enlargement."
+            },
+            {
+              "id": "lsn-003-p02",
+              "text": "Protease–antiprotease imbalance: elastin is a major component of elastic fibres and is crucial to lung integrity. The elastase–antielastase hypothesis, developed in the 1960s, proposes that the balance between elastin-degrading enzymes such as neutrophil elastase and inhibitors such as α1AT determines susceptibility to destruction. Matrix metalloproteinases and serine proteases have synergistic destructive effects."
+            },
+            {
+              "id": "lsn-003-p03",
+              "text": "Oxidative stress: cigarette-smoke oxidants activate macrophages and epithelial cells to produce proteases and chemokines. NRF2 and SOD3 participate in oxidant–antioxidant balance and emphysema pathogenesis. Mitochondrial dysfunction intensifies oxidative stress. Oxidative inactivation of HDAC2 promotes chromatin opening, NF-κB activation and transcription of proinflammatory cytokines, including IL-8 and TNF-α, thereby recruiting neutrophils. CD8+ T cells release IP-10, stimulating macrophage elastase (MMP-12) production."
+            },
+            {
+              "id": "lsn-003-p04",
+              "text": "Autoimmune mechanisms: B- and T-cell lymphoid follicles are found around the airways in advanced disease. Antibodies against elastin fragments and pulmonary epithelium have been reported and may contribute to cytotoxicity. Ciliary loss and impaired macrophage phagocytosis predispose to bacterial infection, sustaining the inflammatory cycle even long after smoking cessation."
+            },
+            {
+              "id": "lsn-003-p05",
+              "text": "Cell death and ineffective repair: excess ceramide and mTOR inhibition by Rtp801 contribute to cell death, inflammation and proteolysis; emphysema is viewed as a form of accelerated lung ageing. Adults have limited capacity to regenerate small airways and microvasculature or repair injured alveoli. Smoking and other exposures impair macrophage uptake of apoptotic cells, a process that normally generates growth-promoting and anti-inflammatory mediators."
+            }
+          ]
+        },
+        {
+          "id": "lsn-004",
+          "heading": "Pathophysiology",
+          "paragraphs": [
+            {
+              "id": "lsn-004-p01",
+              "text": "The classic COPD definition is a persistent, irreversible reduction in forced expiratory flow rates. Hyperinflation with increased residual volume and RV/TLC ratio, uneven ventilation and ventilation–perfusion mismatch also occurs."
+            },
+            {
+              "id": "lsn-004-p02",
+              "text": "Airflow obstruction is assessed by spirometry, including FEV1 and FVC. Patients with fixed obstruction have a chronically reduced FEV1/FVC ratio that does not normalise after a bronchodilator."
+            },
+            {
+              "id": "lsn-004-p03",
+              "text": "Hyperinflation: air trapping, with increased RV and RV/TLC, and progressive hyperinflation, with increased TLC, are seen in more advanced disease. Hyperinflation during tidal breathing maintains maximal expiratory flow: increased lung volume raises elastic recoil, enlarges airways and reduces resistance. However, it flattens the diaphragm, with four harmful effects: reduced diaphragm–abdominal-wall apposition and altered chest movement; shortening of diaphragmatic muscle fibres and reduced pressure-generating capacity; a need for greater tension to produce the required transpulmonary pressure; and additional inspiratory-muscle work against an expanded chest wall."
+            },
+            {
+              "id": "lsn-004-p04",
+              "text": "Gas exchange: PaO2 usually remains normal until FEV1 falls below 50% predicted; an elevated PaCO2 is not expected until FEV1 is below 25% predicted, and may not occur even then. Hypoxaemia is almost entirely attributable to ventilation–perfusion mismatch rather than shunt, so modest supplemental oxygen is usually effective. Failure to respond to modest oxygen should prompt assessment for causes other than COPD. Severe pulmonary hypertension leading to cor pulmonale and right ventricular failure occurs mainly with FEV1 <25% predicted and PaO2 <55 mmHg, although vascular destruction can cause substantial pulmonary hypertension independently of COPD severity in some patients."
+            }
+          ]
+        },
+        {
+          "id": "lsn-005",
+          "heading": "Risk factors: smoking and airway responsiveness",
+          "paragraphs": [
+            {
+              "id": "lsn-005-p01",
+              "text": "Smoking is the strongest established environmental risk factor for COPD. FEV1 decline has a dose–response relationship with smoking intensity, measured in pack-years, but pack-years explain only about 15% of FEV1 variability; developmental, environmental and genetic factors also matter. Historically higher COPD prevalence in men reflected higher smoking rates; prevalence in women has now reached or exceeded that in men."
+            },
+            {
+              "id": "lsn-005-p02",
+              "text": "Smokers with normal spirometry but lower quality of life, reduced exercise capacity and CT evidence of emphysema or airway disease are not protected from smoking-related harm. Respiratory exacerbations can occur despite normal spirometry."
+            },
+            {
+              "id": "lsn-005-p03",
+              "text": "Pipe and cigar smoking have a weaker association with COPD, reflecting a lower inhaled dose. Vaping is concerning, with emerging evidence of more respiratory symptoms. Inhaled cannabis is associated with more cough, sputum and wheeze; one large study found faster FEV1 decline with heavy use, although the findings are not definitive."
+            },
+            {
+              "id": "lsn-005-p04",
+              "text": "Airway responsiveness: hyperresponsiveness to methacholine or histamine, a defining feature of asthma, also occurs in many patients with COPD. Asthma and COPD overlap substantially in responsiveness, obstruction and symptoms, especially in children with asthma who continue smoking into adulthood. Increased airway responsiveness predicts subsequent lung-function decline."
+            }
+          ]
+        },
+        {
+          "id": "lsn-006",
+          "heading": "Risk factors: infection, occupation, environment and genetics",
+          "paragraphs": [
+            {
+              "id": "lsn-006-p01",
+              "text": "Respiratory infections: an isolated episode of acute bronchitis or pneumonia does not by itself produce a long-term reduction in lung function, but COPD exacerbations are associated with faster decline in COPDGene and ECLIPSE, particularly when baseline function is better. Childhood pneumonia increases later COPD risk. Tuberculosis is associated with chronic airflow limitation even without smoking and can produce emphysematous and fibrotic changes with extensive airway remodelling. HIV increases COPD/emphysema risk, particularly with lower CD4 counts, and the disease is often underdiagnosed."
+            },
+            {
+              "id": "lsn-006-p02",
+              "text": "Occupational exposure: vapours, gases, dusts and fumes (VGDF) are associated with respiratory symptoms and obstruction. Coal and gold mining and cotton-textile dust are established risks; coal-mine dust is an important emphysema risk in smokers and nonsmokers. An occupational history belongs in the routine assessment."
+            },
+            {
+              "id": "lsn-006-p03",
+              "text": "Outdoor and indoor air pollution are recognised COPD risk factors. Chronic exposure to particulate matter and pollutants such as NO2 can impair lung growth, accelerate lung-function decline and increase COPD risk. Pollution also increases exacerbations, hospitalisation and mortality. Biomass-fuel smoke in poorly ventilated settings is an important exposure, especially in some populations of women. Reducing smoking, environmental pollution and polluting-fuel exposure should be addressed together in prevention and treatment."
+            },
+            {
+              "id": "lsn-006-p04",
+              "text": "Early passive-smoke exposure: maternal smoking during pregnancy reduces postnatal lung growth. Childhood exposure to environmental smoke is associated with impaired lung growth, respiratory exacerbations and even adult emphysema."
+            },
+            {
+              "id": "lsn-006-p05",
+              "text": "Alpha-1-antitrypsin (α1AT) deficiency: the PI gene, SERPINA1, has multiple variants. The common M allele produces normal α1AT levels, S mildly reduces levels, and Z markedly reduces them. PiZZ refers to two Z alleles and is the commonest form of severe deficiency. Z/null and null/null are separate genotypes that can also cause severe deficiency. Only about 1% of patients with COPD have severe α1AT deficiency, illustrating the major influence of genetics on susceptibility. Approximately 1 in 3,000 people in the United States has severe deficiency, most undiagnosed. Smoking strongly affects COPD risk and age at onset even in PiZZ, yet nonsmoking PiZZ individuals also vary substantially in development of obstruction; asthma and male sex add risk. Intravenous augmentation is considered in selected patients with severe deficiency and associated obstructive disease after specialist assessment; a serum level below 11 µM alone is insufficient. It is not recommended for PiMZ heterozygotes, although smokers with this genotype have increased COPD risk."
+            },
+            {
+              "id": "lsn-006-p06",
+              "text": "Other genetic factors: GWAS have identified more than 80 genomic regions associated with COPD susceptibility, including HHIP on chromosome 4, a chromosome-15 cluster including IREB2 involved in mitochondrial iron regulation, and FAM13A in the Wnt/β-catenin pathway. Each locus confers a small individual risk; polygenic risk scores correlate with overall COPD risk."
+            }
+          ]
+        },
+        {
+          "id": "lsn-007",
+          "heading": "Natural history",
+          "paragraphs": [
+            {
+              "id": "lsn-007-p01",
+              "text": "The effect of smoking on lung function depends on exposure intensity, its timing during lung development and the individual's baseline function. Most people follow growth, a plateau and gradual decline beginning in the fourth decade. COPD mortality is strongly associated with reduced FEV1 and the presence of emphysema."
+            },
+            {
+              "id": "lsn-007-p02",
+              "text": "Four FEV1 trajectories have been described: normal growth and decline (A); an early start to decline after normal growth (B); a normal decline rate after impaired growth, with a lower peak around age 20 (C); and accelerated decline after normal growth (D), the pattern classically associated with smoking. Recent population studies importantly show that many people with fixed obstruction follow pattern C rather than D: their limitation primarily reflects a low early-adult peak rather than rapid subsequent decline. Earlier smoking cessation provides greater benefit than cessation after a substantial loss. The absolute annual FEV1 decline is greatest in mild COPD and smallest in very severe disease."
+            },
+            {
+              "id": "lsn-007-p03",
+              "text": "Pre-COPD and PRISm: some chronic smokers have substantial CT abnormalities, including emphysema and airway-wall thickening, despite normal spirometry, and are described as having pre-COPD. Progression follows two main patterns: emphysema-predominant disease, with early emphysema and progression through classic severity grades; and airway-predominant disease, with early inflammation, reduced FEV1 and a preserved FEV1/FVC ratio—preserved ratio impaired spirometry (PRISm). PRISm is associated with increased mortality and respiratory/cardiovascular events."
+            }
+          ]
+        },
+        {
+          "id": "lsn-008",
+          "heading": "Clinical manifestations",
+          "paragraphs": [
+            {
+              "id": "lsn-008-p01",
+              "text": "History: the three commonest symptoms are cough, sputum production and exertional dyspnoea, often present for months or years before medical attention, although patients may date onset to an acute illness or exacerbation. Dyspnoea is described as increased breathing effort, heaviness, air hunger or gasping; a detailed history of daily activities and how they have changed reveals its impact. Tasks using the arms at or above shoulder level are particularly difficult, whereas activities allowing arm support and accessory-muscle use, such as pushing a trolley, are better tolerated. Validated CAT and mMRC instruments measure symptoms and activity limitation. Exacerbations become more frequent with progression; resting hypoxaemia and a supplemental-oxygen requirement may develop. Assess common comorbidities, including cardiovascular disease, reflux, osteoporosis, weakness and depression/anxiety."
+            },
+            {
+              "id": "lsn-008-p02",
+              "text": "Physical examination is often entirely normal early in disease. Severe disease can cause prolonged expiration and expiratory wheeze. Hyperinflation produces a barrel chest and reduced diaphragmatic excursion on percussion. Accessory-muscle use and the tripod position facilitate sternocleidomastoid, scalene and intercostal function; cyanosis of the lips or nail beds may occur. Cachexia, with weight loss and depletion of subcutaneous fat, occurs in advanced disease, relates to poor intake and increased inflammatory cytokines such as TNF-α, and independently predicts a worse prognosis. Overt right heart failure, or cor pulmonale, has become less common with supplemental oxygen, but consider pulmonary hypertension in persistent exercise limitation or leg oedema. Finger clubbing is not a sign of COPD; newly developing clubbing should prompt assessment for alternatives, particularly lung cancer."
+            }
+          ]
+        },
+        {
+          "id": "lsn-009",
+          "heading": "Laboratory and imaging findings",
+          "paragraphs": [
+            {
+              "id": "lsn-009-p01",
+              "text": "The spirometric hallmarks are reduced FEV1 and FEV1/FVC. Lung volumes—TLC, FRC and RV—increase with severity. In emphysema, reduced DLCO may reflect parenchymal destruction. The degree of obstruction is prognostically important. GOLD traditionally uses FEV1 percent-predicted thresholds, whereas ATS/ERS have more recently proposed population-based Z-score grading; race-neutral interpretation may be preferable. Obstruction severity correlates broadly but imperfectly with symptoms, exacerbations, emphysema and hypoxia, so individual clinical assessment is essential for treatment selection. The BODE index—BMI, obstruction, dyspnoea and six-minute-walk exercise capacity—predicts mortality better than FEV1 alone."
+            },
+            {
+              "id": "lsn-009-p02",
+              "text": "Arterial blood gases may reveal resting or exertional hypoxaemia. With a 10-mmHg change in PCO2, the pH changes by about 0.08 acutely and 0.03 in chronic compensated disease. These relationships help distinguish acute from chronic ventilatory failure, defined by PCO2 >45; acute respiratory failure is associated with acidaemia. Polycythaemia indicates chronic hypoxaemia. Blood eosinophils from a CBC differential help guide treatment, particularly adding ICS."
+            },
+            {
+              "id": "lsn-009-p03",
+              "text": "Imaging: chest radiography alone cannot diagnose COPD. Increased lung volumes and flattened diaphragms suggest hyperinflation; visible bullae, reduced parenchymal markings or hyperlucency suggest emphysema. CT definitively establishes the presence, pattern and distribution of emphysema and large-/medium-airway disease, and can reveal interstitial disease or bronchiectasis. Annual low-dose CT screening reduces lung-cancer mortality in selected high-risk current or former smokers. In advanced disease, CT helps determine the potential value of surgical or bronchoscopic treatment."
+            },
+            {
+              "id": "lsn-009-p04",
+              "text": "α1AT screening: assess deficiency in COPD or asthma with chronic obstruction. Serum measurement is the initial test, with low results confirmed by additional testing. Isoelectric focusing identifies the protein phenotype, while genotyping or DNA sequencing assesses genetic variants. These are not interchangeable terms."
+            }
+          ]
+        },
+        {
+          "id": "lsn-010",
+          "heading": "Stable COPD: treatment goals and interventions affecting survival",
+          "paragraphs": [
+            {
+              "id": "lsn-010-p01",
+              "text": "COPD treatment has two principal goals: symptom relief—fewer respiratory symptoms and improved exercise tolerance and health status—and reduction of future risk—preventing progression and exacerbations, treating exacerbations and reducing mortality. Initiation, continuation and changes in treatment should reflect symptoms, benefit, risk and cost."
+            },
+            {
+              "id": "lsn-010-p02",
+              "text": "Remember survival-related interventions together with their target populations: smoking cessation; long-term oxygen in severe, chronic, stable hypoxaemia; and lung-volume-reduction surgery in an appropriate emphysema subgroup. In selected populations with previous exacerbations, inhaled triple therapy with LABA+LAMA+ICS also has evidence of reduced mortality. Post-hospitalisation rehabilitation and NIV in selected patients with persistent hypercapnia can improve important outcomes; the certainty of evidence and eligibility conditions are not identical for all these interventions. Do not restrict the list to “only three treatments” or generalise a subgroup benefit to everyone with COPD."
+            },
+            {
+              "id": "lsn-010-p03",
+              "text": "Smoking cessation: middle-aged smokers who stop have a substantial improvement in the rate of lung-function decline, often returning to a normal trajectory, and improved survival. The three main pharmacological approaches are nicotine replacement—gum, patch, lozenge, inhaler or nasal spray—bupropion and varenicline, a nicotinic agonist/antagonist. Combining medication with behavioural support markedly increases success. The US Surgeon General recommends offering pharmacotherapy to all nonpregnant adult smokers interested in quitting when no contraindication exists."
+            },
+            {
+              "id": "lsn-010-p04",
+              "text": "Vaccination: annual influenza vaccination, pneumococcal vaccination, COVID-19 and RSV vaccination, and pertussis vaccination for people inadequately vaccinated in adolescence."
+            },
+            {
+              "id": "lsn-010-p05",
+              "text": "Pulmonary rehabilitation combines exercise, education and psychosocial/nutritional counselling. It improves health-related quality of life, dyspnoea and exercise capacity, and reduces hospitalisation over the following 6–12 months."
+            }
+          ]
+        },
+        {
+          "id": "lsn-011",
+          "heading": "Drug treatment of stable COPD",
+          "paragraphs": [
+            {
+              "id": "lsn-011-p01",
+              "text": "Bronchodilators are the main treatment for most symptomatic patients, providing symptom relief and reducing exacerbation risk. Short-acting muscarinic antagonists, such as ipratropium, acutely improve FEV1. Long-acting muscarinic antagonists—LAMA, including tiotropium, aclidinium, glycopyrrolate and umeclidinium—reduce symptoms and exacerbations; dry mouth is the main adverse effect. Short-acting β-agonists relieve acute symptoms. Long-acting β-agonists—LABA, including salmeterol, formoterol and vilanterol—improve symptoms and reduce exacerbations, although they are considered less effective than LAMA; tremor and tachycardia are the main adverse effects. LABA+LAMA improves lung function more than either agent alone and further reduces exacerbations; it is recommended first-line in symptomatic patients and/or those at high exacerbation risk."
+            },
+            {
+              "id": "lsn-011-p02",
+              "text": "ICS mainly reduce exacerbations. Preventive benefit is generally small below 100 blood eosinophils/µL and becomes more likely as counts rise; initial triple therapy may be considered in group E with eosinophils ≥300. ICS alone is not COPD treatment and should be combined with appropriate bronchodilators. Adverse effects include oral candidiasis and pneumonia. Reassess ICS after pneumonia or an important adverse effect; withdrawal is not safe for every stable patient and can increase exacerbation risk, particularly with eosinophils ≥300 or recurrent exacerbations. De-escalation requires benefit–harm assessment and monitoring."
+            },
+            {
+              "id": "lsn-011-p03",
+              "text": "Oral glucocorticoids: chronic use is not recommended because of an unfavourable benefit–risk balance, including osteoporosis, weight gain, cataracts, glucose intolerance and increased infection risk. In one study, withdrawing chronic low-dose prednisolone, approximately 10 mg/day, did not adversely affect exacerbations, quality of life or lung function."
+            },
+            {
+              "id": "lsn-011-p04",
+              "text": "Roflumilast, a PDE4 inhibitor, reduces recurrent exacerbations in severe COPD with chronic bronchitis and an exacerbation history. Its effects on obstruction and symptoms are modest; gastrointestinal adverse effects and weight loss are common."
+            },
+            {
+              "id": "lsn-011-p05",
+              "text": "Daily azithromycin in patients with exacerbations during the previous 6 months reduces exacerbation frequency and extends the time to the first exacerbation. Benefit is greatest in older former smokers with milder COPD. Adverse effects include hearing loss and macrolide resistance; avoid it with a prolonged QTc."
+            },
+            {
+              "id": "lsn-011-p06",
+              "text": "Long-term oxygen improves survival in severe, chronic, stable hypoxaemia. Common eligibility criteria include resting SpO2 at most 88%, or around 89% with evidence such as pulmonary hypertension, right heart failure or polycythaemia; confirm measurements in an appropriate clinical state. Moderate resting hypoxaemia or desaturation only during activity has not shown the same survival benefit. In COPD with chronic stable hypercapnia, ATS conditionally suggests nocturnal NIV and screening for obstructive sleep apnoea before starting it. OSA screening does not mean mandatory polysomnography for everyone; ATS suggests against routine in-laboratory overnight PSG for initial NIV titration. If clinical assessment raises the possibility of a sleep disorder, select an appropriate diagnostic test separately."
+            },
+            {
+              "id": "lsn-011-p07",
+              "text": "α1AT augmentation is considered after specialist assessment in selected patients with severe deficiency and associated obstructive disease. A level below 11 µM alone is insufficient to start therapy. Severe deficiency with normal lung function and CT does not automatically warrant treatment."
+            },
+            {
+              "id": "lsn-011-p08",
+              "text": "Dupilumab is a monoclonal antibody against IL-4 receptor alpha that inhibits IL-4/IL-13 signalling. It may be considered in selected COPD with chronic bronchitis, blood eosinophils at least 300/µL and recurrent exacerbations despite appropriate triple therapy. Confirm the phenotype and optimise treatment first; reassess response and adverse effects during follow-up."
+            }
+          ]
+        },
+        {
+          "id": "lsn-012",
+          "heading": "Advanced nonpharmacological treatment and lung transplantation",
+          "paragraphs": [
+            {
+              "id": "lsn-012-p01",
+              "text": "Lung-volume reduction: LVRS improves exercise performance, lung function and survival in selected patients with emphysema. Upper-lobe predominance and low exercise capacity after rehabilitation best predict benefit. FEV1 <20% predicted combined with diffuse emphysema or DLCO <20% predicted carries higher postoperative mortality and makes patients unsuitable candidates. One-way endobronchial valves are approved for bronchoscopic lung-volume reduction (BLVR); indications resemble LVRS but treatment can target any lobe. Absence of interlobar collateral ventilation must be confirmed by CT or a bronchoscopic device. Pneumothorax, usually within the first 3 days, is the main complication."
+            },
+            {
+              "id": "lsn-012-p02",
+              "text": "Lung transplantation may be assessed in selected patients with very severe obstruction and major disability despite maximal treatment. Important comorbidities and eligibility for LVRS/BLVR influence selection. Transplantation is an advanced treatment to improve function and quality of life in selected patients; it must not be presented as a definitive cure free of risk, ongoing care or transplant complications."
+            }
+          ]
+        },
+        {
+          "id": "lsn-013",
+          "heading": "COPD exacerbations: definition, assessment and prevention",
+          "paragraphs": [
+            {
+              "id": "lsn-013-p01",
+              "text": "A COPD exacerbation is an acute, episodic worsening of respiratory symptoms—increased dyspnoea, cough and/or altered sputum volume or character—over less than 14 days, with or without systemic features such as fever, myalgia or sore throat. A previous exacerbation is the strongest single predictor of another. Frequency rises with obstruction severity; patients with FEV1 <50% predicted average 1–3 episodes annually, although some with severe obstruction do not exacerbate frequently. Current smoking, a high pulmonary-artery-to-aorta ratio on CT and gastro-oesophageal reflux are also associated with risk. Most of the approximately $50 billion annual US COPD-care expenditure is attributable to exacerbations."
+            },
+            {
+              "id": "lsn-013-p02",
+              "text": "Triggers: various stimuli cause airway inflammation and symptom deterioration. Viral infection, contrary to the earlier view that bacteria dominate, may account for more than 50% of exacerbations based on PCR. Acquisition of a new bacterial strain increases short-term exacerbation risk. Air pollution, allergens, pulmonary embolism and medication nonadherence are other triggers; no specific trigger is found in a substantial proportion."
+            },
+            {
+              "id": "lsn-013-p03",
+              "text": "Assessment must address both exacerbation severity and underlying COPD severity; greater severity of either increases the likelihood of admission. Ask about the change in dyspnoea from baseline, fever, sputum changes and accompanying wheeze, nausea, diarrhoea, myalgia or chills. Previous events matter because prior hospitalisation is the strongest predictor of readmission. Examine rate and work of breathing, tachycardia, accessory-muscle use, cyanosis, ability to speak full sentences and mental status. Chest asymmetry suggests a large-airway obstruction or pneumothorax mimic. Obtain chest radiography/CT with severe underlying COPD, moderate-to-severe distress or focal findings; approximately 25% will be abnormal, mainly pneumonia or congestive heart failure. An ABG is needed with previous hypercapnia, altered mental status or significant distress. Unlike asthma, pulmonary-function testing has not been helpful for diagnosing or managing an exacerbation. Consider pulmonary embolism because its occurrence is increased during COPD exacerbations. Respiratory acidosis, hypercapnia, new or worsening hypoxaemia, severe comorbidity such as heart failure, and an unsuitable home environment for observation or treatment support hospitalisation."
+            }
+          ]
+        },
+        {
+          "id": "lsn-014",
+          "heading": "Treatment of an acute COPD exacerbation",
+          "paragraphs": [
+            {
+              "id": "lsn-014-p01",
+              "text": "Bronchodilators: usually an inhaled β-agonist and muscarinic antagonist, separately or together, with frequency adjusted to exacerbation severity. Nebulised treatment may initially be easier in a distressed patient. With adequate instruction, conversion to a metered-dose inhaler is equally effective and offers economic benefits and an easier transition to outpatient care."
+            },
+            {
+              "id": "lsn-014-p02",
+              "text": "Colonisation with respiratory pathogens is common in COPD. A positive culture, or failure to identify a pathogen, does not by itself determine the need for antibiotics. Select antibiotics when an exacerbation has a clinical indication, such as evidence supporting a bacterial exacerbation with purulent sputum or a need for ventilation; they are not automatic for every moderate or severe exacerbation. Potential bacterial pathogens include Streptococcus pneumoniae, Haemophilus influenzae, Moraxella catarrhalis and Chlamydia pneumoniae; viruses are also common causes. Drug choice depends on severity, resistance risk and local patterns. GOLD 2025 generally recommends a 5-day course, with response review and adjustment in particular circumstances."
+            },
+            {
+              "id": "lsn-014-p03",
+              "text": "Systemic glucocorticoids shorten admission, accelerate recovery and reduce subsequent exacerbations/relapse in hospitalised patients. The recommended regimen is oral prednisolone 40 mg, or equivalent, usually for 5 days. Hyperglycaemia, particularly in established diabetes, is the commonest acute adverse effect."
+            },
+            {
+              "id": "lsn-014-p04",
+              "text": "Oxygen: target saturation is 88–92%. With acute or chronic hypercapnia, supplemental oxygen may moderately increase PCO2, mainly by changing V/Q relationships rather than reducing minute ventilation. This must not prevent the oxygen needed to correct hypoxaemia."
+            },
+            {
+              "id": "lsn-014-p05",
+              "text": "Noninvasive positive-pressure ventilation (NIPPV) in acute respiratory acidosis, PaCO2 >45 and pH ≤7.35, substantially reduces mortality, intubation, treatment complications and length of stay. Contraindications include cardiovascular instability, altered mental status, inability to cooperate or clear copious secretions, and facial/skull abnormalities preventing a suitable mask fit. Invasive mechanical ventilation through an endotracheal tube is indicated for severe respiratory distress; hypoxaemia, hypercapnia/acidosis despite NIV; severely altered mental status; respiratory arrest; or haemodynamic instability. Ventilator settings must provide enough expiratory time to minimise auto-PEEP, which increases the effort required to trigger a breath in a demand mode."
+            },
+            {
+              "id": "lsn-014-p06",
+              "text": "In patients requiring mechanical ventilation for a COPD exacerbation, mortality during that admission is 17–49%. Given the high mortality associated with invasive ventilation, discussion of advance care preferences, such as a do-not-resuscitate decision, is recommended during outpatient care. Following COPD hospitalisation, around 20% are readmitted within 30 days and 45% within a year; mortality is approximately 20% in the year after discharge."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "An authored private lesson for an internal medicine resident, preserving the complete current topic text with English translations keyed by stable IDs. Guideline checks are bounded to the specified GOLD 2025 points, ATS 2020 recommendations and α1AT genotype naming checked against Merck 2026; the complete GOLD 2026 report was not reviewed. Subscription Harrison 22e (2025) chapters were unavailable; page-by-page alignment or direct quotation is not claimed. Historical estimates, statistics and every detail of the prior text have not been independently reverified against the latest evidence. Formal physician approval is not recorded.",
+      "sources": [
+        {
+          "id": "ats-long-term-niv-2020",
+          "title": "ATS Clinical Practice Guideline: Long-Term NIV in Chronic Stable Hypercapnic COPD (2020)"
+        },
+        {
+          "id": "copd-question-bank-2025-adb9d8f59541",
+          "title": "User-supplied COPD question-and-answer PDF; references Harrison 2025, edition not independently established"
+        },
+        {
+          "id": "gold-pocket-2025",
+          "title": "GOLD Pocket Guide to COPD Diagnosis, Management and Prevention (2025)"
+        },
+        {
+          "id": "gold-report-2025",
+          "title": "GOLD Global Strategy Report (2025): environmental risk factors"
+        },
+        {
+          "id": "merck-aat-2026",
+          "title": "Merck Manual Professional: Alpha-1 Antitrypsin Deficiency (reviewed July 2026)"
+        }
       ]
     }
   },

@@ -635,6 +635,184 @@
       "reviewStatus": "draft"
     }
   ],
-  "i18n": {},
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "heme-mds-2026-overview",
+          "heading": "From pancytopenia to marrow-failure diagnosis",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-overview-p1",
+              "text": "Interpret reductions in multiple blood-cell lineages with the reticulocyte count, smear and marrow findings. Low reticulocytes in an anemic patient suggest underproduction; an apparently normal percentage may still be inadequate for severe anemia. Anemia causes weakness and dyspnea, neutropenia predisposes to infection, and thrombocytopenia causes petechiae or mucosal bleeding."
+            },
+            {
+              "id": "heme-mds-2026-overview-p2",
+              "text": "Distinguish three patterns: hypocellular marrow without clear dysplasia or malignant infiltration suggests aplastic anemia; persistent cytopenia with dysplasia and clonal findings favors MDS; predominantly isolated erythroid suppression with preserved other lineages points toward PRCA or transient aplastic crisis. Hemoglobin alone cannot name the disorder."
+            }
+          ]
+        },
+        {
+          "id": "heme-mds-2026-aplastic",
+          "heading": "Aplastic anemia: clinical pattern and severity",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-aplastic-p1",
+              "text": "Pancytopenia with hypocellular marrow and fatty replacement, without malignant infiltration or clear dysplasia, is the key aplastic-anemia pattern. Absence of lymphadenopathy or splenomegaly is compatible but not diagnostic. Review drugs, exposures, and acquired or inherited causes."
+            },
+            {
+              "id": "heme-mds-2026-aplastic-p2",
+              "text": "Assess severity using ANC, platelets, reticulocytes and marrow cellularity; total WBC does not substitute for ANC. For example, WBC 1,000/µL with 20% neutrophils gives an ANC around 200/µL. Profound neutropenia or active bleeding needs immediate assessment and support. Formal severity classification requires the full counts and validated criteria, not cellularity alone."
+            }
+          ]
+        },
+        {
+          "id": "heme-mds-2026-workup",
+          "heading": "Differential evaluation: cytogenetics, PNH and inherited marrow failure",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-workup-p1",
+              "text": "In hypocellular pancytopenia, cytogenetics helps distinguish nonclonal failure from MDS. In younger patients, evaluate inherited marrow-failure syndromes, including chromosome-breakage testing when Fanconi anemia is suspected. Flow cytometry for a PNH clone is part of the relevant evaluation; aplastic-anemia/PNH overlap can change follow-up."
+            },
+            {
+              "id": "heme-mds-2026-workup-p2",
+              "text": "CALR testing is not a routine confirmatory test for aplastic anemia; it is more relevant to myeloproliferative neoplasms. In macrocytosis with cytopenia and dysplasia, investigate reversible causes such as B12 and folate deficiency. Integrate morphology, cytogenetics and the clinical context; dysplasia alone does not establish MDS."
+            }
+          ]
+        },
+        {
+          "id": "heme-mds-2026-support",
+          "heading": "Initial support and blood-component selection",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-support-p1",
+              "text": "Do not delay support for bleeding or severe symptomatic anemia until the workup is complete. In transplant candidates, limiting donor exposures and alloimmunization matters. When clinically required, single-donor apheresis platelets with appropriate transplant-program specifications are preferred over unnecessary multiple-donor exposures."
+            },
+            {
+              "id": "heme-mds-2026-support-p2",
+              "text": "HLA-matched platelets are generally reserved for specific indications, such as proven immune platelet-transfusion refractoriness, rather than routine use in all patients. The transfusion and transplant teams select component specifications and thresholds according to bleeding, fever, counts and treatment plans. G-CSF or EPO cannot replace definitive treatment for severe marrow failure."
+            }
+          ]
+        },
+        {
+          "id": "heme-mds-2026-therapy",
+          "heading": "Aplastic anemia: transplantation or immune suppression",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-therapy-p1",
+              "text": "Choose allogeneic transplantation versus immunosuppression according to physiologic age, disease severity, general condition, active infection and donor type. A compatible sibling does not produce the same answer for all ages and circumstances. Autologous transplantation is not the standard solution for fundamental marrow failure."
+            },
+            {
+              "id": "heme-mds-2026-therapy-p2",
+              "text": "For severe or very severe acquired aplastic anemia when a nontransplant route is appropriate, horse ATG, cyclosporine and eltrombopag is a standard first-line strategy. The choice remains linked to age, severity, donor availability, infection and transplant feasibility. Corticosteroids alone are not disease-specific treatment; short-term use with ATG for complications such as serum sickness serves another purpose. Renal function, blood pressure, drug exposure and infection monitoring are integral to ongoing care."
+            }
+          ]
+        },
+        {
+          "id": "heme-mds-2026-pnh",
+          "heading": "Aplasia with hemolysis: when to investigate PNH",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-pnh-p1",
+              "text": "New hemoglobin decline, dark urine, abdominal pain and rising LDH in an aplastic-anemia patient should prompt assessment for hemolysis and emergence or expansion of a PNH clone. Relative preservation of WBC and platelets compared with the hemoglobin decline helps avoid attributing every change to generalized worsening aplasia."
+            },
+            {
+              "id": "heme-mds-2026-pnh-p2",
+              "text": "The key test is peripheral-blood flow cytometry using an appropriate PNH-clone assay. Reticulocytes, bilirubin, haptoglobin and investigation of other hemolytic causes complement it. A cyclosporine level or repeat biopsy may address other questions but does not replace targeted PNH testing."
+            }
+          ]
+        },
+        {
+          "id": "heme-mds-2026-prca",
+          "heading": "Low reticulocytes in sickle cell disease: PRCA and parvovirus B19",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-prca-p1",
+              "text": "In sickle cell disease, a sharp hemoglobin fall with very low reticulocytes and relatively preserved platelets or myeloid cells suggests transient aplastic crisis. Parvovirus B19 suppresses erythroid precursors; giant pronormoblasts are a useful clue in context. Do not confuse this pattern with generalized aplastic-anemia pancytopenia."
+            },
+            {
+              "id": "heme-mds-2026-prca-p2",
+              "text": "In an immunocompetent patient, transient B19-associated crisis is generally managed with support and RBC transfusion when clinically required; transfusion does not inherently worsen the crisis. IVIG is not routine for every transient sickle-cell aplastic crisis and is more relevant to persistent infection with immune deficiency. Severe anemia with absent erythroid precursors should be correlated with appropriate B19 testing and immune status."
+            }
+          ]
+        },
+        {
+          "id": "heme-mds-2026-mds-diagnosis",
+          "heading": "MDS: cytopenia, dysplasia and clonality",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-mds-diagnosis-p1",
+              "text": "Suspect MDS in persistent unexplained cytopenia, often with macrocytosis, dysplasia of one or more lineages and clonal evidence. Hypogranular or hyposegmented neutrophils and abnormal megakaryocytes are clues; blast count, cytogenetics and molecular studies inform diagnosis and risk. First assess B12/folate deficiency, drugs, infection and other mimics. An isolated dysplastic feature or macrocytosis alone is insufficient."
+            },
+            {
+              "id": "heme-mds-2026-mds-diagnosis-p2",
+              "text": "MDS with del(5q) may cause anemia with relatively preserved or increased platelets and hypolobated megakaryocytes. Increased blasts, chromosome 7 abnormalities and a complex karyotype are concerning findings. Interpret genetic patterns and co-mutations using an explicit classification and risk system; one finding cannot replace comprehensive assessment. Prior chemotherapy or radiotherapy raises the possibility of a therapy-related myeloid neoplasm."
+            }
+          ]
+        },
+        {
+          "id": "heme-mds-2026-mds-treatment",
+          "heading": "MDS treatment must follow risk and treatment goals",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-mds-treatment-p1",
+              "text": "Higher-risk MDS treatment aims not only to improve cytopenias but to limit progression and assess transplant feasibility. Azacitidine and decitabine are hypomethylating agents; azacitidine has shown a survival benefit in selected higher-risk populations. Do not generalize that evidence to every agent or every lower-risk patient. AML-type 7+3 induction is not automatic for all older MDS patients; risk, function, genetics and goals determine the route."
+            },
+            {
+              "id": "heme-mds-2026-mds-treatment-p2",
+              "text": "Allogeneic transplantation is the only approach with potential to eradicate MDS, but timing and suitability depend on disease risk, patient fitness, donor availability and the center’s plan. Chronologic age alone does not determine the decision. Lenalidomide may treat transfusion-dependent anemia in selected del(5q) MDS; interpret its place with TP53 status and other features rather than as a universal MDS drug."
+            }
+          ]
+        },
+        {
+          "id": "heme-mds-2026-mds-anemia",
+          "heading": "Lower-risk MDS: blood-count response is not the same as survival benefit",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-mds-anemia-p1",
+              "text": "For anemia in lower-risk MDS, goals may be symptom relief and reduced RBC-transfusion needs. Consider ESAs in selected patients according to endogenous EPO and transfusion burden; absence of these data does not justify universal treatment. Iron, B12 or folate supplementation addresses a documented deficiency rather than replacing an MDS evaluation."
+            },
+            {
+              "id": "heme-mds-2026-mds-anemia-p2",
+              "text": "A hemoglobin response or reduced transfusion dependence is not the same as proven overall-survival benefit. ESA responses are more likely with lower endogenous EPO and lower transfusion burden; define the goal and reassess response and toxicity. Newer options such as luspatercept and imetelstat have selected roles influenced by phenotype, SF3B1/ring sideroblast status, prior therapy and licensing criteria. Reduced transfusion needs must not automatically be described as prolonged survival."
+            }
+          ]
+        },
+        {
+          "id": "heme-mds-2026-limitations",
+          "heading": "Summary algorithm: diagnosis, treatment goals and monitoring",
+          "paragraphs": [
+            {
+              "id": "heme-mds-2026-limitations-p1",
+              "text": "The bedside algorithm starts with three questions: which lineages are reduced, what is the reticulocyte response, and what pattern does marrow show in cellularity, dysplasia, blasts and clonality? Hypocellular pancytopenia directs attention toward aplasia and inherited failure; isolated anemia with very low reticulocytes points toward PRCA; persistent cytopenia with dysplasia and clonality requires MDS assessment. Concurrent fever, bleeding or symptomatic anemia needs immediate support."
+            },
+            {
+              "id": "heme-mds-2026-limitations-p2",
+              "text": "After diagnosis, connect treatment to its goal: restore hematopoiesis with transplantation or immunosuppression in severe aplasia; reduce symptoms and transfusion burden while monitoring lower-risk MDS; control disease and assess potentially curative treatment in higher-risk MDS. Improved counts do not end follow-up. Reassess response, transfusion dependence, infection, toxicity and signs of clonal evolution over time."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "Private resident-level lesson draft with independent teaching prose and explicit references. Source checks on 1 December 2026 focused on revised claims and do not independently validate every legacy claim. The conceptual scope aligns with Harrison 22e (2025), but subscription chapter text was unavailable; no direct quotation, page reference or page-by-page concordance is claimed. Guidelines retain their actual dates and evidence types. Formal physician approval has not been recorded. Sections lacking retrievable citations are labelled as legacy text requiring review. Existing library assessments and flashcards are preserved and are not duplicated here.",
+      "sources": [
+        {
+          "id": "bsh-aplastic-2024",
+          "title": "BSH guideline: diagnosis and management of adult aplastic anaemia (2024)"
+        },
+        {
+          "id": "nccn-mds-insights-2025",
+          "title": "NCCN Guidelines Insights: Myelodysplastic Syndromes, Version 2.2025"
+        },
+        {
+          "id": "nci-mds-pdq",
+          "title": "NCI PDQ: Myelodysplastic Syndromes Treatment, health professional version"
+        },
+        {
+          "id": "pdf-aplastic-mds-5e4acb2ab2fb",
+          "title": "User-supplied question-bank PDF: aplastic anemia and MDS (18 questions)"
+        }
+      ]
+    }
+  },
   "assessmentRevisions": {}
 }

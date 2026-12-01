@@ -844,6 +844,234 @@
       ]
     }
   ],
-  "i18n": {},
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "rsa-l-orientation",
+          "heading": "Recognize the pattern before naming the disease",
+          "paragraphs": [
+            {
+              "id": "rsa-p-orientation-1",
+              "text": "This lesson covers neuropathic arthropathy, blood disorders, iron overload, hypertrophic osteoarthropathy, lipid disorders, PVNS and acromegaly. Destruction does not always track pain or inflammation: Charcot can cause severe destruction with little pain, while hemarthrosis, PVNS and synovial infarction may all produce joint swelling."
+            },
+            {
+              "id": "rsa-p-orientation-2",
+              "text": "Interpret bloody, noninflammatory or even neutrophil-rich synovial fluid within its clinical context. In sickle cell disease, a sterile neutrophilic effusion after synovial infarction can resemble infection; that observation alone does not exclude infection. Examination alone also cannot always distinguish hemarthrosis from a septic joint in hemophilia."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-charcot",
+          "heading": "Charcot: destruction with loss of protective sensation",
+          "paragraphs": [
+            {
+              "id": "rsa-p-charcot-1",
+              "text": "Charcot neuroarthropathy is progressive bone and joint destruction in the setting of neuropathy and loss of protective sensation. Diabetes is a common setting, and the foot and ankle, particularly the midfoot, are important sites. The foot can be warm, swollen and red despite pain that seems mild relative to the injury. Minor trauma, fracture or dislocation can initiate or reveal the process; absence of severe pain does not make continued loading safe."
+            },
+            {
+              "id": "rsa-p-charcot-2",
+              "text": "A warm, swollen foot with little pain, reduced vibration or touch sensation and loss of the arch supports this pattern. Advanced disease may produce a convex rocker-bottom foot, prominent osteophytes and callus over metatarsal heads. Callus and ulceration can lead to infection and osteomyelitis; Charcot does not exclude concurrent infection."
+            },
+            {
+              "id": "rsa-p-charcot-3",
+              "text": "Early radiographs may show joint-space loss, subchondral sclerosis, osteophytes and effusion, followed by fragmentation, dislocation, collapse and bony disorganization. Destructive tarsometatarsal changes are associated with Lisfranc injury. Synovial fluid is usually noninflammatory and may be yellow, bloody or contain cartilage and bone fragments."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-charcot-workup",
+          "heading": "Diabetic foot: distinguish Charcot from osteomyelitis",
+          "paragraphs": [
+            {
+              "id": "rsa-p-charcot-workup-1",
+              "text": "Charcot and osteomyelitis can both cause a warm swollen foot and increased bone-scan uptake; technetium scintigraphy alone is insufficiently specific. Ulcer presence and depth, contact with bone, inflammatory markers and initial radiographs clarify infection probability. If doubt persists, MRI evaluates bone and soft tissue; Charcot-related marrow edema can reduce its specificity."
+            },
+            {
+              "id": "rsa-p-charcot-workup-2",
+              "text": "For suspected diabetic-foot osteomyelitis that remains uncertain after examination, laboratory testing and radiographs, MRI is the usual advanced study. When MRI cannot be performed or is equivocal because of Charcot, labeled-leukocyte imaging, FDG-PET or SPECT may help according to availability and local expertise. Selected cases require bone sampling for culture and histology. Absence of fever or low inflammatory markers, particularly in a vulnerable host, does not categorically exclude infection."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-charcot-treatment",
+          "heading": "Charcot treatment: mechanical protection",
+          "paragraphs": [
+            {
+              "id": "rsa-p-charcot-treatment-1",
+              "text": "Do not defer mechanical protection while completing the evaluation of suspected active Charcot. Appropriate immobilization and offloading, commonly with a knee-high device under diabetic-foot-team supervision, are essential to prevent deformity. Assistive devices can reduce loading; consider device type, ulcer risk and patient capacity. Treatment is not fixed at 8 weeks and may take months. Inflammatory remission, skin temperature, imaging and function guide transition to protective footwear or bracing."
+            },
+            {
+              "id": "rsa-p-charcot-treatment-2",
+              "text": "Successful treatment of the underlying disease generally does not reverse established joint injury. Fusion can improve pain and function in an unstable joint. Stabilization also matters in hereditary sensory neuropathy; chronic painless swelling should not automatically be labeled gout or infection."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-sickle",
+          "heading": "Sickle cell disease: infarction, infection and AVN",
+          "paragraphs": [
+            {
+              "id": "rsa-p-sickle-1",
+              "text": "Dactylitis, or hand–foot syndrome, usually occurs before age 5. Diffuse swelling, warmth and tenderness of hands and feet last approximately 1–3 weeks and often resolve with little or no permanent injury. Transient radiographs may show periosteal elevation and subperiosteal new bone."
+            },
+            {
+              "id": "rsa-p-sickle-2",
+              "text": "In sickle cell disease, bone pain and effusion can result from infarction and sterile inflammation, but actively evaluate infection. Salmonella is classically associated with osteomyelitis, particularly long bones; Staphylococcus aureus is also important, and staphylococci and streptococci are major causes of septic arthritis. A crisis may produce a noninflammatory or even sterile neutrophilic effusion, but fluid appearance alone cannot justify omitting cultures and infection assessment."
+            },
+            {
+              "id": "rsa-p-sickle-3",
+              "text": "Femoral-head AVN can cause mechanical hip pain and restricted movement. Radiographs may show increased density, patchy changes and later flattening; MRI is more sensitive early. Hip replacement can be considered for severe destruction with pain and functional loss. Sickle cell disease excludes neither gout nor other crystal disease; assess crystals and culture an acutely swollen joint according to clinical probability."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-hemophilia",
+          "heading": "Hemophilia: hemarthrosis versus infection",
+          "paragraphs": [
+            {
+              "id": "rsa-p-hemophilia-1",
+              "text": "Spontaneous hemarthrosis in untreated hemophilia can begin after age 1, and recurrent bleeding can cause deforming arthropathy, fibrosis and limited motion. Knees, ankles and elbows are common sites. Bleeding itself can produce warmth, swelling, tenderness and even a low-grade fever."
+            },
+            {
+              "id": "rsa-p-hemophilia-2",
+              "text": "Hemarthrosis-related swelling may persist for days, with full function returning later; an effusion remaining at 48 hours alone does not establish infection. Fever, disproportionate or increasing pain, systemic symptoms and an inadequate hemostatic response should increase concern for septic arthritis. Investigation must not depend on crossing one fixed temperature threshold."
+            },
+            {
+              "id": "rsa-p-hemophilia-3",
+              "text": "Suspected septic arthritis requires immediate coordination with hematology for hemostatic coverage and the joint team for sampling. With appropriate coverage, perform aseptic arthrocentesis, culture and fluid analysis, and initiate suitable empiric antibiotics without dangerous delay; an unstable patient should not remain untreated while every investigation is completed. Hemophilia is not an absolute contraindication to arthrocentesis, but routine aspiration of every hemarthrosis is not recommended."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-hemophilia-management",
+          "heading": "Bleeding control, analgesia and chronic complications",
+          "paragraphs": [
+            {
+              "id": "rsa-p-hemophilia-management-1",
+              "text": "Control bleeding promptly with hemostatic treatment matched to hemophilia type, inhibitor history and current prophylaxis. Without an inhibitor, factor VIII or IX replacement is central; with inhibitors, a bypassing agent such as rFVIIa or aPCC is selected with the hemophilia center. Emicizumab changes bypassing-agent selection and safety, and aPCC must not be used without considering this background. Temporary joint protection, a comfortable position and gradual rehabilitation after hemostasis are important; prolonged immobilization or a forced position can impair function."
+            },
+            {
+              "id": "rsa-p-hemophilia-management-2",
+              "text": "Paracetamol is often the preferred initial analgesic. Nonselective NSAIDs such as naproxen are generally unsuitable because of platelet effects and bleeding risk. Selective COX-2 agents do not have the same platelet effect, but still require cardiovascular, kidney and gastrointestinal risk assessment and the shortest effective course. Chronic synovitis with recurrent bleeding may prompt synovectomy or radiosynovectomy; severe destruction with disabling pain may warrant replacement. Every intervention needs a hemostatic plan."
+            },
+            {
+              "id": "rsa-p-hemophilia-management-3",
+              "text": "Iliopsoas bleeding may hold the hip in painful flexion while rotation remains preserved, differing from intra-articular disease. Simple aspiration of a hemorrhagic muscle cyst can worsen bleeding. Secondary infection of such a collection may require drainage after correction of the factor deficiency."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-iron",
+          "heading": "Hemochromatosis: osteoarthritis in an unusual distribution",
+          "paragraphs": [
+            {
+              "id": "rsa-p-iron-1",
+              "text": "Mechanical pain, brief morning stiffness and bilateral bony enlargement of the second and third MCP joints should suggest iron overload. The pattern resembles osteoarthritis, but the distribution is atypical for primary OA. Larger joints can become involved later."
+            },
+            {
+              "id": "rsa-p-iron-2",
+              "text": "Joint-space narrowing, subchondral sclerosis and cysts, and hook-like MCP osteophytes support the pattern, although hook osteophytes are not absolutely specific. Synovial fluid is usually noninflammatory, while CPP deposition in some patients can cause acute CPP arthritis."
+            },
+            {
+              "id": "rsa-p-iron-3",
+              "text": "Measure iron, TIBC and ferritin and calculate transferrin saturation. Elevated transferrin saturation helps early recognition; elevated ferritin alone is not specific for iron overload. Negative RF does not establish hemochromatosis; integrate the joint distribution and imaging."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-hoa",
+          "heading": "HOA and paraneoplastic presentation",
+          "paragraphs": [
+            {
+              "id": "rsa-p-hoa-1",
+              "text": "Hypertrophic osteoarthropathy (HOA) features clubbing and, in advanced stages, periosteal new bone. Bone involvement is often bilateral and symmetric. Wrists, ankles and knees are more often symptomatic than the small hand joints, and synovial fluid is generally noninflammatory."
+            },
+            {
+              "id": "rsa-p-hoa-2",
+              "text": "Primary HOA, or pachydermoperiostosis, can begin around puberty with thick, coarse, oily skin and excessive sweating. Secondary HOA is more common and is associated with intrathoracic malignancy, chronic suppurative lung disease, selected hypoxemic disorders, congenital heart disease and hepatopulmonary syndrome. The prominent skin changes of primary HOA are not typical of the secondary form."
+            },
+            {
+              "id": "rsa-p-hoa-3",
+              "text": "Long-bone or joint pain with clubbing and periostosis suggests HOA; pain or effusion can precede obvious clubbing. Dependency-related worsening and improvement with elevation are clues. Investigate lung carcinoma, pleural disease and chronic cardiopulmonary causes. A proposed mechanism involves megakaryocyte or platelet passage and release of mediators such as PDGF and VEGF; this model does not replace identifying the underlying cause."
+            },
+            {
+              "id": "rsa-p-hoa-4",
+              "text": "Treat HOA by controlling its cause, such as a lung tumor or chronic suppurative infection, while relieving pain and improving function. Concurrent pneumonia or other infection needs independent clinical assessment and treatment. HOA effusions are generally not highly inflammatory, but one cell count does not establish the diagnosis; aspirate and investigate when infection or crystals are suspected."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-lipid",
+          "heading": "Manifestations related to lipid disorders and medication",
+          "paragraphs": [
+            {
+              "id": "rsa-p-lipid-1",
+              "text": "In familial hypercholesterolemia, migratory recurrent episodes of pain or swelling lasting days to 2 weeks have been described, with recovery between attacks and no joint destruction. Achilles or patellar tendinitis may precede xanthomas. Tendon xanthomas lie within tendon fibers, whereas tuberous xanthomas form subcutaneous masses over extensor surfaces."
+            },
+            {
+              "id": "rsa-p-lipid-2",
+              "text": "Selected severe inherited lipid disorders with xanthomas can cause transient joint or periarticular pain without clear crystal arthritis. Establish the pain site, objective swelling and synovial-fluid characteristics; a single WBC count does not define the pattern. Positive ASO alone does not establish a rheumatic cause and must not override xanthoma, tendon and recurrence clues."
+            },
+            {
+              "id": "rsa-p-lipid-3",
+              "text": "Lipid disorders require appropriate cardiovascular treatment, but distinguish medication-related muscle injury from joint disease. Statins can cause myalgia or myopathy; persistent proximal weakness and elevated CK after withdrawal should prompt assessment for immune-mediated necrotizing myopathy and anti-HMGCR. Niacin and bempedoic acid can be associated with hyperuricemia or gout; do not automatically attribute new pain to the existing disorder."
+            },
+            {
+              "id": "rsa-p-lipid-4",
+              "text": "Do not generalize rare musculoskeletal manifestations of severe inherited lipid disorders to every common mixed hyperlipidemia. Selected patients may have mild inflammatory or periarticular patterns, so not every attack must produce noninflammatory fluid. With objective inflammation, investigate common causes such as crystal arthritis, inflammatory rheumatic disease or infection before attributing it to lipids."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-pvns",
+          "heading": "PVNS: proliferative synovium and bloody fluid",
+          "paragraphs": [
+            {
+              "id": "rsa-p-pvns-1",
+              "text": "Slowly progressive swelling of a large joint or tendon sheath, especially with bloody fluid, suggests PVNS. This process is associated with tenosynovial proliferation and the CSF-1 pathway and lies within the tenosynovial giant-cell tumor spectrum. The knee is common, but ankle, wrist and tendon sheaths can also be involved."
+            },
+            {
+              "id": "rsa-p-pvns-2",
+              "text": "In diffuse tenosynovial giant-cell tumor, formerly termed PVNS, hemosiderin causes low signal and blooming on susceptibility-sensitive sequences such as gradient echo. Erosions, subchondral cysts and sometimes joint-space loss can occur; fluid may be bloody. Imaging and, when needed, histology clarify diagnosis. Resectable disease may require surgery such as synovectomy; recurrent or unresectable disease needs a separate specialist decision."
+            }
+          ]
+        },
+        {
+          "id": "rsa-l-acromegaly",
+          "heading": "Acromegaly and the metabolic differential",
+          "paragraphs": [
+            {
+              "id": "rsa-p-acromegaly-1",
+              "text": "Acromegalic arthropathy generally produces noninflammatory fluid; chondrocalcinosis and CPP crystal release can trigger CPP arthritis. Joint pain may persist after acromegaly treatment. Back pain is common, and radiographs can show normal or widened disc spaces, anterior osteophytes and ligament calcification, overlapping with DISH."
+            },
+            {
+              "id": "rsa-p-acromegaly-2",
+              "text": "In acromegaly, proximal weakness may coexist with normal CK and EMG; weakness alone does not establish inflammatory myositis. Soft-tissue enlargement can compress the median nerve and cause carpal tunnel syndrome, and vascular symptoms can occur. CPP arthritis in acromegaly or hemochromatosis, joint infection in hemophilia or sickle cell disease, and sterile effusion after infarction have different pathways. An underlying metabolic diagnosis does not replace evaluating the acute problem."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "An independent lesson for private internal-medicine resident study. Prose and selected important references were reviewed on 1 December 2026. Its conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were unavailable; page-by-page matching or direct quotation is not claimed. External checks are bounded to the cited sections and do not certify every legacy statement or assessment key. Sources retain their actual dates and types. Draft: formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "systemic-arthritis-qbank-6e9b7f5a",
+          "title": "User-supplied Persian question bank: arthritis with systemic disease and other arthritides"
+        },
+        {
+          "id": "charcot-iwgdf-2023-verified",
+          "title": "IWGDF Guidelines on diagnosis and treatment of active Charcot neuro-osteoarthropathy (2023)"
+        },
+        {
+          "id": "dfi-iwgdf-idsa-2023-verified",
+          "title": "IWGDF/IDSA Guidelines on the Diagnosis and Treatment of Diabetes-related Foot Infections (2023)"
+        },
+        {
+          "id": "hemophilia-joint-ukhcdo-2017-reference",
+          "title": "UKHCDO guideline: management of acute joint bleeds and chronic synovitis in haemophilia"
+        }
+      ]
+    }
+  },
   "assessmentRevisions": {}
 }

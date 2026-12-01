@@ -53,7 +53,7 @@ assert.equal(value.writes[1].review_revision,4);assert.equal(value.writes[1].sta
 assert.deepEqual(value.writes[1].draft_json.mcqDrafts[0].sourcePages,[1]);
 assert.equal(value.writes[1].draft_json.generation.clinicalReview,'pending_teacher');
 
-for(const prose of ['طبق سؤال ۱۲ این درمان انتخاب می‌شود.','در متن فایل آمده است.','According to question 12, use this treatment.']){
+for(const prose of ['طبق سؤال ۱۲ این درمان انتخاب می‌شود.','پرسش‌های۲۷ و ۲۸ مطرح شده‌اند.','در متن فایل آمده است.','According to question 12, use this treatment.']){
   const previous={...lesson,lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:['متن قبلی محفوظ است.']}]};
   const rejected=await run({outputs:['lesson'],draftJson:{documentExtraction:extraction,...previous},responses:[{lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:[prose]}]}]});
   assert.equal(rejected.result.code,'lesson_source_narration');

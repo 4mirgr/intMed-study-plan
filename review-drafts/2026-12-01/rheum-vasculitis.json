@@ -1006,6 +1006,246 @@
       ]
     }
   ],
-  "i18n": {},
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "vasc-l-approach",
+          "heading": "1. Diagnose from the organ pattern",
+          "paragraphs": [
+            {
+              "id": "vasc-l-approach-p1",
+              "text": "Palpable purpura, particularly with neuropathy, hematuria, respiratory symptoms or abdominal pain, warrants evaluation for systemic vasculitis. Integrating organs is more informative than a single positive test: refractory sinusitis with pulmonary nodules or cavities and glomerulonephritis suggests GPA; asthma with eosinophilia and mononeuritis multiplex suggests EGPA; hypertension with postprandial abdominal pain and limb ischemia suggests PAN."
+            },
+            {
+              "id": "vasc-l-approach-p2",
+              "text": "Review drugs and infection history, examine skin and nerves, measure blood pressure, and assess urinalysis and creatinine alongside pulmonary findings. Normal creatinine does not exclude active glomerulonephritis. In pulmonary hemorrhage with kidney dysfunction, ANCA is part of targeted investigation, but a positive result does not replace clinical and tissue assessment."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-anatomy",
+          "heading": "2. Vessel size and injury mechanisms",
+          "paragraphs": [
+            {
+              "id": "vasc-l-anatomy-p1",
+              "text": "GCA and Takayasu are large-vessel patterns. PAN affects small and medium arteries; renal injury reflects arterial hypertension and ischemia rather than glomerulonephritis. Glomerulonephritis, venulitis, granulomas or pulmonary arterial involvement in an apparent PAN phenotype should suggest another diagnosis. Visceral microaneurysms are supportive, but their absence does not exclude PAN."
+            },
+            {
+              "id": "vasc-l-anatomy-p2",
+              "text": "Immune-complex deposition is central in IgA vasculitis and cryoglobulinemic vasculitis. In AAV, including GPA, MPA and EGPA, renal lesions may be pauci-immune. MPA is necrotizing small-vessel vasculitis with glomerulonephritis and pulmonary capillaritis; absence of granulomatous inflammation and a destructive upper-airway pattern helps distinguish it from GPA."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-anca",
+          "heading": "3. ANCA supports diagnosis, not automatic treatment changes",
+          "paragraphs": [
+            {
+              "id": "vasc-l-anca-p1",
+              "text": "Interpret PR3-ANCA and MPO-ANCA within the clinical phenotype. MPO predominates in MPA; EGPA is not always ANCA-positive, and positive cases usually have MPO specificity. Negative PR3 does not independently exclude GPA in a patient with sinusitis, pulmonary lesions and renal findings. A p-ANCA pattern without MPO specificity can occur outside vasculitis; the pattern name alone is not a diagnosis."
+            },
+            {
+              "id": "vasc-l-anca-p2",
+              "text": "A rising ANCA titer in an asymptomatic patient with stable urine and kidney function is insufficient to declare relapse or intensify immunosuppression. Relapse requires objective activity. Infection, drug toxicity and chronic damage can mimic active vasculitis; even elevated ESR or CRP must be interpreted with these alternatives and examination."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-biopsy",
+          "heading": "4. Selecting tissue and imaging",
+          "paragraphs": [
+            {
+              "id": "vasc-l-biopsy-p1",
+              "text": "Direct biopsy to an actually involved organ. In PAN, a symptomatic skin nodule or involved nerve and muscle may support diagnosis; visceral arterial imaging is useful when suitable tissue is unavailable. An aneurysm is neither required nor independently specific. In a young patient with reduced pulses, unequal arm pressures or bruits, investigate the large vessels with appropriate vascular imaging."
+            },
+            {
+              "id": "vasc-l-biopsy-p2",
+              "text": "Upper-airway biopsy in GPA may show only nonspecific inflammation; lung biopsy can reveal necrotizing granulomatous vasculitis, and kidney biopsy can show pauci-immune glomerulonephritis. Select tissue by the active organ, accessibility, diagnostic yield and procedural risk. In a pulmonary–renal syndrome, kidney biopsy can sometimes provide key information at lower risk than surgical lung biopsy. Biopsy should not needlessly delay treatment of an organ-threatening emergency."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-aav-severity",
+          "heading": "5. Grade AAV by threatened organ injury",
+          "paragraphs": [
+            {
+              "id": "vasc-l-aav-severity-p1",
+              "text": "Grade AAV by the risk of organ injury rather than creatinine or ANCA titer alone. Active glomerulonephritis with RBC casts or dysmorphic erythrocytes may threaten the kidney before creatinine rises substantially. Alveolar hemorrhage, cardiac or CNS involvement and mesenteric ischemia are other important manifestations. A pulmonary nodule without hemorrhage or respiratory impairment is not automatically in the same severity category and requires contextual assessment."
+            },
+            {
+              "id": "vasc-l-aav-severity-p2",
+              "text": "Limited sinonasal disease without threatened organ function or life differs from active glomerulonephritis. Severity influences induction treatment; a normal image or creatinine at one visit does not replace evaluation of all involved organs. Before escalating treatment, distinguish infection and fixed damage, such as scar-related airway stenosis, from active inflammation."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-induction",
+          "heading": "6. Remission induction and limits of generalization",
+          "paragraphs": [
+            {
+              "id": "vasc-l-induction-p1",
+              "text": "Organ- or life-threatening active GPA or MPA is generally induced with glucocorticoids plus rituximab or cyclophosphamide; rituximab is often preferred for relapse. Avacopan with either agent may reduce glucocorticoid exposure, but is not standalone replacement immunosuppression. Severity, relapse, fertility, infection risk and kidney function guide selection. Combined rituximab and cyclophosphamide is not routine for every patient and requires specialist assessment in selected severe disease."
+            },
+            {
+              "id": "vasc-l-induction-p2",
+              "text": "Non-organ-threatening GPA or MPA still requires effective inflammatory control. EULAR 2022 recommends glucocorticoids with rituximab, with methotrexate or mycophenolate considered as alternatives; methotrexate requires attention to kidney function and contraindications. Cyclophosphamide is usually less justified in this group. Etanercept is not effective GPA maintenance treatment, and glucocorticoid tapering must follow response and safety."
+            },
+            {
+              "id": "vasc-l-induction-p3",
+              "text": "Plasma exchange is not routine treatment for all AAV or every episode of alveolar hemorrhage. In active glomerulonephritis with high kidney-failure risk, such as creatinine above approximately 300 µmol/L in the EULAR 2022 framework, potential renal benefit can be weighed against infection risk and individual circumstances. AAV with anti-GBM overlap is distinct and generally warrants an anti-GBM-directed strategy, including plasma exchange. Coordinate sessions with rituximab because plasma exchange can remove the drug."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-maintenance",
+          "heading": "7. Maintaining remission and treatment safety",
+          "paragraphs": [
+            {
+              "id": "vasc-l-maintenance-p1",
+              "text": "After GPA or MPA remission, prevent relapse with less toxicity. Rituximab is the EULAR 2022 preferred maintenance option; azathioprine or methotrexate are suitable alternatives in selected patients. Maintenance after new disease commonly lasts approximately 24–48 months, with longer treatment considered for relapsing or high-risk disease according to toxicity and patient preference. Decisions about the next dose should use clinical and immune status, not ANCA titers alone."
+            },
+            {
+              "id": "vasc-l-maintenance-p2",
+              "text": "Low IgG with recurrent infection during rituximab is important clinical toxicity, requiring reassessment and possible immunoglobulin replacement. Measuring immunoglobulins before rituximab courses is useful; an IgG value alone does not mandate IVIG. PJP prophylaxis with TMP-SMX or an appropriate alternative matters with rituximab, cyclophosphamide or high-dose glucocorticoids. Its duration depends on the drug, steroid dose, blood counts and immune recovery."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-egpa",
+          "heading": "8. EGPA: asthma, eosinophilia and organ injury",
+          "paragraphs": [
+            {
+              "id": "vasc-l-egpa-p1",
+              "text": "Consider EGPA with asthma, eosinophilia, rhinosinusitis and vasculitic features such as purpura or mononeuritis multiplex. Pulmonary infiltrates can migrate. Histology may show eosinophilic infiltration, granulomas and vasculitis. Negative ANCA does not prevent the diagnosis. Kidney involvement is less frequent than in GPA or MPA but remains important when present."
+            },
+            {
+              "id": "vasc-l-egpa-p2",
+              "text": "Cardiac disease, including myocarditis or eosinophilic cardiomyopathy, is a major EGPA risk factor; echocardiography and, when needed, cardiac MRI complete evaluation. Organ- or life-threatening disease may require glucocorticoids plus cyclophosphamide, or rituximab in selected circumstances. Severity and organ involvement govern treatment; negative ANCA does not exclude severe cardiac or other disease."
+            },
+            {
+              "id": "vasc-l-egpa-p3",
+              "text": "Mepolizumab inhibits IL-5 and has a role in relapsing or refractory EGPA without active organ- or life-threatening disease; it should not be used alone as rescue treatment for severe vasculitis. Benralizumab targets the IL-5 receptor and has US approval for adult EGPA since 2024. MANDARA tested noninferiority to mepolizumab in relapsing or refractory disease, not superiority. Select therapy by phenotype, background treatment, safety and availability."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-pan",
+          "heading": "9. PAN: visceral arterial and neurologic disease",
+          "paragraphs": [
+            {
+              "id": "vasc-l-pan-p1",
+              "text": "Postprandial abdominal pain, hypertension, weight loss, skin nodules, livedo, testicular pain and wrist or foot drop form a PAN pattern. Creatinine can rise while urine sediment remains relatively bland, consistent with renal arterial disease. ANCA is usually negative. Absence of pulmonary manifestations and glomerulonephritis helps distinguish PAN from GPA or MPA."
+            },
+            {
+              "id": "vasc-l-pan-p2",
+              "text": "For severe PAN with visceral ischemia or important neurologic or other organ injury, glucocorticoids with cyclophosphamide are a principal induction strategy. Blood-pressure control also protects organs. Establish HBV status: antiviral suppression of viral replication is central in HBV-PAN, and immunosuppressive intensity and duration must be considered in that context. Plasma exchange can be part of selected HBV-PAN strategies, not treatment for all PAN."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-iga",
+          "heading": "10. IgA vasculitis and renal follow-up",
+          "paragraphs": [
+            {
+              "id": "vasc-l-iga-p1",
+              "text": "Palpable purpura over the buttocks and lower limbs with arthralgia, abdominal pain and renal findings suggests IgA vasculitis. Skin biopsy may show leukocytoclastic vasculitis with IgA and C3 deposition. Serum complement and platelets are usually normal; a normal serum IgA does not exclude disease. Renal involvement in adults can be more frequent and severe and requires careful follow-up."
+            },
+            {
+              "id": "vasc-l-iga-p2",
+              "text": "Mild IgA vasculitis may improve with symptomatic care and surveillance. Glucocorticoids can reduce abdominal pain or selected inflammatory symptoms, but this does not establish prevention of nephritis or relapse. Follow blood pressure, proteinuria and kidney function. RPGN with rapidly declining function is a distinct organ-threatening presentation needing urgent specialist assessment for biopsy and immunosuppressive treatment."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-cryo",
+          "heading": "11. Cryoglobulinemia: low C4 and positive RF",
+          "paragraphs": [
+            {
+              "id": "vasc-l-cryo-p1",
+              "text": "Palpable purpura, weakness, arthralgia, neuropathy and glomerulonephritis, particularly with very low C4 and high RF, suggest cryoglobulinemic vasculitis. Cryoglobulins precipitate in the cold and can be monoclonal or polyclonal. Investigate HCV, lymphoproliferative disorders and connective-tissue disease; protein electrophoresis and cryoglobulin testing are targeted investigations in this phenotype."
+            },
+            {
+              "id": "vasc-l-cryo-p2",
+              "text": "Kidney disease in cryoglobulinemia often has an MPGN pattern. Direct-acting antiviral therapy is fundamental in active HCV; severe or persistent vasculitis may also need rituximab and other supportive or specific treatment concurrently or subsequently. Falling viral RNA alone does not prove vascular inflammation has resolved; follow skin lesions, neuropathy, proteinuria and kidney function independently."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-cutaneous-drug",
+          "heading": "12. Skin-limited and drug-induced vasculitis",
+          "paragraphs": [
+            {
+              "id": "vasc-l-cutaneous-drug-p1",
+              "text": "Leukocytoclastic vasculitis is a histologic pattern. First assess drugs, infection, underlying disease and systemic involvement. Lower-limb-limited purpura with normal urine and creatinine and no other organ features is more consistent with skin-limited disease. Self-limited cases may need only symptomatic care; persistent cases may use dapsone, colchicine, hydroxychloroquine or other agents according to severity and risk. Cyclophosphamide toxicity generally makes it inappropriate for idiopathic skin-limited disease."
+            },
+            {
+              "id": "vasc-l-cutaneous-drug-p2",
+              "text": "PTU and hydralazine can cause ANCA-associated vasculitis. A medication timeline preceding purpura, glomerulonephritis or pulmonary hemorrhage supports the possibility. Withdraw the trigger; organ severity determines the need for immunosuppression. In severe drug-induced disease, controlling inflammation and then tapering by response is not necessarily the same as long-term maintenance for every primary AAV case."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-gca-pmr",
+          "heading": "13. GCA, threatened vision and PMR",
+          "paragraphs": [
+            {
+              "id": "vasc-l-gca-pmr-p1",
+              "text": "In a person over 50, new headache, scalp tenderness, jaw claudication or visual disturbance should prompt concern for GCA. Shoulder- and pelvic-girdle pain and stiffness can reflect associated PMR. Amaurosis fugax or threatened vision is an emergency: do not delay treatment for biopsy or imaging. Intravenous glucocorticoid pulses with urgent ophthalmic and rheumatologic assessment may be preferred for threatened vision; without cranial ischemia, high-dose oral glucocorticoids are generally used."
+            },
+            {
+              "id": "vasc-l-gca-pmr-p2",
+              "text": "Tocilizumab can reduce glucocorticoid exposure and relapse in GCA, not only after fracture or recurrence; initial or later use depends on severity, toxicity, availability and patient preference. Methotrexate is a steroid-sparing alternative in selected circumstances. A small isolated ESR rise without new symptoms does not independently justify escalation; assess infection and alternatives. Aspirin is not automatic for every patient: the vascular indication and bleeding risk matter."
+            },
+            {
+              "id": "vasc-l-gca-pmr-p3",
+              "text": "Isolated PMR usually responds to low-to-moderate prednisone doses, often approximately 12.5–25 mg/day initially, followed by tapering according to response and relapse. Inadequate response should prompt reassessment for a different diagnosis, comorbidity or GCA. This is not the dose strategy for GCA with threatened vision. In selected patients with inadequate response or relapse during tapering, IL-6 inhibition such as sarilumab can be considered; it is not universal first-line treatment."
+            }
+          ]
+        },
+        {
+          "id": "vasc-l-takayasu-airway",
+          "heading": "14. Takayasu and focal GPA airway complications",
+          "paragraphs": [
+            {
+              "id": "vasc-l-takayasu-airway-p1",
+              "text": "Consider Takayasu in a young woman with constitutional symptoms followed by reduced pulses, unequal arm pressures, carotid or subclavian bruits or cerebral ischemia. Symmetric pulses alone do not exclude it. Vascular imaging may show wall irregularity, stenosis, poststenotic dilatation or aneurysm. Control inflammation and define disease extent before elective vascular intervention; outside emergencies, revascularization is generally undertaken after inflammatory control."
+            },
+            {
+              "id": "vasc-l-takayasu-airway-p2",
+              "text": "Active Takayasu is generally treated with glucocorticoids plus a nonglucocorticoid agent such as methotrexate, azathioprine or another suitable therapy to control inflammation and reduce cumulative toxicity; biologic selection depends on disease status and specific evidence. GPA-related subglottic stenosis may cause stridor despite normal inflammatory markers. Scar-related obstruction can need local dilatation, whereas active inflammation also warrants systemic assessment; stridor is not automatically a systemic relapse."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "An independent lesson for private internal-medicine resident study. Prose and selected important references were reviewed on 1 December 2026. Its conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were unavailable; page-by-page matching or direct quotation is not claimed. External checks are bounded to the cited sections and do not certify every legacy statement or assessment key. Sources retain their actual dates and types. Draft: formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "vasculitis-qbank-388f78b92f777658",
+          "title": "User-supplied Persian vasculitis-syndrome question bank, 37 pages"
+        },
+        {
+          "id": "aav-eular-2022-verified",
+          "title": "EULAR recommendations for the management of ANCA-associated vasculitis: 2022 update"
+        },
+        {
+          "id": "benralizumab-fda-2024-verified",
+          "title": "FASENRA FDA prescribing information, revised September 2024: adult EGPA"
+        },
+        {
+          "id": "gca-tak-acr-2021-verified",
+          "title": "2021 ACR/Vasculitis Foundation Guideline for Management of Giant Cell Arteritis and Takayasu Arteritis"
+        },
+        {
+          "id": "pmr-eular-acr-2015-verified",
+          "title": "2015 EULAR/ACR recommendations for the management of polymyalgia rheumatica"
+        },
+        {
+          "id": "pmr-review-2025-verified",
+          "title": "Advances in the treatment of polymyalgia rheumatica (2025 review)"
+        }
+      ]
+    }
+  },
   "assessmentRevisions": {}
 }

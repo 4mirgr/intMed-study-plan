@@ -100,7 +100,7 @@ function validateGenerated(value,schema){
   if(!validate(value,schema))throw Error('invalid_artifact_schema');
   // Source/page/question citations belong in structured provenance, not learner prose.
   // Reject the new output before persistence; retain the prior lesson checkpoint.
-  const narration=/(?:س[ؤو]ال|پرسش)\s*(?:شماره\s*)?[۰-۹٠-٩0-9]+|(?:طبق|بر\s*اساس)\s*(?:س[ؤو]ال|کلید|فایل)|در\s*(?:متن\s*)?(?:این\s*)?(?:فایل|بانک\s*س[ؤو]ال)|(?:مثال|سناریوی)\s*(?:صفحه|منبع)|(?:according\s+to\s+(?:question|the\s+(?:file|answer\s+key))|in\s+(?:the|this)\s+(?:question\s+bank|pdf|file)|question\s+(?:number\s*)?\d+)/i;
+  const narration=/(?:س[ؤو]الات|س[ؤو]ال|پرسش)(?:[‌ ]?های?)?\s*(?:شماره\s*)?[۰-۹٠-٩0-9]+|(?:طبق|بر\s*اساس)\s*(?:س[ؤو]ال|کلید|فایل)|در\s*(?:متن\s*)?(?:این\s*)?(?:فایل|بانک\s*س[ؤو]ال)|(?:مثال|سناریوی)\s*(?:صفحه|منبع)|(?:according\s+to\s+(?:question|the\s+(?:file|answer\s+key))|in\s+(?:the|this)\s+(?:question\s+bank|pdf|file)|question\s+(?:number\s*)?\d+)/i;
   for(const row of value.lessonDrafts||[]){
     if([row.heading,...row.paragraphs,...row.keyPoints].some(part=>narration.test(part)))throw Error('lesson_source_narration');
   }

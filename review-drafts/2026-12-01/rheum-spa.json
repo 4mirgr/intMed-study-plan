@@ -587,6 +587,170 @@
       ]
     }
   ],
-  "i18n": {},
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "spa-l-pattern",
+          "heading": "Recognize axial, peripheral and extra-articular patterns",
+          "paragraphs": [
+            {
+              "id": "spa-p-pattern-1",
+              "text": "Across the SpA spectrum, the predominant inflammatory site directs assessment and treatment. Night pain, prolonged morning stiffness and improvement with exercise support an inflammatory back-pain pattern; peripheral arthritis, enthesitis and dactylitis may coexist. Dactylitis means diffuse swelling of a digit, whereas enthesitis affects a tendon or ligament insertion, such as a painful, swollen Achilles insertion."
+            },
+            {
+              "id": "spa-p-pattern-2",
+              "text": "Personal or family psoriasis, uveitis and IBD are important contextual features. Negative serology alone establishes neither PsA nor SpA; integrate history, examination and imaging. AS belongs to the spondyloarthritis group, and an isolated laboratory finding should not replace the clinical picture."
+            }
+          ]
+        },
+        {
+          "id": "spa-l-diagnosis",
+          "heading": "Evaluate back pain suspicious for axSpA",
+          "paragraphs": [
+            {
+              "id": "spa-p-diagnosis-1",
+              "text": "Chronic back pain beginning before age 45, particularly with night pain, morning stiffness and improvement with movement, raises suspicion for axSpA, but is not specific. Sacroiliac radiographs can show structural injury. Definite radiographic sacroiliitis in a compatible phenotype supports radiographic axSpA or AS; normal radiographs do not exclude nonradiographic disease."
+            },
+            {
+              "id": "spa-p-diagnosis-2",
+              "text": "If radiographs are nondiagnostic but suspicion remains, sacroiliac MRI can identify active inflammation and relevant structural lesions. HLA-B27 is useful within the pretest probability: positivity alone does not establish disease, and negativity does not exclude it. Bone-marrow edema can also occur with mechanical stress or after pregnancy; interpret its pattern and differential. Research classification criteria should not substitute for a rheumatologic diagnosis."
+            }
+          ]
+        },
+        {
+          "id": "spa-l-axial",
+          "heading": "Initial treatment of axial disease",
+          "paragraphs": [
+            {
+              "id": "spa-p-axial-1",
+              "text": "For active axSpA, an effective, tolerated NSAID dose, regular exercise and physiotherapy are initial treatment. NSAID selection depends on tolerance, comorbidities and gastrointestinal, kidney and cardiovascular risk; no agent is universally superior. Continuous use is justified when needed for symptom control, while an as-needed strategy can be considered in stable disease."
+            },
+            {
+              "id": "spa-p-axial-2",
+              "text": "With persistent activity despite adequate conventional treatment, reassess the diagnosis and the presence of actual inflammation. ASAS–EULAR 2022 considers trials of at least two NSAIDs at the maximum tolerated dose for a total of roughly 4 weeks, together with disease activity and relevant objective findings, before escalation. TNF, IL-17 or JAK inhibition can be considered according to the patient and safety. Methotrexate and sulfasalazine are ineffective for purely axial disease; sulfasalazine can have a role in peripheral arthritis. Long-term systemic glucocorticoids are not recommended for axial disease."
+            }
+          ]
+        },
+        {
+          "id": "spa-l-failure",
+          "heading": "Primary and secondary failure of targeted treatment",
+          "paragraphs": [
+            {
+              "id": "spa-p-failure-1",
+              "text": "Primary nonresponse to a TNFi differs from loss of response after initial control, but neither mandates an automatic switch without reassessment. Examine adherence, dosing, mechanical pain, fibromyalgia and actual inflammatory activity. With confirmed activity despite targeted treatment, switching to another bDMARD or a JAK inhibitor is an option. A mechanism switch may be more logical after primary failure and another TNFi after secondary failure, but no sequence is superior for every patient."
+            },
+            {
+              "id": "spa-p-failure-2",
+              "text": "After an initial infliximab response, antidrug antibodies with reduced effective drug exposure may explain subsequent relapse and support switching TNFi. Integrate the clinical picture and assay limitations; adding methotrexate solely to treat axial inflammation is not an established strategy. Ustekinumab has no established effective role in AS, and combining a TNFi with a JAK inhibitor is not routine safe escalation."
+            }
+          ]
+        },
+        {
+          "id": "spa-l-safety",
+          "heading": "Before biologic treatment and during safety monitoring",
+          "paragraphs": [
+            {
+              "id": "spa-p-safety-1",
+              "text": "Before a biologic or JAK inhibitor, evaluate latent TB and hepatitis B and C. All these therapies carry serious infection risk; latent TB reactivation is particularly relevant to TNFi, herpes zoster to JAK inhibitors and mucocutaneous candidiasis to IL-17 inhibitors. Injection-site and infusion reactions can also occur."
+            },
+            {
+              "id": "spa-p-safety-2",
+              "text": "TNFi can be associated with infection, demyelinating disease, worsening of some forms of heart failure and paradoxical psoriasis. For JAK inhibitors, consider cardiovascular events, thromboembolism and malignancy, particularly at older ages, with a substantial smoking history or other risk factors. Positioning and restrictions vary by indication and local regulation; efficacy must be considered together with safety and comorbidities."
+            }
+          ]
+        },
+        {
+          "id": "spa-l-psa",
+          "heading": "PsA: clinical and imaging evidence",
+          "paragraphs": [
+            {
+              "id": "spa-p-psa-1",
+              "text": "Look for scalp, periumbilical or hidden-site psoriasis, nail pitting, dactylitis and enthesitis when assessing PsA. Arthritis can occur with a family history and no obvious current skin lesion; no single feature is sufficient. Radiographs of involved joints help diagnosis and quantify structural injury."
+            },
+            {
+              "id": "spa-p-psa-2",
+              "text": "Marginal erosions with fluffy new bone are an important PsA pattern. Ankylosis, ray distribution, pencil-in-cup change and severe osteolysis or acro-osteolysis may occur. Early disease can show soft-tissue swelling, while periarticular osteopenia is usually absent. Erosions indicate severity and risk of further injury; assess symptom control separately from prevention of structural damage."
+            }
+          ]
+        },
+        {
+          "id": "spa-l-psa-treatment",
+          "heading": "PsA: treat the involved domains",
+          "paragraphs": [
+            {
+              "id": "spa-p-psa-treatment-1",
+              "text": "Aim for remission or minimal disease activity while preserving function and quality of life. Evaluate peripheral joints, skin and nails, axial disease, enthesitis and dactylitis separately; shared decisions incorporate comorbidities, preferences and regular review. Active peripheral arthritis can require a csDMARD such as methotrexate, sulfasalazine or leflunomide; important skin psoriasis favors methotrexate. NSAID monotherapy is rarely sufficient for durable PsA control."
+            },
+            {
+              "id": "spa-p-psa-treatment-2",
+              "text": "For clinically relevant axial PsA with inadequate NSAID response, EULAR 2023 considers IL-17A, TNF, IL-17A/F or JAK inhibition with safety assessment. Peripheral-joint or skin efficacy does not establish axial efficacy; IL-23 inhibitors such as guselkumab are not included as axial treatment in this recommendation. Apremilast inhibits PDE4 and does not replace therapy with suitable evidence of structural protection in destructive or progression-prone disease. Do not assume csDMARDs or PDE4/TYK2 agents effectively treat axial inflammation."
+            },
+            {
+              "id": "spa-p-psa-treatment-3",
+              "text": "For predominant skin disease, IL-17, IL-12/23 or IL-23 inhibition may be preferred over TNFi, but superior skin efficacy does not imply efficacy in AS. Systemic steroids are generally avoided in PsA; exceptional short-term use for an acute flare requires the lowest effective dose and caution. Avoid injections around weight-bearing lower-limb entheses because of tendon-rupture risk. Complete DMARD withdrawal after control is not recommended as a routine strategy; tapering requires a shared decision."
+            }
+          ]
+        },
+        {
+          "id": "spa-l-comorbidity",
+          "heading": "Selecting treatment with uveitis or IBD",
+          "paragraphs": [
+            {
+              "id": "spa-p-comorbidity-1",
+              "text": "In SpA with recurrent uveitis, monoclonal anti-TNF antibodies such as adalimumab are generally preferred over the soluble TNF receptor etanercept. Axial control with etanercept does not guarantee equivalent uveitis control; recurrent eye disease can change targeted-drug selection. Acute eye inflammation requires diagnosis and treatment with an ophthalmologist."
+            },
+            {
+              "id": "spa-p-comorbidity-2",
+              "text": "With IBD and axial or peripheral arthritis, a monoclonal anti-TNF antibody can cover both domains; etanercept is not effective IBD treatment. IL-17 inhibition may cause or exacerbate IBD and should be avoided in active IBD. A remote history requires individualized assessment rather than assuming it is identical to currently active disease. NSAIDs can precipitate IBD flares, so use should be limited and temporary in this setting. Bowel and joint responses need not parallel each other; intestinal control with vedolizumab does not necessarily prevent SpA onset or relapse."
+            }
+          ]
+        },
+        {
+          "id": "spa-l-reactive",
+          "heading": "Reactive arthritis: diagnosis through follow-up",
+          "paragraphs": [
+            {
+              "id": "spa-p-reactive-1",
+              "text": "Reactive arthritis is musculoskeletal inflammation following infection, commonly genitourinary or gastrointestinal, generally arising after days to a few weeks. Typical findings include asymmetric lower-limb oligoarthritis, Achilles enthesitis, dactylitis and sometimes sacroiliitis; conjunctivitis or uveitis, oral ulcers, circinate balanitis and keratoderma can coexist. Exclude joint infection using the clinical context and synovial fluid. Assess Chlamydia and other treatable infections through history and appropriate testing; absence of genital symptoms does not exclude infection."
+            },
+            {
+              "id": "spa-p-reactive-2",
+              "text": "NSAIDs are initial symptomatic treatment for acute reactive arthritis. After excluding joint infection, an intra-articular injection for limited disease or a short steroid course in selected patients may be appropriate. Treat active infection and sexual partners when indicated, but prolonged antibiotics are not routine for every reactive arthritis, particularly after enteric infection. Persistent inadequately controlled arthritis may require sulfasalazine or methotrexate and occasionally a TNFi through specialist assessment."
+            }
+          ]
+        },
+        {
+          "id": "spa-l-mimics",
+          "heading": "SAPHO, mimics and new pain",
+          "paragraphs": [
+            {
+              "id": "spa-p-mimics-1",
+              "text": "Palmoplantar pustulosis or severe acne with sternoclavicular pain and swelling, osteitis and hyperostosis suggests SAPHO. A bull’s-head uptake pattern on bone scintigraphy is a recognized clue; negative HLA-B27 does not exclude this pattern. Sterile osteitis and overlap with CRMO matter, but infection and malignancy must be considered before applying the label."
+            },
+            {
+              "id": "spa-p-mimics-2",
+              "text": "DISH is characterized by flowing ligamentous ossification, typically across at least 4 contiguous vertebral bodies, without characteristic inflammatory sacroiliitis. Degenerative sacroiliac changes in older patients are not equivalent to SpA sacroiliitis. Obesity and diabetes are frequent, and distinction from syndesmophytes with inflammatory sacroiliitis is important. In an ankylosed spine, new focal pain or tenderness after even minor trauma raises concern for an unstable fracture; normal CRP and plain radiographs do not exclude it, and CT or MRI may be necessary. A bamboo spine represents advanced structural damage, not independently today’s inflammatory activity."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "An independent lesson for private internal-medicine resident study. Prose and selected important references were reviewed on 1 December 2026. Its conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were unavailable; page-by-page matching or direct quotation is not claimed. External checks are bounded to the cited sections and do not certify every legacy statement or assessment key. Sources retain their actual dates and types. Draft: formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "spa-qbank-2025",
+          "title": "User-supplied Persian spondyloarthritis question bank with secondary Harrison 2025 attributions"
+        },
+        {
+          "id": "axspa-asas-eular-2022-verified",
+          "title": "ASAS–EULAR recommendations for the management of axial spondyloarthritis: 2022 update"
+        },
+        {
+          "id": "psa-eular-2023-verified",
+          "title": "EULAR recommendations for the management of psoriatic arthritis with pharmacological therapies: 2023 update"
+        }
+      ]
+    }
+  },
   "assessmentRevisions": {}
 }

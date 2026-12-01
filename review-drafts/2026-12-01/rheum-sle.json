@@ -1213,6 +1213,356 @@
       ]
     }
   ],
-  "i18n": {},
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "lsn-001",
+          "heading": "Definition and epidemiology",
+          "paragraphs": [
+            {
+              "id": "lsn-001-p01",
+              "text": "Systemic lupus erythematosus (SLE) is a chronic multisystem autoimmune disease characterized by autoantibodies against nuclear components, particularly DNA and nuclear proteins, and immune-complex deposition in multiple tissues. Its clinical spectrum ranges from mild skin and joint disease to severe nephritis and life-threatening CNS involvement."
+            },
+            {
+              "id": "lsn-001-p02",
+              "text": "SLE is much more frequent in women of reproductive age: approximately 90% of cases occur in women, with a female-to-male ratio of about 9:1. Onset peaks in the second to fourth decades. Disease beginning in men or at very young or advanced ages may differ in severity and prognosis; secondary causes, including drug-induced lupus, should also be considered."
+            }
+          ]
+        },
+        {
+          "id": "lsn-002",
+          "heading": "Pathogenesis and its clinical implications",
+          "paragraphs": [
+            {
+              "id": "lsn-002-p01",
+              "text": "Impaired clearance of apoptotic cells exposes nuclear antigens, including DNA, histones and ribonucleoproteins, to the immune system. In genetically susceptible individuals, including those with HLA-DR2/DR3 associations or deficiencies of early complement components such as C1q, C2 or C4, this promotes autoantibody production and immune-complex formation."
+            },
+            {
+              "id": "lsn-002-p02",
+              "text": "Immune complexes deposit particularly in glomeruli, skin and small vessels, activate complement and cause local inflammation. Complement consumption, reflected by falling C3 and C4, is therefore a marker of activity, particularly nephritis. This mechanism helps interpret trends, such as a simultaneous fall in C3/C4 during a flare."
+            }
+          ]
+        },
+        {
+          "id": "lsn-003",
+          "heading": "Clinical manifestations by organ system",
+          "paragraphs": [
+            {
+              "id": "lsn-003-p01",
+              "text": "Skin and mucosa: a malar rash involves the cheeks and nasal bridge and usually spares the nasolabial folds; discoid lesions may scar. Photosensitivity and usually painless oral ulcers are also recognized manifestations."
+            },
+            {
+              "id": "lsn-003-p02",
+              "text": "Musculoskeletal disease typically causes symmetric, nonerosive small-joint arthralgia or arthritis. Unlike rheumatoid arthritis, radiographs usually do not show bony erosions. Jaccoud arthropathy is an uncommon deforming but nonerosive pattern."
+            },
+            {
+              "id": "lsn-003-p03",
+              "text": "Kidney disease is a major determinant of long-term morbidity and mortality. Lupus nephritis spans ISN/RPS classes I through VI; classes III and IV, focal and diffuse proliferative nephritis, are particularly aggressive and require substantial immunosuppression."
+            },
+            {
+              "id": "lsn-003-p04",
+              "text": "Hematologic manifestations commonly include cytopenias: autoimmune hemolytic anemia with a positive Coombs test, leukopenia, particularly lymphopenia, and thrombocytopenia."
+            },
+            {
+              "id": "lsn-003-p05",
+              "text": "Neuropsychiatric SLE spans headache and mild cognitive dysfunction through psychosis, seizures, transverse myelitis and stroke, particularly in the presence of antiphospholipid antibodies."
+            },
+            {
+              "id": "lsn-003-p06",
+              "text": "Serositis includes pleuritis and pericarditis, usually with chest pain related to breathing or position."
+            },
+            {
+              "id": "lsn-003-p07",
+              "text": "Photosensitive rash, arthritis, cytopenias and proteinuria should prompt consideration of a unifying multisystem diagnosis such as SLE. Begin with history, examination, CBC, creatinine, urinalysis and quantification of proteinuria; ANA is useful within this pretest-probability framework. When organ involvement is suspected, do not defer investigation of renal or other organ injury while waiting for the ANA result."
+            }
+          ]
+        },
+        {
+          "id": "lsn-004",
+          "heading": "Laboratory testing and immunology",
+          "paragraphs": [
+            {
+              "id": "lsn-004-p01",
+              "text": "ANA is a highly sensitive screening test, with sensitivity above 95%, but has low specificity. A positive ANA alone does not establish SLE and can occur in healthy individuals and other diseases."
+            },
+            {
+              "id": "lsn-004-p02",
+              "text": "Anti-dsDNA and anti-Sm are highly specific for SLE. Anti-dsDNA also correlates with activity, particularly nephritis, and can help monitor response. Anti-Sm is more specific but has a weaker association with activity."
+            },
+            {
+              "id": "lsn-004-p03",
+              "text": "Anti-Ro/SSA and anti-La/SSB overlap with Sjögren syndrome and are relevant to neonatal lupus and congenital heart block, particularly when counseling pregnant patients with lupus."
+            },
+            {
+              "id": "lsn-004-p04",
+              "text": "Low C3 and C4 can indicate complement consumption during active disease. This differs from many inflammatory conditions in which complement rises as an acute-phase reactant."
+            },
+            {
+              "id": "lsn-004-p05",
+              "text": "Test for antiphospholipid antibodies, including lupus anticoagulant, anticardiolipin and anti-β2GPI, in SLE patients with thrombosis or recurrent pregnancy loss. SLE and APS frequently coexist."
+            }
+          ]
+        },
+        {
+          "id": "lsn-005",
+          "heading": "Classification criteria and clinical diagnosis",
+          "paragraphs": [
+            {
+              "id": "lsn-005-p01",
+              "text": "The 2019 EULAR/ACR criteria classify patients for research and do not replace clinical diagnosis. ANA at a titer of at least 1:80 on at least one occasion is the entry criterion; classification then requires at least one clinical criterion and a total score of at least 10, respecting attribution and domain rules. Count a finding only when no better explanation exists, and use only the highest score within each domain. Failure to meet the entry criterion alone does not exclude disease when the clinical evidence is compelling."
+            }
+          ]
+        },
+        {
+          "id": "lsn-006",
+          "heading": "Principles of treatment",
+          "paragraphs": [
+            {
+              "id": "lsn-006-p01",
+              "text": "Hydroxychloroquine is foundational treatment in SLE when not contraindicated and helps reduce flares and improve long-term outcomes. EULAR 2023 targets approximately 5 mg/kg/day using actual body weight, individualized by flare risk and retinal toxicity, particularly in kidney disease. Baseline eye assessment and screening tailored to exposure duration and risk factors are necessary; higher-risk patients require closer follow-up."
+            },
+            {
+              "id": "lsn-006-p02",
+              "text": "Corticosteroid intensity is matched to severity, from low doses for mild manifestations to intravenous methylprednisolone pulses for life-threatening disease such as severe nephritis or neuropsychiatric SLE. Long-term toxicity makes tapering to the lowest effective dose an essential goal."
+            },
+            {
+              "id": "lsn-006-p03",
+              "text": "Immunosuppressants such as mycophenolate mofetil, cyclophosphamide and azathioprine are used for important organ involvement, including class III/IV nephritis and severe neuropsychiatric disease. Selection between mycophenolate and cyclophosphamide considers severity, patient ancestry or ethnicity and fertility concerns."
+            },
+            {
+              "id": "lsn-006-p04",
+              "text": "Biologics, including belimumab against BLyS and anifrolumab against the type I interferon receptor, can be added when activity persists despite standard treatment."
+            },
+            {
+              "id": "lsn-006-p05",
+              "text": "During pregnancy, avoid NSAIDs in the third trimester and avoid methotrexate and mycophenolate because of fetal risk. Hydroxychloroquine is pregnancy-compatible and should generally be continued."
+            }
+          ]
+        },
+        {
+          "id": "lsn-007",
+          "heading": "Key board-review points",
+          "paragraphs": [
+            {
+              "id": "lsn-007-p01",
+              "text": "1) A malar rash usually spares the nasolabial folds, helping distinguish it from rosacea.\n2) ANA is sensitive but nonspecific; anti-dsDNA and anti-Sm are more specific, and anti-dsDNA also tracks activity and nephritis.\n3) Falling C3/C4 supports disease activity through complement consumption.\n4) Lupus nephritis is a major prognostic determinant; class III/IV requires effective immunosuppression.\n5) Continue HCQ, including during pregnancy, unless contraindicated.\n6) Evaluate antiphospholipid antibodies in patients with thrombosis or recurrent pregnancy loss."
+            }
+          ]
+        },
+        {
+          "id": "sle-intake-l01",
+          "heading": "New symptoms: inflammation, damage or type 2 symptoms?",
+          "paragraphs": [
+            {
+              "id": "sle-intake-l01-p01",
+              "text": "At each visit, ask whether new symptoms are accompanied by objective organ inflammation: swollen-joint arthritis, serositis, nephritis or vasculitis support type 1 manifestations. Fatigue, widespread pain, disturbed sleep, anxiety, depression and brain fog can instead dominate a type 2 symptom pattern. This describes symptoms, not a nephritis class or SLE classification criterion. Such symptoms generally respond less well to escalating immunosuppression."
+            },
+            {
+              "id": "sle-intake-l01-p02",
+              "text": "In a patient with widespread pain and disturbed sleep, absence of joint swelling, active urine sediment or a change in kidney function, together with stable markers, increases the likelihood of fibromyalgia or other noninflammatory causes. Treatment emphasizes education, gradual physical activity, sleep and mood management; selected patients may use pregabalin, gabapentin or amitriptyline for a defined symptomatic goal. Increasing steroids without evidence of inflammation may add toxicity, while sedating or analgesic medication does not replace evaluation for anemia, thyroid dysfunction, infection or drug effects."
+            },
+            {
+              "id": "sle-intake-l01-p03",
+              "text": "Progressive focal shoulder, knee or hip pain in a glucocorticoid-treated patient, particularly with otherwise quiet systemic inflammation, should raise concern for avascular necrosis. Normal radiographs do not exclude early AVN; MRI of the symptomatic joint is appropriate when suspicion persists despite a noninflammatory effusion and normal radiographs. Escalating steroids or injecting the joint before clarifying the cause may delay recognition of structural damage."
+            }
+          ]
+        },
+        {
+          "id": "sle-intake-l02",
+          "heading": "Interpret serology in its clinical context",
+          "paragraphs": [
+            {
+              "id": "sle-intake-l02-p01",
+              "text": "ANA is sensitive but nonspecific and may be positive in healthy individuals. A titer of at least 1:80 is the EULAR/ACR classification entry criterion, not a definitive boundary for individual diagnosis. When the phenotype strongly suggests lupus, interpret a negative or low-titer result with the assay method, differential diagnosis and appropriate antibodies such as anti-Ro/SSA; no single antibody establishes the diagnosis alone."
+            },
+            {
+              "id": "sle-intake-l02-p02",
+              "text": "Anti-Sm and anti-dsDNA increase diagnostic specificity. Rising anti-dsDNA with falling C3/C4 can signal active nephritis, but treatment decisions must integrate urine sediment, proteinuria, creatinine/eGFR and examination. In a clinically stable patient, isolated abnormal serology neither proves nephritis nor automatically warrants steroid pulses; laboratory trends and the possibility of organ injury matter."
+            },
+            {
+              "id": "sle-intake-l02-p03",
+              "text": "Anti-Ro/SSA is associated with subacute cutaneous lupus, sicca symptoms and neonatal lupus, including congenital heart block; aPL is associated with thrombosis and pregnancy morbidity. These associations guide surveillance and differential diagnosis but do not establish the corresponding manifestation. Anti-ribosomal P has reported associations with some neuropsychiatric manifestations, but is not a definitive test for attributing psychosis to lupus."
+            }
+          ]
+        },
+        {
+          "id": "sle-intake-l03",
+          "heading": "Silent nephritis: screening and biopsy",
+          "paragraphs": [
+            {
+              "id": "sle-intake-l03-p01",
+              "text": "Nephritis may occur without kidney-related complaints or obvious extrarenal activity. Monitoring includes CBC, creatinine/eGFR, urinalysis and quantified proteinuria using a protein-to-creatinine ratio or an appropriate urine collection. Follow-up frequency depends on activity and treatment: active nephritis requires much closer assessment than sustained quiescence. Absence of complaints excludes neither cytopenias nor kidney involvement."
+            },
+            {
+              "id": "sle-intake-l03-p02",
+              "text": "Proteinuria around 500 mg/day or more, active sediment or an unexplained decline in kidney function should prompt evaluation for lupus nephritis and consideration of biopsy. A protein-to-creatinine ratio near 0.5 g/g is a useful clinical estimate but is not perfectly interchangeable with a 24-hour measurement in every patient. RBC casts and dysmorphic erythrocytes increase concern for glomerulonephritis. Biopsy decisions integrate kidney-function trends, proteinuria and context; lower values do not categorically exclude important disease."
+            },
+            {
+              "id": "sle-intake-l03-p03",
+              "text": "When kidney function is stable and UPCR remains below the threshold prompting further investigation, follow urine findings and kidney-function trends rather than diagnosing nephritis from anti-dsDNA alone. Rising serologic activity may justify earlier reassessment. Urinary IL-16 and CD163 are investigational biomarkers and do not replace standard evaluation or a clinically indicated biopsy."
+            }
+          ]
+        },
+        {
+          "id": "sle-intake-l04",
+          "heading": "Nephritis: initial treatment, maintenance and response",
+          "paragraphs": [
+            {
+              "id": "sle-intake-l04-p01",
+              "text": "For active class III or IV nephritis, with or without a class V component, initial treatment combines glucocorticoids with an effective immunosuppressive strategy. KDIGO 2024 options include mycophenolic acid analogues, low-dose intravenous cyclophosphamide, belimumab added to either regimen, or mycophenolate plus a CNI when kidney function is suitable. HCQ remains foundational but is insufficient alone for severe nephritis. Active necrosis and crescents with rapidly declining kidney function require urgent specialist evaluation and treatment; RBC casts alone do not establish RPGN."
+            },
+            {
+              "id": "sle-intake-l04-p02",
+              "text": "Selection of mycophenolate, cyclophosphamide or combination treatment must account for injury severity, adherence, kidney function, infection risk, fertility and patient preference. Crescents alone do not make cyclophosphamide universally superior; rapid functional decline with active necrosis changes the balance. In pure class V disease with nephrotic proteinuria or its complications, consider supportive care plus appropriate immunosuppression, such as glucocorticoids with mycophenolate. Its evidence base and preferred regimen are not identical to class III/IV disease."
+            },
+            {
+              "id": "sle-intake-l04-p03",
+              "text": "After response to initial treatment of proliferative nephritis, maintain control with less toxicity. Mycophenolate is preferred for maintenance in many patients; azathioprine is important when pregnancy is planned or mycophenolate is not tolerated. Continue steroid tapering and surveillance of proteinuria, kidney function and relapse. The combined initial and maintenance course is generally at least 36 months, with withdrawal individualized to sustained response; indefinite cyclophosphamide is not the maintenance objective."
+            },
+            {
+              "id": "sle-intake-l04-p04",
+              "text": "Assess renal response through concurrent trends in proteinuria and kidney function. A progressive fall in proteinuria during early months is desirable; common targets include approximately 25% reduction by 3 months and 50% by 6 months, followed by low residual proteinuria. KDIGO 2024 describes a commonly used trial definition of complete response as PCR below 0.5 g/g with stable or improved kidney function at roughly 6–12 months, allowing later response in some patients. Do not interchange g/day and g/g; patients initially nephrotic may take longer to reach complete response."
+            },
+            {
+              "id": "sle-intake-l04-p05",
+              "text": "Cyclophosphamide can impair ovarian reserve and fertility. Discuss fertility preservation before treatment when feasible without dangerous delay. Sperm or oocyte cryopreservation and selected use of a GnRH agonist are options. Having children does not make fertility preservation irrelevant, and no intervention guarantees complete prevention of gonadal failure."
+            }
+          ]
+        },
+        {
+          "id": "sle-intake-l05",
+          "heading": "Nonrenal treatment targets and prevention of drug-related damage",
+          "paragraphs": [
+            {
+              "id": "sle-intake-l05-p01",
+              "text": "Treatment aims for remission or low disease activity and prevention of cumulative damage. Continue HCQ unless contraindicated; use glucocorticoids to control active disease and taper as control improves. EULAR 2023 targets maintenance prednisone equivalent at approximately 5 mg/day or less and withdrawal when possible. An isolated abnormal laboratory value does not replace assessment of actual activity and the affected organ."
+            },
+            {
+              "id": "sle-intake-l05-p02",
+              "text": "Cutaneous and joint disease is initially managed with sun protection, HCQ and suitable local treatment. Topical steroids or calcineurin inhibitors can treat skin disease; methotrexate for arthritis, or azathioprine and mycophenolate for selected persistent manifestations, may be appropriate. Belimumab or anifrolumab can help persistent activity and steroid reduction. Select treatment by the involved domain, severity, prior response and safety."
+            },
+            {
+              "id": "sle-intake-l05-p03",
+              "text": "Cumulative glucocorticoid toxicity includes cataract, osteoporosis and fractures, AVN, diabetes and infection. Sun protection, exercise, smoking cessation, appropriate vaccination and management of weight, blood pressure, lipids and glucose are active components of treatment. Before labeling disease resistant, assess adherence, tolerance, actual medication exposure and noninflammatory explanations for symptoms."
+            }
+          ]
+        },
+        {
+          "id": "sle-intake-l06",
+          "heading": "Pregnancy: medications and planning",
+          "paragraphs": [
+            {
+              "id": "sle-intake-l06-p01",
+              "text": "Pregnancy is best planned during sustained remission or low activity while using compatible medications. After active nephritis, at least 6 months of stable control is generally targeted before conception, individualized to kidney-function trends and treatment. Abruptly stopping all medication risks a flare; HCQ is generally continued, and prednisone is used at the lowest effective dose when needed."
+            },
+            {
+              "id": "sle-intake-l06-p02",
+              "text": "Mycophenolate and methotrexate are unsuitable for pregnancy and should be stopped or replaced before conception through a specialist plan. Azathioprine and selected CNIs such as tacrolimus are compatible options when immunosuppression is necessary. Stopping mycophenolate without arranging replacement treatment and confirming stability is not a safe pregnancy plan; the interval between withdrawal and conception depends on the drug and its specific recommendations."
+            },
+            {
+              "id": "sle-intake-l06-p03",
+              "text": "In SLE pregnancy, low-dose aspirin is important for reducing preeclampsia risk, considering the maternal situation and treating team. Positive aPL without thrombosis or pregnancy morbidity is not synonymous with clinical APS. In obstetric or thrombotic APS, heparin type and intensity depend on phenotype; antibody positivity alone does not justify therapeutic LMWH. Warfarin can harm the fetus, so anticoagulation requires specialist adjustment."
+            }
+          ]
+        },
+        {
+          "id": "sle-intake-l07",
+          "heading": "Anti-Ro and fetal care",
+          "paragraphs": [
+            {
+              "id": "sle-intake-l07-p01",
+              "text": "Anti-Ro/SSA crosses the placenta and can be associated with neonatal lupus and congenital heart block. Neonatal rash or laboratory abnormalities may be transient, whereas heart block has distinct, important consequences. Anti-Ro positivity, especially after an affected pregnancy, warrants high-risk obstetric referral and fetal cardiac surveillance; the antibody alone does not indicate current block."
+            },
+            {
+              "id": "sle-intake-l07-p02",
+              "text": "For an anti-Ro-positive mother, especially after a fetus with heart block, continuing HCQ and specialist pregnancy surveillance are important. A normal current fetal heart rate does not justify abandoning monitoring. Dexamethasone is not routine prophylaxis for every antibody-positive mother with a normal fetal heart; potential use for conduction disease depends on block severity, timing and the benefit–harm balance, jointly assessed by maternal–fetal medicine and fetal cardiology."
+            }
+          ]
+        },
+        {
+          "id": "sle-intake-l08",
+          "heading": "Cytopenias and thrombotic microangiopathy emergencies",
+          "paragraphs": [
+            {
+              "id": "sle-intake-l08-p01",
+              "text": "In anemia, reticulocytes, LDH, indirect bilirubin, haptoglobin and the blood film guide the differential. Reticulocytosis with spherocytes and a positive DAT supports AIHA in the appropriate setting. Symptomatic warm AIHA generally needs glucocorticoids; rituximab is considered in resistant, relapsing or selected cases. A low Hb alone does not establish hemolysis; investigate iron deficiency, inflammation, kidney disease and drug toxicity."
+            },
+            {
+              "id": "sle-intake-l08-p02",
+              "text": "Thrombocytopenia with fragmented RBCs or schistocytes, high LDH and neurologic or renal manifestations should prioritize thrombotic microangiopathy. When immune TTP is strongly suspected, urgent specialist-directed treatment, including plasma exchange and glucocorticoids as appropriate, should not await completion of every result. This is not a universal regimen for all TMA: TTP, complement-mediated TMA and catastrophic APS require urgent distinction and cause-specific management."
+            },
+            {
+              "id": "sle-intake-l08-p03",
+              "text": "For stable thrombocytopenia without bleeding, a single platelet count does not determine treatment. Consider bleeding severity and site, the count trend, ITP versus TMA or drug toxicity, anticoagulants and planned procedures. Selected clinically stable patients with platelets around 50,000 can be monitored; a rapid decline or important bleeding may require a different response even at a higher count."
+            }
+          ]
+        },
+        {
+          "id": "sle-intake-l09",
+          "heading": "Neurologic and pulmonary symptoms: evaluate before attributing to lupus",
+          "paragraphs": [
+            {
+              "id": "sle-intake-l09-p01",
+              "text": "Neuropsychiatric SLE ranges from cognitive dysfunction and brain fog to seizures, psychosis and transverse myelitis. With new psychosis, evaluate infection, metabolic causes, glucocorticoid toxicity and primary psychiatric disease alongside inflammation or thrombosis. Attribution relies on timing, activity in other organs and targeted investigation; steroid dose, ANA or a normal CBC alone does not determine the cause."
+            },
+            {
+              "id": "sle-intake-l09-p02",
+              "text": "After assessing alternatives, severe inflammatory neurologic involvement may require glucocorticoids with appropriate immunosuppression, often cyclophosphamide for severe disease and other agents in selected circumstances. Seizures also need their own anticonvulsant treatment and monitoring. aPL-related thrombosis and TMA follow different pathways; not every CNS manifestation in SLE is cerebritis."
+            },
+            {
+              "id": "sle-intake-l09-p03",
+              "text": "Pleuritis is a common pulmonary manifestation. Fever and infiltrates in an immunosuppressed patient require investigation for infection; lupus pneumonitis may look similar radiographically. Hemoptysis with falling Hb and bilateral alveolar infiltrates warns of alveolar hemorrhage, but CT alone does not establish its cause. The differential also includes ILD, shrinking lung syndrome, pulmonary hypertension and pulmonary embolism."
+            },
+            {
+              "id": "sle-intake-l09-p04",
+              "text": "Fever, sputum production, focal consolidation and a markedly elevated CRP during cyclophosphamide and prednisone treatment should prioritize infectious pneumonia rather than automatically escalating steroids. CRP alone neither establishes nor excludes infection, and infection and lupus activity can coexist."
+            }
+          ]
+        },
+        {
+          "id": "sle-intake-l10",
+          "heading": "Drug-induced lupus: timing and withdrawal of the trigger",
+          "paragraphs": [
+            {
+              "id": "sle-intake-l10-p01",
+              "text": "In drug-induced lupus, medication exposure precedes fever, arthralgia, myalgia, rash or serositis. ANA is often positive and anti-histone antibodies are common, but neither establishes the diagnosis alone. ANA can become positive before symptoms or without clinical disease. Renal and CNS involvement are less common in classic drug-induced lupus, not impossible."
+            },
+            {
+              "id": "sle-intake-l10-p02",
+              "text": "Hydralazine and procainamide are classic causes of drug-induced lupus; hydrochlorothiazide is more strongly associated with a subacute cutaneous lupus pattern, and other drugs can cause similar phenotypes. The medication timeline, clinical pattern and improvement after withdrawal or substitution support the diagnosis. Clinical improvement usually occurs over weeks, while antibodies may decline later; an asymptomatic positive ANA alone does not justify labeling drug-induced lupus or stopping an essential drug."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "An independent lesson for private internal-medicine resident study. Prose and selected important references were reviewed on 1 December 2026. Its conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were unavailable; page-by-page matching or direct quotation is not claimed. External checks are bounded to the cited sections and do not certify every legacy statement or assessment key. Sources retain their actual dates and types. Draft: formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "sle-legacy-unverified",
+          "title": "Legacy IntMed SLE content and personal notes (independently unverified)"
+        },
+        {
+          "id": "sle-qbank-61a5fcfa",
+          "title": "User-supplied Persian lupus question bank: 66 main questions and 14 supplementary questions"
+        },
+        {
+          "id": "acr-reproductive-2020-verified",
+          "title": "2020 ACR Guideline for the Management of Reproductive Health in Rheumatic and Musculoskeletal Diseases"
+        },
+        {
+          "id": "ln-kdigo-2024-verified",
+          "title": "KDIGO 2024 Clinical Practice Guideline for the Management of Lupus Nephritis"
+        },
+        {
+          "id": "sle-criteria-2019-verified",
+          "title": "2019 EULAR/ACR Classification Criteria for Systemic Lupus Erythematosus"
+        },
+        {
+          "id": "sle-eular-2023-verified",
+          "title": "EULAR recommendations for the management of systemic lupus erythematosus: 2023 update"
+        }
+      ]
+    }
+  },
   "assessmentRevisions": {}
 }
