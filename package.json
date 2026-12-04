@@ -13,7 +13,7 @@
     "test:classroom": "node scripts/classroom_plan_test.mjs && node scripts/classroom_calendar_test.mjs && node scripts/classroom_unit_test.mjs && node scripts/i18n_unit_test.mjs && node scripts/learning_profile_test.mjs"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.5.10",
-    "playwright": "1.62.1"
+    "@electric-sql/pglite": "^0.6.1",
+    "playwright": "1.65.2"
   }
 }
