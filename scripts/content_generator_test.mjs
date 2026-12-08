@@ -55,10 +55,11 @@ assert.equal(value.writes[1].draft_json.generation.clinicalReview,'pending_teach
 assert.equal(value.writes[1].draft_json.generation.contentHome,'workshop');
 assert.equal(value.writes[1].draft_json.generation.educationBasis,'prepared_workshop_content');
 
-for(const prose of ['طبق سؤال ۱۲ این درمان انتخاب می‌شود.','پرسش‌های۲۷ و ۲۸ مطرح شده‌اند.','در متن فایل آمده است.','According to question 12, use this treatment.','در پاراگراف ۳ این فایل درمان توضیح داده شده است.','MRI در سؤال منبع پاسخ صحیح است.','The PDF states the treatment.']){
+for(const prose of ['طبق سؤال ۱۲ این درمان انتخاب می‌شود.','پرسش‌های۲۷ و ۲۸ مطرح شده‌اند.','در متن فایل آمده است.','According to question 12, use this treatment.','در پاراگراف ۳ این فایل درمان توضیح داده شده است.','MRI در سؤال منبع پاسخ صحیح است.','The PDF states the treatment.','در همین پاراگراف توضیح داده شده است.','مطابق کلید پاسخ درمان انتخاب می‌شود.','صفحه ۱۲ درمان را بیان می‌کند.','پاراگراف دوم گفته شده است.','منبع می‌گوید درمان مناسب است.']){
   const previous={...lesson,lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:['متن قبلی محفوظ است.']}]};
-  const rejected=await run({outputs:['lesson'],draftJson:{documentExtraction:extraction,...previous},responses:[{lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:[prose]}]}]});
+  const rejected=await run({outputs:['lesson'],draftJson:{documentExtraction:extraction,...previous},responses:Array.from({length:2},()=>({lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:[prose]}]}))});
   assert.equal(rejected.result.code,'lesson_source_narration');
+  assert.equal(rejected.status,422);assert.equal(rejected.modelCalls.length,2,'retain the live bounded prose-correction retry');
   assert.equal(rejected.writes.length,0,'source narration must not overwrite the saved lesson');
   assert.deepEqual(rejected.result.draft,undefined);
 }
@@ -71,10 +72,16 @@ for(const artifact of [
   {outputs:['mcq'],result:{mcqDrafts:[{...mcq.mcqDrafts[0],optionExplanations:['طبق سؤال ۱۲ این گزینه صحیح است.',...mcq.mcqDrafts[0].optionExplanations.slice(1)]}]}},
   {outputs:['kf'],result:{kfDrafts:[{prompt:'اقدام بعدی برای بیمار ناپایدار چیست؟',expectedAnswer:'The PDF states this treatment.',sourcePages:[1]}]}}
 ]){
-  const rejected=await run({outputs:artifact.outputs,draftJson:{documentExtraction:extraction,...lesson},responses:[artifact.result]});
+  const rejected=await run({outputs:artifact.outputs,draftJson:{documentExtraction:extraction,...lesson},responses:[artifact.result,artifact.result]});
   assert.equal(rejected.result.code,'assessment_source_narration');
+  assert.equal(rejected.status,422);assert.equal(rejected.modelCalls.length,2);
   assert.equal(rejected.writes.length,0,'source narration must not overwrite previously prepared artifacts');
 }
+const correctedOnRetry=await run({outputs:['lesson'],responses:[{lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:['در همین فایل پاسخ نوشته شده است.']}]},lesson]});
+assert.equal(correctedOnRetry.status,200);assert.equal(correctedOnRetry.modelCalls.length,2);
+assert.equal(correctedOnRetry.writes.length,1,'only the independent retry result may be persisted');
+assert.deepEqual(correctedOnRetry.writes[0].draft_json.lessonDrafts,lesson.lessonDrafts);
+assert.equal(correctedOnRetry.modelCalls[1].body.contents[0].parts.length,3,'retry adds the live evidence-preserving correction instruction');
 const clinicalContext=await run({outputs:['lesson'],responses:[{lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:['بر اساس راهنمای KDIGO 2024، تصمیم درمان به وضعیت بالینی بیمار وابسته است.']}]}]});
 assert.equal(clinicalContext.status,200,'a named guideline and year are valid clinical context, not file narration');
 
