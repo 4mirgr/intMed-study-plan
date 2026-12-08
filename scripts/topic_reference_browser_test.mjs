@@ -1,3 +1,4 @@
+import {applyStudyDeltaFixture} from './study_delta_fixture.mjs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
@@ -31,7 +32,8 @@ async function account(uid){
   const req=route.request(),url=new URL(req.url()),actor=(req.headers().authorization||'').replace('Bearer ','')||uid;
   assert.equal(actor,uid,'An account context cannot fetch another owner’s private state');
   if(url.pathname==='/rest/v1/profiles'){const profile={id:uid,username:'synthetic',full_name:'کاربر ساختگی',role:'user',approved:true};return route.fulfill({json:url.searchParams.has('id')?profile:[profile]});}
-  if(url.pathname==='/rest/v1/study_state'){
+  if(url.pathname==='/rest/v1/rpc/merge_intmed_study_delta'){const before=structuredClone(states[uid]),receipt=applyStudyDeltaFixture(states[uid],req.postDataJSON());writes.push({uid,before,state:structuredClone(states[uid])});return route.fulfill({json:receipt});}
+ if(url.pathname==='/rest/v1/study_state'){
    if(req.method()==='PATCH'){const body=req.postDataJSON();writes.push({uid,before:structuredClone(states[uid]),state:structuredClone(body.state)});states[uid]=body.state;return route.fulfill({json:[{user_id:uid,...body}]});}
    return route.fulfill({json:[{user_id:uid,state:states[uid],updated_at:'2026-11-29T06:00:00Z'}]});
   }
@@ -61,7 +63,7 @@ try{
  // A formerly valid topic pointer becomes inert when its course no longer exists.
  await context.close();const saved=states[owner].itemState['classroom:topic-reference:nephro-edema'];states[owner].itemState['classroom:topic-reference:nephro-edema']={courseId:'missing-course',dayId:'nephro-edema'};
  const missing=await account(owner);await education(missing.page);await openEdema(missing.page);assert.equal(await missing.page.locator('[data-topic-reference]').count(),0);await missing.context.close();states[owner].itemState['classroom:topic-reference:nephro-edema']=saved;
- const second=await account(other);await education(second.page);await openEdema(second.page);assert.equal(await second.page.locator('[data-topic-reference]').count(),0,'A different account cannot see the owner’s reference launcher');await header(second.page);await second.page.locator('#tabBtnClassroom').click();await second.page.locator('#classroomRoot .cr-card').waitFor({state:'visible'});assert.equal(await second.page.locator('#classroomRoot .cr-reference-header').count(),0);assert(!(await second.page.locator('#classroomRoot').innerText()).includes('Synthetic edema'));await second.context.close();
+ const second=await account(other);await education(second.page);await openEdema(second.page);assert.equal(await second.page.locator('[data-topic-reference]').count(),0,'A different account cannot see the owner’s reference launcher');await header(second.page);await second.page.locator('#tabBtnClassroom').click();await second.page.locator('#classroomRoot .cr-card:not(.cr-catalogue)').waitFor({state:'visible'});assert.equal(await second.page.locator('#classroomRoot .cr-reference-header').count(),0);assert(!(await second.page.locator('#classroomRoot').innerText()).includes('Synthetic edema'));await second.context.close();
  assert.equal(JSON.stringify(states[other].itemState),otherBefore);assert(writes.every(w=>Object.keys(w.state).filter(k=>JSON.stringify(w.state[k])!==JSON.stringify(w.before[k])).every(k=>k==='loginLog')),'Reference reads never write private learning data');assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);
  console.log('Topic reference browser passed: owner-only taxonomy launcher, FA/EN private lesson routing, malformed binding rejection, reference-free exam dashboard, unchanged teaching data with normal login logging, and preserved exam/session/other-owner state.');
 }finally{await browser.close();}

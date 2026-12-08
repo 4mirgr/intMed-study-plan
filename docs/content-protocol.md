@@ -65,6 +65,17 @@ subscription chapters. Never invent chapter/page references, quotations or page-
 alignment. Keep newly authored lessons and assessments as drafts until actual physician
 review; produce complete English display overlays for new private Classroom packs.
 
+## Missing primary chapters (owner instruction, 2026-12-08)
+
+When a full Harrison chapter would materially improve missing mechanisms, diagnostic
+reasoning, treatment detail or image teaching, give the owner a deduplicated list of
+specific chapter **topics** to supply as full PDFs. Audit the existing prepared material
+first; do not request files already available or invent edition-specific chapter numbers.
+Distinguish a missing primary-text verification from a completely absent lesson. Continue
+using actually checked authoritative guidance within available access while waiting.
+Record the request and its coverage reason in the private source audit, not the teaching
+prose. Supplied full chapters enrich Workshop first and its scheduled Education derivative.
+
 ## Source and figure handling
 
 - Record source references beside the smallest practical content unit with `sourceRefs`.

@@ -1,3 +1,4 @@
+import {applyStudyDeltaFixture} from './study_delta_fixture.mjs';
 import {createRequire} from 'node:module';import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright'),exe=process.env.PLAYWRIGHT_EXECUTABLE_PATH;
 const browser=await chromium.launch({headless:true,...(exe?{executablePath:exe}:{})});
@@ -12,6 +13,7 @@ await context.route(/https:\/\/(?:[^/]+\.supabase\.co|api\.drgerami-md\.ir)\//,a
   const list=(admin?profiles:profiles.filter(p=>p.id===uid)).map(p=>p.id===owner?{...p,role:admin?'admin':'user'}:p);
   return route.fulfill({json:url.searchParams.has('id')?list.find(p=>p.id===uid):list});
  }
+ if(url.pathname==='/rest/v1/rpc/merge_intmed_study_delta'){const receipt=applyStudyDeltaFixture(states[uid],req.postDataJSON());return route.fulfill({json:receipt});}
  if(url.pathname==='/rest/v1/study_state'){
   if(req.method()==='PATCH'){const body=req.postDataJSON();states[uid]=body.state;return route.fulfill({json:[{user_id:uid,...body}]});}
   const ids=url.searchParams.has('user_id')?[uid]:(admin?Object.keys(states):[uid]);

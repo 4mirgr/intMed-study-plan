@@ -60,11 +60,17 @@ is revealed. CURRENT_USER_ID comes from the private session rather than a mutabl
 legacy preference. Login/signup/reset pass private passwords unchanged; legacy
 phone-number normalization is limited to the local demo path.
 
-Private saves write only the current user's changed study state. They read the
-latest row, merge locally changed item keys and highlight ids into it, and update
-with an updated_at comparison. A colliding save rereads/remerges before retrying.
+Private saves call the owner-bound `merge_intmed_study_delta` RPC with only changed
+item/meta keys, changed highlight IDs and login entries. The database merges under a
+row lock; it never sends the multi-megabyte authored lesson/figure payload back on a
+small save. An operation UUID and private receipt make an ambiguous-response retry
+idempotent, including positive activity deltas. First answers and newer notes retain
+the existing merge rules. No caller-supplied target owner is accepted: the RPC uses
+`auth.uid()` plus current approval, and receipts have no client table privileges.
+Apply `backend/supabase/study_state_delta.sql` before activating this client version.
 Unchanged profiles/tickets are not sent back; an admin's routine save never rewrites
-other users' study snapshots. This reduces traffic and stale-device data loss.
+other users' study snapshots. The initial authenticated load still reads the existing
+private row; this release does not relocate or delete authored content.
 Sign-out is scoped locally so logging out of IntMed does not invalidate another
 application's refresh sessions in this shared Supabase project.
 
@@ -221,3 +227,16 @@ KF self-assessment, restart history, CAS rules and the animated workspace UI. Th
 checks, a main-app meta CSP and the remaining private-content/hosting work. The
 optional `setup_services.sql` bundle is generated separately; its owner-only browser
 state-write policy still requires installation in the existing Supabase project.
+
+### Selectable Education curricula
+
+Education exposes the existing taxonomy as a searchable subject/topic catalogue, with
+readiness derived from real owner-local lesson records. General and toxicology are
+excluded from this catalogue. A `kind: curriculum` course is an undated teaching library;
+it does not invent an exam or schedule. An explicit selection creates a separate personal
+plan with the existing exam-day exclusion and workload warnings. `sessionRefs` link units
+to existing private source sessions without copying figures or rewriting lesson/attempt
+IDs. The existing nephro exam plan remains the default. Prepared courses currently live
+in the confirmed owner's private bucket as authored drafts; adding UI catalogue entries
+does not publish uploaded source material or imply physician review. Full English display
+overlays translate authored content while user-entered names/notes retain their values.

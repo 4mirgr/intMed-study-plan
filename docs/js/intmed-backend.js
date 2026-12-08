@@ -8,6 +8,7 @@
   var routeKey = "intmed_api_route";
   var signInRoutePromise = null;
   var sessionGeneration = 0;
+  var pendingStudyOperation = null;
 
   function sessionChanged(){var error=new Error("auth");error.code="session_changed";return error;}
   function sessionContext(){
@@ -20,7 +21,7 @@
   }
   function assertSessionGeneration(expected){if(sessionGeneration!==expected)throw sessionChanged();}
   function changeSession(){
-    sessionGeneration++;refreshPromise=null;refreshContext=null;loadedSnapshot=null;
+    sessionGeneration++;refreshPromise=null;refreshContext=null;loadedSnapshot=null;pendingStudyOperation=null;
     return sessionGeneration;
   }
 
@@ -412,77 +413,70 @@
     delete result.profile; delete result.backendRole; delete result.backendUsername; delete result.passwordHash; delete result.backendApproved; delete result.backendRejected; delete result.backendCreatedAt;
     return result;
   }
-  function mergeChangedKeys(remote, before, after){
-    var result = Object.assign({}, remote || {});
-    var keys = new Set(Object.keys(before || {}).concat(Object.keys(after || {})));
-    keys.forEach(function(key){
-      if(key === "__proto__" || key === "constructor" || key === "prototype") return;
-      if(equal((before || {})[key], (after || {})[key])) return;
-      if(Object.prototype.hasOwnProperty.call(after || {},key)) result[key] = clone(after[key]);
-      else delete result[key];
-    });
-    return result;
-  }
-  function mergeStudyDelta(remote, before, after){
-    remote=remote||{};before=before||{};after=after||{};
-    var result = Object.assign({}, remote || {});
-    result.itemState = mergeChangedKeys(result.itemState, before.itemState, after.itemState);
-    // Activity counters use additive deltas so two devices do not overwrite
-    // each other's positive increments inside the same topic/day entry.
-    Object.keys(after.itemState||{}).forEach(function(key){
-      if(!/^activity:.+:\d{4}-\d{2}-\d{2}$/.test(key))return;
-      var prior=(before.itemState||{})[key]||{},next=after.itemState[key]||{},latest=(remote.itemState||{})[key]||{};
-      if(equal(prior,next))return;
-      var merged=Object.assign({},latest);
-      ["opens","seconds"].forEach(function(field){merged[field]=(Number(latest[field])||0)+Math.max(0,(Number(next[field])||0)-(Number(prior[field])||0));});
-      merged.types=Object.assign({},latest.types||{});
-      Object.keys(next.types||{}).forEach(function(type){if(type!=="__proto__"&&type!=="constructor"&&type!=="prototype")merged.types[type]=(Number((latest.types||{})[type])||0)+Math.max(0,(Number(next.types[type])||0)-(Number((prior.types||{})[type])||0));});
-      merged.lastOpenedAt=[latest.lastOpenedAt||"",next.lastOpenedAt||""].sort().pop();result.itemState[key]=merged;
-    });
-    Object.keys(after.itemState||{}).forEach(function(key){
-      if(key.indexOf("quiz:")!==0)return;
-      var latest=(remote.itemState||{})[key],next=after.itemState[key];
-      if(latest && next && latest.answeredAt && next.answeredAt && latest.answeredAt<next.answeredAt)result.itemState[key]=latest;
-    });
-    Object.keys(after.itemState||{}).forEach(function(key){
-      var latest=(remote.itemState||{})[key],next=after.itemState[key],prior=(before.itemState||{})[key];
-      if(!latest||!next||equal(prior,next))return;
-      if((key.indexOf("exam-answer:")===0||key.indexOf("classroom-answer:")===0)&&latest.answeredAt&&next.answeredAt&&latest.answeredAt<=next.answeredAt)result.itemState[key]=latest;
-      if(key.indexOf("classroom-note:")===0&&latest.updatedAt&&next.updatedAt&&latest.updatedAt>next.updatedAt)result.itemState[key]=latest;
-      if(key.indexOf("exam-grade:")===0&&latest.gradedAt&&next.gradedAt&&latest.gradedAt<=next.gradedAt)result.itemState[key]=latest;
-      if(key.indexOf("exam-draft:")===0&&latest.updatedAt&&next.updatedAt&&latest.updatedAt>next.updatedAt)result.itemState[key]=latest;
-    });
-    result.meta = mergeChangedKeys(result.meta, before.meta, after.meta);
-    result.highlights = Object.assign({}, result.highlights || {});
-    new Set(Object.keys(before.highlights || {}).concat(Object.keys(after.highlights || {}))).forEach(function(topic){
-      var toMap = function(list){ var map = {}; (list || []).forEach(function(h){ map[h.id]=h; }); return map; };
-      var merged = mergeChangedKeys(toMap(result.highlights[topic]), toMap((before.highlights || {})[topic]), toMap((after.highlights || {})[topic]));
-      result.highlights[topic] = Object.keys(merged).map(function(id){ return merged[id]; });
-    });
-    var logs = {};
-    (result.loginLog || []).concat(after.loginLog || []).forEach(function(row){ logs[row.at]=row; });
-    result.loginLog = Object.keys(logs).sort().slice(-500).map(function(at){return logs[at];});
-    return result;
-  }
-  function saveOwnState(userId, before, after, attempt){
-    return select("study_state?user_id=eq." + encodeURIComponent(userId) + "&select=state,updated_at&limit=1").then(function(rows){
-      var remote = (rows || [])[0];
-      var merged = mergeStudyDelta(remote && remote.state, before, after);
-      if(!remote){
-        return request("/rest/v1/study_state?on_conflict=user_id", {
-          method:"POST", headers:{Prefer:"resolution=ignore-duplicates,return=representation"},
-          body:JSON.stringify({user_id:userId,state:merged})
-        });
-      }
-      var nextTime = new Date(Math.max(Date.now(), Date.parse(remote.updated_at) + 1)).toISOString();
-      return request("/rest/v1/study_state?user_id=eq." + encodeURIComponent(userId) + "&updated_at=eq." + encodeURIComponent(remote.updated_at), {
-        method:"PATCH",headers:{Prefer:"return=representation"}, body:JSON.stringify({state:merged,updated_at:nextTime})
+  function studyChanges(before,after){
+    var changes=[];
+    ["itemState","meta"].forEach(function(section){
+      var prior=before[section]||{},next=after[section]||{};
+      new Set(Object.keys(prior).concat(Object.keys(next))).forEach(function(key){
+        if(key==="__proto__"||key==="constructor"||key==="prototype"||equal(prior[key],next[key]))return;
+        var entry={section:section,key:key,deleted:!Object.prototype.hasOwnProperty.call(next,key)};
+        if(!entry.deleted)entry.value=next[key];
+        if(section==="itemState"&&/^activity:.+:\d{4}-\d{2}-\d{2}$/.test(key))entry.before=prior[key]||{};
+        changes.push(entry);
       });
-    }).then(function(saved){
-      if(saved && saved.length) return;
-      if(attempt >= 2) throw new Error("conflict");
-      return saveOwnState(userId,before,after,attempt+1);
     });
+    var oldHighlights=before.highlights||{},newHighlights=after.highlights||{};
+    new Set(Object.keys(oldHighlights).concat(Object.keys(newHighlights))).forEach(function(topic){
+      var prior=Object.create(null),next=Object.create(null);
+      (oldHighlights[topic]||[]).forEach(function(row){prior[row.id]=row;});
+      (newHighlights[topic]||[]).forEach(function(row){next[row.id]=row;});
+      new Set(Object.keys(prior).concat(Object.keys(next))).forEach(function(id){
+        if(equal(prior[id],next[id]))return;
+        var entry={section:"highlights",key:topic,id:id,deleted:!Object.prototype.hasOwnProperty.call(next,id)};
+        if(!entry.deleted)entry.value=next[id];changes.push(entry);
+      });
+    });
+    return changes;
+  }
+  function operationId(){
+    if(global.crypto&&typeof global.crypto.randomUUID==="function")return global.crypto.randomUUID();
+    // Older supported browsers still have cryptographically strong getRandomValues.
+    var bytes=new Uint8Array(16);
+    if(global.crypto&&typeof global.crypto.getRandomValues==="function")global.crypto.getRandomValues(bytes);
+    else for(var i=0;i<16;i++)bytes[i]=Math.floor(Math.random()*256);
+    bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+    var hex=Array.prototype.map.call(bytes,function(b){return b.toString(16).padStart(2,"0");}).join("");
+    return hex.slice(0,8)+"-"+hex.slice(8,12)+"-"+hex.slice(12,16)+"-"+hex.slice(16,20)+"-"+hex.slice(20);
+  }
+  function saveOwnState(userId, before, after){
+    var context=sessionContext();
+    function advance(saved){
+      assertSessionContext(context);
+      // Advance the successful study baseline even if a separate profile/ticket
+      // request fails. Otherwise retrying that request could double activity.
+      if(loadedSnapshot&&loadedSnapshot.users&&loadedSnapshot.users[userId])Object.assign(loadedSnapshot.users[userId],saved.after);
+      if(pendingStudyOperation===saved)pendingStudyOperation=null;
+    }
+    function send(operation){
+      return request("/rest/v1/rpc/merge_intmed_study_delta",{method:"POST",body:operation.body}).then(function(result){
+        if(!result||result.applied!==true)throw new Error("invalid study save receipt");
+        advance(operation);
+      });
+    }
+    function next(){
+      assertSessionContext(context);
+      var prior=cleanBucket(((loadedSnapshot||{}).users||{})[userId]||before);
+      var changes=studyChanges(prior,after),logs=equal(prior.loginLog||[],after.loginLog||[])?[]:(after.loginLog||[]).slice(-500);
+      if(!changes.length&&!logs.length)return Promise.resolve();
+      var operation={owner:userId,after:clone(after)};
+      operation.body=JSON.stringify({p_operation_id:operationId(),p_changes:changes,p_login_log:logs});
+      pendingStudyOperation=operation;
+      return send(operation);
+    }
+    // First resolve a save whose response was lost, using the exact same receipt
+    // id. Then send edits made since that request as a separate small mutation.
+    if(pendingStudyOperation&&pendingStudyOperation.owner===userId)return send(pendingStudyOperation).then(next);
+    return next();
   }
   function saveLegacyState(state){
     var current = session();
@@ -495,7 +489,7 @@
     var own = cleanBucket((snapshot.users || {})[owner]);
     var before = cleanBucket((old.users || {})[owner]);
     // Admin profile visibility never means rewriting other users' study snapshots.
-    if(!equal(own,before)) work.push(saveOwnState(owner,before,own,0).then(function(){assertSessionContext(context);return telegramEvent("activity").catch(function(){});}));
+    if(!equal(own,before)||pendingStudyOperation) work.push(saveOwnState(owner,before,own).then(function(){assertSessionContext(context);}));
     (snapshot.tickets || []).forEach(function(ticket){
       if(ticket._normalized) return;
       var previous = (old.tickets || []).find(function(row){return row.id===ticket.id;});

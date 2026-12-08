@@ -1,3 +1,4 @@
+import {applyStudyDeltaFixture} from './study_delta_fixture.mjs';
 import {createRequire} from 'node:module';import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const executable=process.env.PLAYWRIGHT_EXECUTABLE_PATH;
@@ -20,6 +21,7 @@ await page.route(/https:\/\/(?:[^/]+\.supabase\.co|api\.drgerami-md\.ir)\//,asyn
   if(method==='GET')return route.fulfill({json:profiles.map(p=>p.id===owner?{...p,role:ownerRole}:p)});
   return route.fulfill({status:204,body:''});
  }
+ if(u.pathname==='/rest/v1/rpc/merge_intmed_study_delta'){const receipt=applyStudyDeltaFixture(rows.find(row=>row.user_id===owner).state,req.postDataJSON());return route.fulfill({json:receipt});}
  if(u.pathname==='/rest/v1/study_state'){
   if(method==='PATCH'){const body=req.postDataJSON();rows=rows.map(r=>r.user_id===owner?{...r,...body}:r);return route.fulfill({json:rows.filter(r=>r.user_id===owner)});}
   if(method==='POST'){const body=req.postDataJSON();return route.fulfill({json:Array.isArray(body)?body:[body]});}

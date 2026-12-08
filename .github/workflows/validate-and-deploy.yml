@@ -48,6 +48,7 @@ jobs:
       - run: npm run test:auth
       - run: node scripts/pwa_test.mjs
       - run: node scripts/backend_state_test.mjs
+      - run: node scripts/study_state_delta_sql_test.mjs
       - run: node scripts/exams_unit_test.mjs
       - run: npm run test:classroom
       - run: node scripts/learning_profile_sql_test.mjs

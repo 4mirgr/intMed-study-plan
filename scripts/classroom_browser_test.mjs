@@ -21,11 +21,16 @@ const browser=await playwright[engine].launch({headless:true,...(exe?{executable
 const base=process.env.INTMED_BASE_URL||'http://127.0.0.1:8765';
 const context=await browser.newContext({ignoreHTTPSErrors:process.env.INTMED_SELF_SIGNED_TEST==='1',viewport:{width:390,height:844},acceptDownloads:true});
 await context.addInitScript(id=>localStorage.setItem('intmed_supabase_session',JSON.stringify({access_token:id,user:{id}})),owner);
-const requests=[],unexpected=[],errors=[];let writes=0;
+const requests=[],unexpected=[],errors=[],studyOperations=new Set();let writes=0;
 context.on('request',r=>requests.push(r.url()));
 await context.route(/https:\/\/(?:[^/]+\.supabase\.co|api\.drgerami-md\.ir)\//,async route=>{
  const req=route.request(),url=new URL(req.url()),uid=(req.headers().authorization||'').replace('Bearer ','')||owner;
  if(url.pathname==='/rest/v1/profiles'){const profile={id:uid,username:'synthetic',full_name:'کاربر ساختگی',role:'user',approved:true};return route.fulfill({json:url.searchParams.has('id')?profile:[profile]});}
+ if(url.pathname==='/rest/v1/rpc/merge_intmed_study_delta'){
+  const body=req.postDataJSON(),operation=uid+':'+body.p_operation_id,duplicate=studyOperations.has(operation);
+  if(!duplicate){for(const change of body.p_changes||[]){const bucket=states[uid][change.section]||(states[uid][change.section]={});if(change.section==='highlights'){const rows=bucket[change.key]||[],index=rows.findIndex(row=>row.id===change.id);if(index>=0)rows.splice(index,1);if(!change.deleted)rows.push(change.value);bucket[change.key]=rows;}else if(change.deleted)delete bucket[change.key];else bucket[change.key]=change.value;}if(body.p_login_log?.length)states[uid].loginLog=body.p_login_log;studyOperations.add(operation);writes++;}
+  return route.fulfill({json:{applied:true,duplicate,updated_at:'2026-11-29T10:00:00Z'}});
+ }
  if(url.pathname==='/rest/v1/study_state'){
   if(req.method()==='PATCH'){const body=req.postDataJSON();states[uid]=body.state;writes++;return route.fulfill({json:[{user_id:uid,...body}]});}
   return route.fulfill({json:[{user_id:uid,state:states[uid],updated_at:'2026-10-21T10:00:00Z'}]});
@@ -198,6 +203,46 @@ try{
  const last=await actionRow.locator('button').last().boundingBox(),rowBounds=await actionRow.boundingBox();assert(Math.abs(last.width-rowBounds.width)<1,'A partial final row grows to full width');
  await actionRow.locator('button').last().evaluate(button=>button.remove());
  const lessonAction=gi.locator('[data-learn-kind="lesson"]');await lessonAction.focus();await page.keyboard.press('Enter');await gi.locator('.learn-panel.open').waitFor();assert(await lessonAction.evaluate(button=>button.classList.contains('active')));await page.keyboard.press('Enter');assert.equal(await gi.locator('.learn-panel.open').count(),0);
+ // The catalogue can combine ready lessons from separate subjects without copying
+ // a source session, resetting either original plan or touching frozen answers.
+ const giUnit={id:'gi-u1',sessionId:'gi-session',title:'آسیت',topicIds:['gi-ascites'],chapters:[],objectives:['ارزیابی آسیت'],estimatedMinutes:90};
+ const giPlan=JSON.parse(JSON.stringify(plannerWindow.IntMedClassroomPlan.compute({...planning,units:[giUnit]})));
+ const giCourse={...course,id:'fixture-gi',kind:'curriculum',title:'آموزش گوارش',units:[giUnit],days:[{id:giUnit.id,title:giUnit.title,kind:'learn',sessionId:giUnit.sessionId,sessionIds:[giUnit.sessionId],unitIds:[giUnit.id],topicIds:giUnit.topicIds,objectives:giUnit.objectives,minutes:giUnit.estimatedMinutes,date:null}],i18n:{en:{title:'Gastroenterology learning',units:[{id:giUnit.id,title:'Ascites',objectives:['Assess ascites']}]}}};
+ delete giCourse.examDate;delete giCourse.startDate;delete giCourse.startTime;delete giCourse.dailyMinutes;
+ const giSession={...session,id:'gi-session',courseId:giCourse.id,title:'آسیت',i18n:{en:{...session.i18n.en,title:'Ascites'}}};
+ states[owner].itemState['classroom:course:'+giCourse.id]=giCourse;
+ states[owner].itemState['classroom:session:'+giCourse.id+':'+giSession.id]=giSession;
+ const sourceBeforePlanning=JSON.stringify(states[owner].itemState);
+ await page.reload();await flush();await header();await page.locator('#tabBtnClassroom').click();await root.locator('.cr-hero').waitFor();await page.evaluate(()=>window.IntMedI18n.setLanguage('fa'));
+ await root.locator('.cr-catalogue > summary').click();
+ assert.equal(await root.locator('[data-teaching-topic^="general-"],[data-teaching-topic^="poison-"]').count(),0,'Deferred General and toxicology are absent');
+ assert.equal(await root.locator('[data-teaching-topic="nephro-ckd"]').isDisabled(),true,'A planned topic without a real lesson is not ready');
+ await root.locator('[data-teaching-topic="nephro-aki"]').check();
+ const giSubject=root.locator('.cr-catalogue-subject[data-teaching-subject="gi"]');
+ await giSubject.locator(':scope > summary').click();await root.locator('[data-teaching-topic="gi-ascites"]').check();
+ assert.match(await root.locator('.cr-catalogue-selection').textContent(),/۲/);
+ for(const language of ['en','fa']){
+  await page.evaluate(lang=>window.IntMedI18n.setLanguage(lang),language);
+  assert.equal(await root.locator('[data-teaching-topic="nephro-aki"]').isChecked(),true);
+  assert.equal(await root.locator('[data-teaching-topic="gi-ascites"]').isChecked(),true);
+  if(language==='en')assert(!/[\u0600-\u06ff]/.test(await root.locator('.cr-catalogue').innerText()),'Catalogue and planner UI are fully English');
+  for(const width of [1440,390,320]){await page.setViewportSize({width,height:1000});await noOverflow('Learning catalogue '+language+' '+width);}
+ }
+ const customForm=root.locator('.cr-catalogue-planner');await customForm.locator('input[type="text"]').fill('برنامه ترکیبی من');await customForm.locator('input[type="date"]').fill('2026-12-15');await customForm.locator('button[type="submit"]').click();
+ await page.waitForFunction(()=>document.querySelector('.cr-hero h2')?.textContent==='برنامه ترکیبی من');await flush();
+ const newPlans=Object.entries(states[owner].itemState).filter(([key])=>key.startsWith('classroom:course:study-'));
+ assert.equal(newPlans.length,1);const newPlan=newPlans[0][1];assert.equal(newPlan.units.length,2);assert.equal(Object.keys(newPlan.sessionRefs).length,2);
+ const expectedAfter=JSON.parse(sourceBeforePlanning);expectedAfter[newPlans[0][0]]=newPlan;assert.equal(JSON.stringify(states[owner].itemState),JSON.stringify(expectedAfter),'Creating a mixed plan only adds its own course metadata');
+ await root.locator('.cr-section-button').nth(2).click();assert.equal(await root.locator('.cr-question').count(),5,'Referenced source lesson remains fully usable');
+ await page.evaluate(()=>window.IntMedI18n.setLanguage('en'));assert.match(await root.locator('.cr-question-stem').first().textContent(),/Synthetic scenario/);
+ assert.equal(JSON.stringify(states[owner].itemState[sessionKey]),originalSession,'Cross-subject planning preserves source lesson bytes');
+ await root.locator('.cr-course-select select').selectOption('fixture-gi');await root.locator('.cr-curriculum-hero').waitFor();
+ assert.equal(await root.locator('.cr-settings,.cr-calendar-actions').count(),0,'An unscheduled curriculum cannot display exam settings or create calendar actions');
+ assert(!/exam|days until|scheduled days|Tehran start/i.test(await root.locator('.cr-curriculum-hero').textContent()),'A template does not invent an exam or schedule');
+ assert.match(await root.locator('.cr-day-heading h3').textContent(),/Ascites/);
+ await root.getByRole('button',{name:'Images',exact:true}).click();assert.equal(await root.locator('.cr-related-workshop').count(),1,'Teaching images can be reviewed through the existing Workshop');
+ await root.locator('.cr-related-workshop button').click();await page.locator('[data-topic-id="gi-ascites"] .learn-panel.open').waitFor();
+
  assert.equal(JSON.stringify(states[other]),otherBefore,'Unrelated account changed');assert(writes>=4);assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);assert.deepEqual(audit,[],'Untranslated visible UI: '+JSON.stringify(audit));
  console.log('Learning browser passed: lazy assets, lower navigation, aligned bilingual plan fields/fonts, five bilingual questions and preserved choices, saved notes, replan/calendar export, dashboard links, profile controls, 320/390px layout and private source preservation.');
 }catch(error){console.error('Synthetic browser failure:',{url:page.url(),status:await page.locator('#connStatus').textContent(),unexpected,errors,apiRequests:requests.filter(url=>/supabase|api\.drgerami/.test(url)).slice(-8)});throw error;}finally{await browser.close();}

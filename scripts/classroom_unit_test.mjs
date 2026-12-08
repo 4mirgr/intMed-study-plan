@@ -54,3 +54,26 @@ const currentCourse=structuredClone(rawCourse);currentCourse.updatedAt='2026-12-
 const currentView=model.viewCourse(currentCourse);assert.equal(currentView.updatedAt,currentCourse.updatedAt,'English export keeps current LAST-MODIFIED');assert.equal(currentView.planFeasible,false);assert.equal(currentView.recommendedDailyMinutes,300);assert.deepEqual(currentView.days[0].chapters,['55','321'],'English day uses the currently scheduled chapters');assert.deepEqual(Array.from(currentView.days[0].objectives),['English objective'],'English objectives follow current unit assignments');
 language='fa';assert.equal(model.questionForDisplay(bilingual,rawSession,{revision:1}).stem,'متن فارسی');
 console.log('Learning model passed: civil-date countdown, safe source URLs, immutable snapshots, revision/attempt isolation, clock-safe rounds and authoritative answer keys.');
+
+// A cross-subject plan stores references to owner-local lessons instead of copying
+// their large image/session payloads or changing the source plan and frozen attempts.
+const sourceCourse={id:'renal',kind:'learning',days:[{id:'d1',sessionId:'s1'}],units:[{id:'u1',sessionId:'s1',title:'درس کلیه',topicIds:['nephro-aki','nephro-azotemia'],estimatedMinutes:90,objectives:['هدف'],chapters:[]}],i18n:{en:{units:[{id:'u1',title:'Kidney lesson',objectives:['Objective']}]}}};
+const giCourse={id:'gut',kind:'learning',days:[{id:'d2',sessionId:'s2'}],units:[{id:'u2',sessionId:'s2',title:'درس گوارش',topicIds:['gi-ascites'],estimatedMinutes:110,objectives:[],chapters:[]}],i18n:{en:{units:[{id:'u2',title:'Ascites lesson',objectives:[]}]}}};
+const catalogueState={'classroom:course:renal':sourceCourse,'classroom:course:gut':giCourse,'classroom:session:renal:s1':{id:'s1',courseId:'renal',review:[{id:'r',paragraphs:['مطلب']}],figures:[{id:'large',imageDataUrl:'private-large-image'}]},'classroom:session:gut:s2':{id:'s2',courseId:'gut',review:[{id:'r',paragraphs:['مطلب']}],mcq:[]}};
+const topicMap={'nephro-aki':{label:'آسیب حاد کلیه',catId:'nephro',categoryLabel:'کلیه'},'nephro-azotemia':{label:'آزوتِمی',catId:'nephro',categoryLabel:'کلیه'},'gi-ascites':{label:'آسیت',catId:'gi',categoryLabel:'گوارش'},'endo-other':{label:'مبحث آینده',catId:'endo'},'general-hidden':{label:'جنرال',catId:'general'},'poison-hidden':{label:'مسمومیت',catId:'poison'}};
+const beforeCatalogue=JSON.stringify(catalogueState),groups=model.teachingCatalogue(catalogueState,topicMap);
+assert.deepEqual(Array.from(groups,g=>g.id),['nephro','gi','endo']);
+assert.equal(groups[2].topics[0].ready,null,'unprepared teaching must not be presented as ready');
+const selected=model.selectedUnits(groups,{'nephro-aki':true,'nephro-azotemia':true,'gi-ascites':true,'endo-other':true});
+assert.equal(selected.units.length,2,'two selected topics sharing one lesson need one scheduled teaching unit');
+assert.equal(selected.englishUnits[0].title,'Kidney lesson');
+assert.equal(Object.keys(selected.sessionRefs).length,2);
+assert(!JSON.stringify(selected).includes('private-large-image'),'custom plans never duplicate large teaching figures');
+const custom={id:'selected-plan',sessionRefs:selected.sessionRefs};
+assert.equal(model.resolveSession(catalogueState,custom,selected.units[0].sessionId).value,catalogueState['classroom:session:renal:s1']);
+assert.equal(model.resolveSession({},custom,selected.units[0].sessionId),null,'references cannot access a different account bucket');
+assert.equal(model.resolveSession(catalogueState,{id:'safe',sessionRefs:{bad:{courseId:'constructor',sessionId:'s1'}}},'bad'),null);
+assert.equal(JSON.stringify(catalogueState),beforeCatalogue,'catalogue and planning never mutate source lessons or plans');
+console.log('Learning catalogue passed: subject ordering, excluded scopes, honest readiness, cross-subject deduplication, reference-only plans and owner isolation.');
+const orderedCourses=model.courses({'classroom:course:nephro-20261129':{id:'nephro-20261129',startDate:'2026-11-29',days:[]},'classroom:course:new-gut':{id:'new-gut',kind:'curriculum',startDate:'2026-12-08',days:[]},'classroom:course:personal':{id:'personal',kind:'learning',startDate:'2026-12-08',days:[]}});
+assert.deepEqual(Array.from(orderedCourses,c=>c.id),['nephro-20261129','personal','new-gut'],'new curriculum courses do not displace the existing nephrology exam plan');

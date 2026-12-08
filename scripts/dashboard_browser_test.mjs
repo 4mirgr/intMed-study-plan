@@ -1,3 +1,4 @@
+import {applyStudyDeltaFixture} from './study_delta_fixture.mjs';
 import {createRequire} from 'node:module';import assert from 'node:assert/strict';
 const playwright=createRequire(import.meta.url)('playwright'),engine=process.env.PLAYWRIGHT_BROWSER||'chromium',exe=process.env.PLAYWRIGHT_EXECUTABLE_PATH;
 const browser=await playwright[engine].launch({headless:true,...(exe?{executablePath:exe}:{})});
@@ -16,6 +17,7 @@ await page.route(/https:\/\/(?:[^/]+\.supabase\.co|api\.drgerami-md\.ir)\//,asyn
   const list=(admin?profiles:[profiles[0]]).map(p=>p.id===owner?{...p,role:admin?'admin':'user'}:p);
   return route.fulfill({json:u.searchParams.has('id')?list[0]:list});
  }
+ if(u.pathname==='/rest/v1/rpc/merge_intmed_study_delta'){const receipt=applyStudyDeltaFixture(states[owner],req.postDataJSON());stateWrites++;return route.fulfill({json:receipt});}
  if(u.pathname==='/rest/v1/study_state'){
   if(method==='PATCH'){stateWrites++;const body=req.postDataJSON();states[owner]=body.state;return route.fulfill({json:[{user_id:owner,...body}]});}
   return route.fulfill({json:(u.searchParams.has('user_id')?[owner]:(admin?Object.keys(states):[owner])).map(id=>({user_id:id,state:states[id],updated_at:'2026-10-21T10:00:00Z'}))});

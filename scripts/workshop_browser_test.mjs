@@ -1,3 +1,4 @@
+import {applyStudyDeltaFixture} from './study_delta_fixture.mjs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
@@ -30,7 +31,8 @@ async function account(uid,width=390){
  await context.route(/https:\/\/(?:[^/]+\.supabase\.co|api\.drgerami-md\.ir)\//,async route=>{
   const req=route.request(),url=new URL(req.url()),actor=(req.headers().authorization||'').replace('Bearer ','')||uid;assert.equal(actor,uid,'Network state access is bound to the signed-in owner');
   if(url.pathname==='/rest/v1/profiles'){const p={id:uid,username:'synthetic',full_name:'کاربر ساختگی',role:'user',approved:true};return route.fulfill({json:url.searchParams.has('id')?p:[p]});}
-  if(url.pathname==='/rest/v1/study_state'){
+  if(url.pathname==='/rest/v1/rpc/merge_intmed_study_delta'){const receipt=applyStudyDeltaFixture(states[uid],req.postDataJSON());writes.push({uid,state:structuredClone(states[uid])});return route.fulfill({json:receipt});}
+ if(url.pathname==='/rest/v1/study_state'){
    if(req.method()==='PATCH'){const body=req.postDataJSON();writes.push({uid,state:structuredClone(body.state)});states[uid]=body.state;return route.fulfill({json:[{user_id:uid,...body}]});}
    return route.fulfill({json:[{user_id:uid,state:states[uid],updated_at:'2026-11-29T06:00:00Z'}]});
   }

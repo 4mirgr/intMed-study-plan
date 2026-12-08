@@ -1,3 +1,4 @@
+import {applyStudyDeltaFixture} from './study_delta_fixture.mjs';
 import {createRequire} from 'node:module';import assert from 'node:assert/strict';import fs from 'node:fs';
 const schema=JSON.parse(fs.readFileSync('content/_schema/topic-content.schema.json','utf8'));assert.ok(schema.properties.images.items.properties.kind.enum.includes('image'));assert.ok(schema.properties.images.items.properties.kind.enum.includes('pbs'));assert.deepEqual(schema.properties.images.items.properties.sourceClass.enum,['harrison-private','authored','open-license']);assert.match(fs.readFileSync('scripts/content_pipeline.py','utf8'),/"pbs"/);
 const {chromium}=createRequire(import.meta.url)('playwright'),exe=process.env.PLAYWRIGHT_EXECUTABLE_PATH;
@@ -7,6 +8,7 @@ await context.addInitScript(id=>localStorage.setItem('intmed_supabase_session',J
 await context.route(/https:\/\/(?:[^/]+\.supabase\.co|api\.drgerami-md\.ir)\//,async route=>{
  const req=route.request(),url=new URL(req.url());
  if(url.pathname==='/rest/v1/profiles'){const profile={id:owner,username:'library_qa',full_name:'بازبین کتابخانه',role:'user',approved:true};return route.fulfill({json:url.searchParams.has('id')?profile:[profile]});}
+ if(url.pathname==='/rest/v1/rpc/merge_intmed_study_delta'){const receipt=applyStudyDeltaFixture(state,req.postDataJSON());return route.fulfill({json:receipt});}
  if(url.pathname==='/rest/v1/study_state'){
   if(req.method()==='PATCH'){Object.assign(state,req.postDataJSON().state);return route.fulfill({json:[{user_id:owner,state}]});}
   return route.fulfill({json:[{user_id:owner,state,updated_at:'2026-10-24T10:00:00Z'}]});

@@ -28,6 +28,7 @@ await page.route('https://upwbktvnybsjugdegjji.supabase.co/**',async route=>{
   const profile={id,username:'synthetic',full_name:'کاربر آزمایشی',role:'user',approved:true,rejected:false};
   return route.fulfill({json:url.searchParams.has('id')?profile:[profile]});
  }
+ if(url.pathname==='/rest/v1/rpc/merge_intmed_study_delta')return route.fulfill({json:{applied:true,duplicate:false}});
  if(url.pathname==='/rest/v1/study_state')return route.fulfill({json:[{user_id:id,state:{itemState:{},highlights:{},meta:{}},updated_at:'2026-11-13T00:00:00Z'}]});
  if(url.pathname.startsWith('/functions/'))return route.fulfill({json:{ok:true}});
  return route.fulfill({json:[]});
