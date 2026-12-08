@@ -38,7 +38,8 @@ try {
   if (requested.some(url => /content\/topics\/.+\.json/.test(url))) throw new Error("topic payload fetched eagerly");
 
   await page.evaluate(() => { document.getElementById("loginGate").style.display = "none"; document.getElementById("appRoot").style.display = ""; });
-  if (await page.locator('.education-guide').evaluate(element => element.open)) throw new Error('education guide must be collapsed initially');
+  if (await page.locator('#workshopGuide').evaluate(element => element.open)) throw new Error('education guide must be collapsed initially');
+  if (await page.locator('#privateWorkshop').isVisible()) throw new Error('an anonymous visitor must not see the private workshop');
   await page.locator('#educationSearch').fill('انسفالیت');
   await page.waitForFunction(() => document.getElementById('educationSearchStatus').textContent.includes('مبحث مرتبط'));
   await page.waitForFunction(() => performance.getEntriesByType('resource').some(entry => new URL(entry.name).pathname.endsWith('/content/search.json')));
