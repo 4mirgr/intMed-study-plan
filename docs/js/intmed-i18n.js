@@ -7,7 +7,12 @@
  function digits(value){return String(value).replace(/[۰-۹٠-٩]/g,function(ch){var n='۰۱۲۳۴۵۶۷۸۹'.indexOf(ch);return String(n<0?'٠١٢٣٤٥٦٧٨٩'.indexOf(ch):n);}).replace(/٪/g,'%').replace(/٫/g,'.');}
  function register(entries){if(!entries||typeof entries!=='object')return;Object.keys(entries).forEach(function(key){if(typeof entries[key]==='string'&&key.length<3000&&entries[key].length<5000)dictionary[normalize(key)]=entries[key];});}
  function lines(data){data.split('\n').forEach(function(line){var tab=line.indexOf('\t');if(tab>0){var item={};item[line.slice(0,tab)]=line.slice(tab+1);register(item);}});}
- lines(`آموزش تکمیلی من\tMy supplementary lesson
+ lines(`این بخش هنوز محتوایی ندارد.\tThere is no material in this section yet.
+باز کردن کارگاه این مبحث\tOpen topic workshop
+کارگاه‌های من\tMy workshops
+در حال آماده‌کردن کارگاه…\tLoading your workshop…
+بارگیری کارگاه کامل نشد. دوباره تلاش کنید.\tThe workshop could not load. Please try again.
+آموزش تکمیلی من\tMy supplementary lesson
 ادم (Edema)\tEdema
 سندرم نفروتیک؛ ادم و درمان حمایتی\tNephrotic syndrome: edema and supportive care
 آسیت (Ascites)\tAscites

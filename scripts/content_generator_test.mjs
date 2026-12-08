@@ -53,6 +53,28 @@ assert.equal(value.writes[1].review_revision,4);assert.equal(value.writes[1].sta
 assert.deepEqual(value.writes[1].draft_json.mcqDrafts[0].sourcePages,[1]);
 assert.equal(value.writes[1].draft_json.generation.clinicalReview,'pending_teacher');
 
+const narratedLesson = {lessonDrafts:[{...lesson.lessonDrafts[0],paragraphs:['در پاراگراف سوم گفته شده است که بررسی فوری لازم است.']}]};
+value=await run({outputs:['lesson'], responses:[narratedLesson,lesson]});
+assert.equal(value.status,200);
+assert.equal(value.modelCalls.length,2,'rewrite an editorial reference once before saving');
+assert.equal(value.writes.length,1);
+assert.deepEqual(value.writes[0].draft_json.lessonDrafts,lesson.lessonDrafts);
+
+for (const [output, bad] of [
+  ['lesson',narratedLesson],
+  ['lesson',{lessonDrafts:[{...lesson.lessonDrafts[0],keyPoints:['پرسش‌های۲۷ و ۲۸ مطرح شده‌اند.']}]}],
+  ['flashcards',{flashcardDrafts:[{front:'اقدام بعدی چیست؟',back:'در فایل ذکر شده است.',tags:[],sourcePages:[1]}]}],
+  ['mcq',{mcqDrafts:[{...mcq.mcqDrafts[0],optionExplanations:['According to the PDF, this test is appropriate.','بررسی قلب','بررسی ریه','بررسی کولون']}]}],
+  ['kf',{kfDrafts:[{prompt:'مشخصات بیمار در سؤال ۱۲ آمده است.',expectedAnswer:'تصویربرداری',sourcePages:[1]}]}]
+]) {
+  const failed=await run({outputs:[output],draftJson:{documentExtraction:extraction,...lesson},responses:[bad,bad]});
+  assert.equal(failed.status,422);
+  assert.equal(failed.result.code,output==='lesson'?'lesson_source_narration':'assessment_source_narration');
+  assert.equal(failed.writes.length,0,'keep the saved version and assessments if rewriting fails');
+}
+assert.equal(value.context.hasEditorialNarration('صفحهٔ رشد در دوران کودکی باز است.'),false);
+assert.equal(value.context.hasEditorialNarration('در این بیمار، سؤال دربارهٔ داروها به تشخیص کمک می‌کند.'),false);
+
 value=await run({failOnCall:2});
 assert.equal(value.status,429);assert.equal(value.writes.length,1,'a failed assessment must preserve the completed lesson checkpoint');
 assert.equal(value.writes[0].draft_json.lessonDrafts.length,1);assert.match(value.result.message,/درسنامهٔ ذخیره‌شده محفوظ/);
