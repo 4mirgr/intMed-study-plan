@@ -1,0 +1,924 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "heme-aml",
+  "category": "heme",
+  "targetPath": "content/heme/heme-aml/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "25a456439d5decd02ab073781523958f96e900a14b00c277019b439fc21b2be1",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "درسنامهٔ مستقل تألیفی برای رزیدنت داخلی؛ بازنویسی با مرور منابع مشخص‌شده در ۱ دسامبر ۲۰۲۶. بانک سؤال فقط نقشهٔ نکات و سابقهٔ منبع است. دامنهٔ مفهومی با Harrison 22e (2025) همسو است؛ متن اشتراکی فصل در دسترس نبوده و تطبیق صفحه‌به‌صفحه یا نقل مستقیم ادعا نمی‌شود. منابع جدیدتر با سال خود مشخص‌اند. پیش‌نویس؛ تأیید رسمی مدرس ثبت نشده است.",
+  "sources": [
+    {
+      "id": "user-images-2026-11-11-c",
+      "title": "الگوریتم لیز تومور — تصویر ارسالی مستقیم کاربر",
+      "type": "user-supplied-images",
+      "note": "نسخهٔ ارسالی بدون تغییر نگه داشته شده است. منبع اصلی، تاریخ تدوین و مجوز مستقل ارائه نشده‌اند؛ سبک تصویر مبنای انتساب آن به هاریسون یا تألیفی دانستن آن نیست. دوزها و شاخه‌های درمانی نیازمند بازبینی مستقل مدرس هستند. نگاشت و کنترل تکرار در content/_imports/chat-images-2026-11-11-c.json ثبت شده است."
+    },
+    {
+      "id": "user-images-2026-11-11",
+      "title": "تصاویر آموزشی ارسالی مستقیم کاربر — ۲۰ آبان ۱۴۰۵",
+      "type": "user-supplied-images",
+      "note": "نسخه‌های ارسالی بدون ویرایش نگه داشته شده‌اند. منبع اولیه، مؤلف و مجوز مستقل اعلام نشده است؛ انتساب به هاریسون یا تألیفی بودن استنباط نشده. تصاویر و توضیحات جدید پیش‌نویسِ نیازمند بازبینی‌اند. نگاشت، هش و کنترل تکرار در content/_imports/chat-images-2026-11-11.json ثبت شده است."
+    },
+    {
+      "id": "review-source-ddea07d1-504",
+      "title": "telegram-515.jpg",
+      "type": "telegram-review",
+      "sourceClass": "authored",
+      "note": "Intmed"
+    },
+    {
+      "id": "uploaded-aml-6c4e36fc",
+      "title": "AML.pdf — بانک سؤالات لوسمی میلوئیدی حاد، فایل ارسالی کاربر",
+      "type": "user-supplied-pdf",
+      "sha256": "6c4e36fcf374497f2da82c002c0451967a619e1fae73f42ee3768e12398e6b05",
+      "pageCount": 5,
+      "note": "۵ صفحه اسکن، ۲۲ سؤال و کلید؛ شماره صفحه در ارجاعات شماره صفحه PDF است. مطالعه تصویری همه صفحات؛ اصل فایل و تصاویر صفحه‌ها خصوصی باقی مانده‌اند."
+    },
+    {
+      "id": "uploaded-all-4686f493",
+      "title": "ALL.pdf — بانک سؤالات لوسمی لنفوبلاستیک حاد، فایل ارسالی کاربر",
+      "type": "user-supplied-pdf",
+      "sha256": "4686f49320137b57926c048cafa1f33fbc0750a05b58231f9a0a17967a0b146c",
+      "pageCount": 1,
+      "note": "یک صفحه اسکن شامل ۵ سؤال و کلید؛ مطالعه تصویری کامل. ارجاعات صرفاً به صفحه ۱ این فایل‌اند؛ منبع درسنامه جامع یا نسخه تأییدشده راهنما نیست."
+    },
+    {
+      "id": "aml-eln-2022-35797463",
+      "title": "Diagnosis and management of AML in adults: ELN 2022 recommendations",
+      "type": "clinical-recommendations",
+      "url": "https://ashpublications.org/blood/article/140/12/1345/485817/Diagnosis-and-management-of-AML-in-adults-2022",
+      "doi": "10.1182/blood.2022016867",
+      "note": "Published source text read for this revision; source-specific dates retained. This is not a Harrison chapter quotation or physician approval.",
+      "status": "final",
+      "checkedAt": "2026-12-01",
+      "year": 2022
+    },
+    {
+      "id": "aml-nci-pdq",
+      "title": "NCI PDQ: Acute Myeloid Leukemia Treatment, health professional version",
+      "url": "https://www.cancer.gov/types/leukemia/hp/adult-aml-treatment-pdq",
+      "type": "clinical-reference",
+      "status": "reference",
+      "checkedAt": "2026-12-01",
+      "note": "Published source text read for this revision; source-specific dates retained. This is not a Harrison chapter quotation or physician approval."
+    },
+    {
+      "id": "all-nci-pdq",
+      "title": "NCI PDQ: Acute Lymphoblastic Leukemia Treatment, health professional version",
+      "url": "https://www.cancer.gov/types/leukemia/hp/adult-all-treatment-pdq",
+      "type": "clinical-reference",
+      "status": "reference",
+      "checkedAt": "2026-12-01",
+      "note": "Published source text read for this revision; source-specific dates retained. This is not a Harrison chapter quotation or physician approval."
+    },
+    {
+      "id": "aml-eln-less-intensive-2024",
+      "title": "Genetic risk classification for AML receiving less-intensive therapies: ELN 2024",
+      "url": "https://ashpublications.org/blood/article/144/21/2169/517356/Genetic-risk-classification-for-adults-with-AML",
+      "type": "clinical-recommendations",
+      "status": "final",
+      "checkedAt": "2026-12-01",
+      "note": "Published source text read for this revision; source-specific dates retained. This is not a Harrison chapter quotation or physician approval.",
+      "year": 2024
+    },
+    {
+      "id": "apl-eln-2019",
+      "title": "Management of acute promyelocytic leukemia: ELN 2019 recommendations",
+      "url": "https://ashpublications.org/blood/article/133/15/1630/273295/Management-of-acute-promyelocytic-leukemia-updated",
+      "type": "clinical-recommendations",
+      "status": "final",
+      "checkedAt": "2026-12-01",
+      "note": "Published source text read for this revision; source-specific dates retained. This is not a Harrison chapter quotation or physician approval.",
+      "year": 2019
+    },
+    {
+      "id": "tls-eviq-108-v6",
+      "title": "eviQ: Prevention of tumour lysis syndrome, version 6",
+      "url": "https://www.eviq.org.au/clinical-resources/side-effect-and-toxicity-management/prophylaxis-and-treatment/108-prevention-of-tumour-lysis-syndrome",
+      "type": "clinical-reference",
+      "status": "reference",
+      "year": 2025,
+      "checkedAt": "2026-12-01",
+      "note": "Supporting source actually read for the revised claim; date retained, not labelled a new 2026 guideline."
+    },
+    {
+      "id": "all-dasatinib-cns-2008",
+      "title": "Porkka et al. Dasatinib crosses the blood-brain barrier and is an efficient therapy for central nervous system Philadelphia chromosome-positive leukemia",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18477770/",
+      "type": "clinical-reference",
+      "status": "primary-study",
+      "year": 2008,
+      "checkedAt": "2026-12-01",
+      "note": "Supporting source actually read for the revised claim; date retained, not labelled a new 2026 guideline."
+    },
+    {
+      "id": "asco-idsa-prophylaxis-2018",
+      "title": "ASCO/IDSA: Antimicrobial Prophylaxis for Adult Patients With Cancer-Related Immunosuppression",
+      "url": "https://www.idsociety.org/practice-guideline/antimicrobial-prophylaxis-for-adult-patients-with-cancer-related-immunosuppression/",
+      "type": "clinical-recommendations",
+      "status": "final",
+      "year": 2018,
+      "checkedAt": "2026-12-01",
+      "note": "Supporting source actually read for the revised claim; date retained, not labelled a new 2026 guideline."
+    }
+  ],
+  "lesson": [
+    {
+      "id": "acute-orientation",
+      "heading": "رویکرد به لوسمی حاد: از نارسایی مغز استخوان تا تعیین رده",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "aml-eln-2022-35797463"
+        },
+        {
+          "sourceId": "aml-nci-pdq"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "acute-orientation-p1",
+          "text": "لوسمی حاد تکثیر کلونال سلول‌های نابالغ است که با اختلال خون‌سازی طبیعی، کم‌خونی، ترومبوسیتوپنی و عفونت تظاهر می‌کند. خستگی، خون‌ریزی مخاطی، تب و عفونت مقاوم باید همراه CBC، افتراق و اسمیر خون تفسیر شوند. WBC ممکن است بالا، طبیعی یا پایین باشد؛ نبود لکوسیتوز یا بلاست واضح در خون، بیماری محدود به مغز استخوان را رد نمی‌کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:0:0"
+        },
+        {
+          "id": "acute-orientation-p2",
+          "text": "آسپیراسیون و بیوپسی مغز استخوان، فلوسیتومتری، سیتوژنتیک و آزمایش مولکولی نقش‌های مکمل دارند. MPO و مجموعهٔ مارکرهای میلوئیدی به تعیین رده کمک می‌کنند، اما CD117 یا TdT به‌تنهایی معیار قطعی AML یا ALL نیستند. تعیین رده، شناسایی ناهنجاری تعریف‌کننده و ارزیابی خطر باید از یکدیگر تفکیک شوند؛ کاریوتایپ طبیعی به معنی بیماری کم‌خطر نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:0:1"
+        },
+        {
+          "id": "aml-diagnostic-baseline-20261201",
+          "text": "در ارزیابی اولیه، علاوه بر شمارش و مورفولوژی، عملکرد کلیه و کبد، LDH، اسیداوریک، پتاسیم، فسفر، کلسیم و آزمایش‌های انعقادی بررسی می‌شوند. یافته‌های مشکوک به APL، عفونت شدید، leukostasis یا لیز تومور مسیر اورژانسی دارند. سابقهٔ MDS، شیمی‌درمانی یا پرتودرمانی قبلی و شواهد استعداد ارثی نیز بر نام‌گذاری، انتخاب درمان و برنامهٔ پیوند اثر می‌گذارند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aml-genetics",
+      "heading": "ژنتیک AML: هویت بیماری، خطر عود و اهداف درمان",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "aml-eln-2022-35797463"
+        },
+        {
+          "sourceId": "aml-nci-pdq"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "aml-genetics-p3",
+          "text": "دو ناهنجاری شاخص CBF-AML عبارت‌اند از t(8;21)/RUNX1::RUNX1T1 و inv(16) یا t(16;16)/CBFB::MYH11. این گروه در چارچوب ELN 2022 عمدتاً خطر مطلوب دارد؛ درمان بیمار مناسب معمولاً بر شیمی‌درمانی مبتنی بر cytarabine، گاهی همراه gemtuzumab ozogamicin، و پایش مولکولی متکی است. پیوند آلوژن در رمیسیون اول برای تمام بیماران CBF انتخاب پیش‌فرض نیست؛ پاسخ مولکولی و سایر ویژگی‌های بالینی در تصمیم دخیل‌اند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:1:0"
+        },
+        {
+          "id": "aml-genetics-p4",
+          "text": "در ELN 2022، FLT3-ITD در غیاب ضایعات ژنتیکی نامطلوب، در گروه خطر متوسط قرار می‌گیرد؛ نسبت آللی FLT3-ITD دیگر معیار گروه‌بندی خطر نیست. TP53، برخی ناهنجاری‌های کروموزومی و جهش‌های مرتبط با میلودیسپلازی می‌توانند خطر نامطلوب ایجاد کنند، اما قواعد تقدم و استثناهای ژنتیکی باید رعایت شوند. آزمون سریع FLT3 و IDH1/2 به شناسایی اهداف درمانی کمک می‌کند؛ NPM1 و فیوژن‌های مناسب مانند CBF نیز از اهداف مهم پایش مولکولی MRD هستند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:1:1"
+        },
+        {
+          "id": "aml-risk-context-20261201",
+          "text": "خطر زیستی یک برچسب ثابت و مستقل از درمان نیست. طبقه‌بندی ELN 2022 عمدتاً از بیماران دریافت‌کنندهٔ درمان شدید به دست آمده است؛ برای رژیم‌های کم‌شدت مبتنی بر HMA، چارچوب ELN 2024 جداگانه منتشر شده است. MRD، پاسخ درمانی، وضعیت عملکردی، بیماری همراه و خطر مرگ ناشی از درمان باید کنار ژنتیک پایه قرار گیرند. چارچوب کم‌شدت ۲۰۲۴ برای بیمارِ قبلاً درمان‌شده با HMA طراحی نشده است و نباید بی‌واسطه به آن تعمیم داده شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            },
+            {
+              "sourceId": "aml-eln-less-intensive-2024"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aml-blast-threshold",
+      "heading": "آستانهٔ بلاست: طبقه‌بندی باید صریح باشد",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "aml-eln-2022-35797463"
+        },
+        {
+          "sourceId": "aml-nci-pdq"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "aml-blast-threshold-p5",
+          "text": "حد ۲۰٪ بلاست در خون یا مغز استخوان برای بسیاری از انواع AML مهم است، اما برای همهٔ ضایعات ژنتیکی تعریف‌کننده قاعدهٔ یکنواختی نیست. ICC 2022 برای بسیاری از انواع دارای ناهنجاری ژنتیکی عودکننده، آستانهٔ حداقل ۱۰٪ را به کار می‌برد؛ AML دارای BCR::ABL1 همچنان به حداقل ۲۰٪ نیاز دارد تا با CML پیشرفته اشتباه نشود. نام بیماری باید همراه سیستم طبقه‌بندی و نتیجهٔ ژنتیک گزارش شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:2:0"
+        },
+        {
+          "id": "aml-blast-threshold-p6",
+          "text": "WHO و ICC در برخی انواع ژنتیکی و موارد کم‌بلاست یکسان نیستند. در درصد بلاست مرزی، کیفیت نمونه، شمارش بلاست و blast equivalents، سابقهٔ نئوپلاسم میلوئیدی و ژنوتیپ باید با هم بازبینی شوند. در نتیجه، وجود ضایعه‌ای مانند inv(16) با بلاست کمتر از ۱۰٪ را نباید بدون مشخص کردن طبقه‌بندی و بررسی هماتوپاتولوژی به یک پاسخ قطعی و یکسان تقلیل داد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:2:1"
+        }
+      ]
+    },
+    {
+      "id": "aml-induction-consolidation",
+      "heading": "انتخاب درمان AML: آمادگی بیمار، ژنوتیپ و عمق پاسخ",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "aml-eln-2022-35797463"
+        },
+        {
+          "sourceId": "aml-nci-pdq"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "aml-induction-consolidation-p7",
+          "text": "در بیمار مناسب برای درمان شدید، رژیم 7+3 شامل cytarabine و anthracycline همچنان یکی از پایه‌های القای رمیسیون است؛ انتخاب نهایی به زیست‌شناسی بیماری و شرایط بیمار وابسته است. مهارکنندهٔ FLT3 در AML واجد جهش مربوط می‌تواند به برنامه اضافه شود؛ quizartinib اختصاصاً برای FLT3-ITD مطرح است و نباید به FLT3-TKD تعمیم داده شود. پس از رمیسیون، درمان تثبیتی برای کاهش خطر عود لازم است؛ طبیعی‌شدن شمارش خون پایان درمان محسوب نمی‌شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:3:0"
+        },
+        {
+          "id": "aml-induction-consolidation-p8",
+          "text": "در بیمار نامناسب برای القای شدید، azacitidine یا decitabine همراه venetoclax از راهبردهای مهم است. این انتخاب به معنی درمان بی‌خطر یا صرفاً حمایتی نیست: سیتوپنی، عفونت، لیز تومور و تداخل‌های CYP3A، به‌ویژه با azoleها، به پایش و تنظیم برنامه نیاز دارند. در AML دارای IDH1، azacitidine همراه ivosidenib می‌تواند در بیمار مناسب مطرح باشد. سن به‌تنهایی جای ارزیابی آمادگی، هدف درمان و ترجیح بیمار را نمی‌گیرد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:3:1"
+        },
+        {
+          "id": "aml-induction-consolidation-p9",
+          "text": "در بیماری مقاوم یا عودکرده، ابتدا وضعیت مغز استخوان و ژنتیک دوباره ارزیابی می‌شود؛ کلون غالب و اهداف قابل درمان ممکن است تغییر کرده باشند. انتخاب درمان نجات، کارآزمایی یا پیوند آلوژن به درمان قبلی، طول رمیسیون، جهش، MRD و توان بیمار وابسته است. در APL عودکرده، راهبرد نجات به مواجههٔ قبلی با ATRA/ATO، پاسخ مولکولی و امکان پیوند وابسته است و یک دارو برای همهٔ عودها نسخهٔ ثابت نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            },
+            {
+              "sourceId": "apl-eln-2019"
+            }
+          ],
+          "legacyLoc": "lesson:3:2"
+        },
+        {
+          "id": "aml-mrd-transplant-20261201",
+          "text": "رمیسیون مورفولوژیک با منفی‌شدن MRD یکسان نیست. فلوسیتومتری استاندارد و در ژنوتیپ‌های مناسب، روش مولکولی، برای سنجش بیماری باقیمانده به کار می‌روند. MRD مثبت پس از درمان، خطر عود را افزایش می‌دهد و می‌تواند راهبرد تثبیت یا پیوند را تغییر دهد؛ MRD منفی نیز عود را غیرممکن نمی‌کند. پیوند زمانی سنجیده می‌شود که کاهش خطر عود، در برابر مرگ‌ومیر و عوارض پیوند برای همان بیمار توجیه‌پذیر باشد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aml-pretherapy-support",
+      "heading": "ارزیابی پیش از درمان و حمایت هم‌زمان",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "aml-eln-2022-35797463"
+        },
+        {
+          "sourceId": "aml-nci-pdq"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "aml-pretherapy-support-p10",
+          "text": "پیش از anthracycline، سابقه و عملکرد قلب ارزیابی می‌شود؛ ECG و ارزیابی عملکرد بطن، معمولاً با echocardiography، به سنجش خطر کمک می‌کنند. عملکرد کلیه و کبد، داروهای هم‌زمان، احتمال بارداری، وضعیت باروری و نیاز به مشاورهٔ حفظ باروری نیز بررسی می‌شوند. LP در AML بدون نشانهٔ عصبی، اقدام همگانی نیست و در APL دارای اختلال انعقادی می‌تواند خطرناک باشد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:4:0"
+        },
+        {
+          "id": "aml-pretherapy-support-p11",
+          "text": "تب نوتروپنیک یک فوریت است و درمان ضدباکتری مناسب نباید برای تکمیل همهٔ کشت‌ها به تأخیر بیفتد. پیشگیری ضدعفونی با توجه به عمق و طول نوتروپنی، رژیم، وضعیت سروولوژیک و الگوی مقاومت مرکز تعیین می‌شود؛ HSV-seropositive بودن در بیمار تحت القای لوسمی از زمینه‌های مهم پیشگیری ضدویروسی است. انتخاب ضدقارچ و تنظیم دارو باید تداخل با venetoclax، TKIها و سایر عوامل را در نظر بگیرد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            },
+            {
+              "sourceId": "asco-idsa-prophylaxis-2018"
+            }
+          ],
+          "legacyLoc": "lesson:4:1"
+        },
+        {
+          "id": "aml-pretherapy-support-p12",
+          "text": "انتقال RBC و پلاکت با وضعیت بالینی، خون‌ریزی، تب، DIC و اقدام تهاجمی هماهنگ می‌شود؛ یک عدد هموگلوبین یا پلاکت برای تمام بیماران مناسب نیست. فرآوردهٔ لکوسیت‌زدایی‌شده یا اشعه‌دیده بر اساس خطر و سیاست مرکز انتخاب می‌شود. در APL، اهداف حمایتی انعقادی معمولاً از انتقال پیشگیرانهٔ پلاکت در AML پایدار سخت‌گیرانه‌ترند و تا رفع اختلال انعقاد باید فعالانه دنبال شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:4:2"
+        }
+      ]
+    },
+    {
+      "id": "aml-hyperleukocytosis",
+      "heading": "هایپرلکوسیتوز، leukostasis و خطر لیز تومور",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "aml-eln-2022-35797463"
+        },
+        {
+          "sourceId": "aml-nci-pdq"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "aml-hyperleukocytosis-p13",
+          "text": "Leukostasis یک تشخیص بالینیِ اختلال پرفیوژن ناشی از بلاست‌هاست؛ تنگی نفس، هیپوکسمی، اختلال هوشیاری، سردرد یا نقص عصبی در بیمار با بار بلاست بالا هشداردهنده‌اند. شدت به عدد WBC محدود نیست و ممکن است زیر 100×10⁹/L نیز رخ دهد. ارزیابی فوری هماتولوژی، کاهش سریع بار سلولی و درمان قطعی بیماری با حمایت تنفسی و متابولیک هم‌زمان پیش می‌روند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:5:0"
+        },
+        {
+          "id": "aml-hyperleukocytosis-p14",
+          "text": "افزایش غیرضروری هماتوکریت در leukostasis ممکن است ویسکوزیته را تشدید کند؛ بنابراین RBC صرفاً برای اصلاح یک عدد و بدون اندیکاسیون بالینی منتقل نمی‌شود. بااین‌حال، خون‌ریزی شدید یا اختلال اکسیژن‌رسانی می‌تواند انتقال هدفمند را ضروری کند. نقش leukapheresis در AML غیرAPL انتخابی است و نباید درمان قطعی را به تأخیر اندازد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:5:1"
+        },
+        {
+          "id": "aml-hyperleukocytosis-p15",
+          "text": "در APL، leukapheresis به علت خطر خون‌ریزی اقدام روتین نیست؛ ATRA، حمایت انعقادی و کنترل سلولی طبق خطر، اولویت دارند. هم‌زمان خطر لیز تومور با بار بیماری، LDH، عملکرد کلیه و نوع درمان سنجیده می‌شود؛ الکترولیت‌ها، اسیداوریک، کراتینین و برون‌ده ادراری باید متناسب با خطر پایش شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            },
+            {
+              "sourceId": "apl-eln-2019"
+            }
+          ],
+          "legacyLoc": "lesson:5:2"
+        },
+        {
+          "id": "aml-tls-management-20261201",
+          "text": "پیشگیری از لیز تومور شامل هیدراتاسیون متناسب با وضعیت قلب و کلیه و درمان کاهندهٔ اسیداوریک بر اساس خطر است. allopurinol از تشکیل اسیداوریک تازه جلوگیری می‌کند؛ rasburicase اسیداوریک موجود را تجزیه می‌کند و در کمبود G6PD منع مصرف دارد. هیپرکالمی، هیپرفسفاتمی، آریتمی، تشنج، AKI یا اضافه‌حجم مقاوم نیازمند اقدام فوری‌اند؛ نباید برای رسیدن کراتینین به یک آستانهٔ ثابتِ بالا منتظر ماند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            },
+            {
+              "sourceId": "tls-eviq-108-v6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apl-recognition",
+      "heading": "APL: تشخیص زودرس و پیشگیری از مرگ خون‌ریزی‌دهنده",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "apl-eln-2019"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "apl-recognition-p16",
+          "text": "APL با PML::RARA، معمولاً ناشی از t(15;17)، شناخته می‌شود. پرومیلوسیت‌های غیرطبیعی، گاهی با دسته‌های Auer rod، همراه خون‌ریزی، ترومبوسیتوپنی، کاهش fibrinogen و اختلال انعقادی باید فوراً این تشخیص را مطرح کنند. لکوسیت پایین APL را رد نمی‌کند؛ افزایش WBC در شروع درمان نیز ممکن است ناشی از تمایز باشد.",
+          "sourceRefs": [
+            {
+              "sourceId": "apl-eln-2019"
+            }
+          ],
+          "legacyLoc": "lesson:6:0"
+        },
+        {
+          "id": "apl-recognition-p17",
+          "text": "در شک قوی به APL، ATRA بلافاصله با هماهنگی تیم هماتولوژی شروع و تأیید سریع PML::RARA هم‌زمان دنبال می‌شود. حمایت با پلاکت، cryoprecipitate یا fibrinogen و در صورت نیاز FFP برای حفظ fibrinogen بالاتر از حدود 100–150 mg/dL، پلاکت بالاتر از 30–50×10⁹/L و INR کمتر از 1.5 توصیه شده است؛ شدت خون‌ریزی ممکن است اهداف بالاتری بخواهد. اقدامات تهاجمی غیرضروری تا اصلاح اختلال انعقاد به تعویق می‌افتند.",
+          "sourceRefs": [
+            {
+              "sourceId": "apl-eln-2019"
+            }
+          ],
+          "legacyLoc": "lesson:6:1"
+        },
+        {
+          "id": "apl-recognition-p18",
+          "text": "در APL غیرپرخطر با WBC اولیه ≤10×10⁹/L، ATRA همراه ATO یک راهبرد اصلی است. WBC اولیه بالاتر از 10×10⁹/L نیاز به کنترل سلولی و برنامهٔ پرخطر را مطرح می‌کند؛ نوع افزودن شیمی‌درمانی یا عامل دیگر به پروتکل وابسته است. در دریافت ATO، QTc، پتاسیم، منیزیم و عملکرد کبد پایش می‌شوند. heparin یا tranexamic acid درمان روتین اختلال انعقادی APL نیستند.",
+          "sourceRefs": [
+            {
+              "sourceId": "apl-eln-2019"
+            }
+          ],
+          "legacyLoc": "lesson:6:2"
+        }
+      ]
+    },
+    {
+      "id": "apl-differentiation",
+      "heading": "سندرم تمایز: درمان زودرس و تصمیم بر اساس شدت",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "apl-eln-2019"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "apl-differentiation-p19",
+          "text": "در بیمار دریافت‌کنندهٔ ATRA یا ATO، تب، افزایش وزن، ادم، افت فشار، AKI، تنگی نفس، هیپوکسمی یا ارتشاح ریوی می‌تواند نشان‌دهندهٔ سندرم تمایز باشد. وجود همهٔ تظاهرات برای اقدام لازم نیست. عفونت، خون‌ریزی ریوی و اضافه‌بار مایع در افتراق‌اند و می‌توانند هم‌زمان وجود داشته باشند؛ تشخیص احتمالی سندرم تمایز نباید باعث غفلت از آن‌ها شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "apl-eln-2019"
+            }
+          ],
+          "legacyLoc": "lesson:7:0"
+        },
+        {
+          "id": "apl-differentiation-p20",
+          "text": "با نخستین شک بالینی، dexamethasone وریدی 10 mg هر ۱۲ ساعت شروع می‌شود و حمایت ارگان متناسب با وضعیت بیمار انجام می‌گیرد. قطع موقت ATRA یا ATO برای سندرم شدید، به‌ویژه در نارسایی تنفسی یا ارگان، مطرح است؛ در تظاهر خفیف، درمان تمایزدهنده الزاماً قطع نمی‌شود. پس از رفع سندرم، ادامهٔ درمان طبق برنامهٔ تخصصی از سر گرفته می‌شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "apl-eln-2019"
+            }
+          ],
+          "legacyLoc": "lesson:7:1"
+        },
+        {
+          "id": "apl-differentiation-p21",
+          "text": "افزایش WBC حین درمان تمایزدهنده باید با علائم و زمان شروع تفسیر شود؛ این افزایش به‌تنهایی معادل پیشرفت بیماری یا شکست ATRA نیست. کنترل سلولی بر اساس روند شمارش و پروتکل انجام می‌شود. leukapheresis درمان سندرم تمایز APL نیست و می‌تواند خطر خون‌ریزی را افزایش دهد.",
+          "sourceRefs": [
+            {
+              "sourceId": "apl-eln-2019"
+            }
+          ],
+          "legacyLoc": "lesson:7:2"
+        }
+      ]
+    },
+    {
+      "id": "all-ph",
+      "heading": "افتراق ضروری: ALL فیلادلفیا مثبت و درمان CNS",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "all-nci-pdq"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "all-ph-p22",
+          "text": "وجود BCR::ABL1 در B-ALL هدف درمانی TKI را مشخص می‌کند، اما انتخاب برنامه به سن، آمادگی، ژنتیک و پاسخ مولکولی وابسته است. TKI با درمان سیستمیک مناسب، که ممکن است شامل شیمی‌درمانی یا رویکردهای ایمنی‌درمانی باشد، در یک برنامهٔ منسجم قرار می‌گیرد. نیاز به پیوند آلوژن در همهٔ بیماران یکسان نیست و با عمق پاسخ و خطر بازبینی می‌شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "all-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:8:0"
+        },
+        {
+          "id": "all-ph-p23",
+          "text": "ALL به پوشش اختصاصی CNS نیاز دارد؛ درمان داخل‌نخاعی و اجزای سیستمیک فعال در CNS بر اساس پروتکل به کار می‌روند. پاسخ مناسب خون و مغز استخوان، خطر عود CNS را به‌تنهایی حذف نمی‌کند و مصرف imatinib جایگزین این برنامه نیست. پرتودرمانی جمجمه برای همهٔ بزرگسالان توصیهٔ یکسان ندارد و به خطر و پروتکل وابسته است.",
+          "sourceRefs": [
+            {
+              "sourceId": "all-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:8:1"
+        }
+      ]
+    },
+    {
+      "id": "all-cns-burkitt",
+      "heading": "ALL و Burkitt: تفاوت زیست‌شناسی و برنامهٔ درمان",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "all-nci-pdq"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "all-cns-burkitt-p24",
+          "text": "نفوذ CNS میان TKIها یکسان نیست؛ dasatinib نسبت به imatinib فعالیت و نفوذ CNS بیشتری دارد. با وجود این، انتخاب TKI به‌تنهایی مجوز حذف پوشش اختصاصی CNS نیست. در منع یا امتناع از LP، علت، خطر خون‌ریزی و امکان اجرای برنامهٔ ایمن با بیمار و تیم درمان بررسی می‌شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "all-nci-pdq"
+            },
+            {
+              "sourceId": "all-dasatinib-cns-2008"
+            }
+          ],
+          "legacyLoc": "lesson:9:0"
+        },
+        {
+          "id": "all-cns-burkitt-p25",
+          "text": "Burkitt یک نئوپلاسم B بالغ با محور MYC است؛ t(8;14) از جابه‌جایی‌های شاخص آن است. مورفولوژی قدیمی L3 یا اصطلاح mature B-cell ALL نباید باعث یکی‌گرفتن آن با precursor B-ALL شود. سرعت تکثیر بالا، خطر لیز تومور و نیاز به ارزیابی CNS از ویژگی‌های مهم برنامه‌ریزی درمان‌اند.",
+          "sourceRefs": [
+            {
+              "sourceId": "all-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:9:1"
+        },
+        {
+          "id": "all-cns-burkitt-p26",
+          "text": "درمان Burkitt معمولاً از برنامه‌های اختصاصی، فشرده و کوتاه‌ترِ لنفوم‌محور استفاده می‌کند و نگهدارندهٔ طولانی ALL پیش‌ساز به‌طور خودکار به آن تعمیم داده نمی‌شود. پس از پایان درمان و احراز پاسخ، پیگیری برای عود و عوارض دیررس ادامه دارد. پایان درمان برنامه‌ریزی‌شده با پایان مراقبت از بیمار یکسان نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "all-nci-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:9:2"
+        }
+      ]
+    },
+    {
+      "id": "acute-source-review",
+      "heading": "الگوریتم یکپارچهٔ تصمیم‌گیری در لوسمی حاد",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "sourceId": "aml-eln-2022-35797463"
+        },
+        {
+          "sourceId": "aml-nci-pdq"
+        },
+        {
+          "sourceId": "apl-eln-2019"
+        }
+      ],
+      "paragraphs": [
+        {
+          "id": "acute-source-review-p27",
+          "text": "ابتدا فوریت را مشخص کنید: خون‌ریزی و مورفولوژی مشکوک به APL، leukostasis، سپسیس و اختلال متابولیک هم‌زمان با نمونه‌گیری درمان می‌شوند. سپس با مغز استخوان، فلوسیتومتری و ژنتیک، رده و زیرگروه تعریف می‌شوند. تعیین آمادگی بیمار و هدف درمان، انتخاب القا یا برنامهٔ کم‌شدت را هدایت می‌کند؛ پاسخ و MRD مبنای بازنگری درمان پس از رمیسیون‌اند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            },
+            {
+              "sourceId": "apl-eln-2019"
+            }
+          ],
+          "legacyLoc": "lesson:10:0"
+        },
+        {
+          "id": "acute-source-review-p28",
+          "text": "در جمع‌بندی بالینی، چهار پرسش باید پاسخ روشن داشته باشند: آیا بیمار اکنون فوریت قابل درمان دارد؟ کدام یافتهٔ ژنتیکی تشخیص یا درمان را تغییر می‌دهد؟ آیا پاسخ، فقط مورفولوژیک است یا MRD نیز ارزیابی شده؟ و سود درمان بعدی در برابر سمیت آن برای این بیمار چقدر است؟ این چارچوب از حفظ یک رژیم ثابت برای همهٔ AMLها ارزشمندتر است.",
+          "sourceRefs": [
+            {
+              "sourceId": "aml-eln-2022-35797463"
+            },
+            {
+              "sourceId": "aml-nci-pdq"
+            },
+            {
+              "sourceId": "apl-eln-2019"
+            }
+          ],
+          "legacyLoc": "lesson:10:1"
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "acute-orientation",
+          "heading": "Approach to acute leukemia: marrow failure and lineage assignment",
+          "paragraphs": [
+            {
+              "id": "acute-orientation-p1",
+              "text": "Acute leukemia is a clonal expansion of immature cells that disrupts normal hematopoiesis, causing anemia, thrombocytopenia and infection. Assess fatigue, mucosal bleeding, fever and persistent infection together with the CBC, differential and blood film. The WBC may be high, normal or low; neither absence of leukocytosis nor absence of circulating blasts excludes marrow disease."
+            },
+            {
+              "id": "acute-orientation-p2",
+              "text": "Marrow aspirate and biopsy, flow cytometry, cytogenetics and molecular testing are complementary. Myeloperoxidase and a panel of myeloid markers support lineage assignment, but neither CD117 nor TdT alone establishes AML or ALL. Separate lineage assignment, identification of a disease-defining lesion and prognostic assessment; a normal karyotype does not imply favorable-risk disease."
+            },
+            {
+              "id": "aml-diagnostic-baseline-20261201",
+              "text": "Initial assessment includes renal and hepatic function, LDH, uric acid, potassium, phosphate, calcium and coagulation tests in addition to counts and morphology. Suspected APL, severe infection, leukostasis or tumor lysis requires an emergency pathway. Prior MDS, cytotoxic chemotherapy or radiation and features of inherited predisposition influence diagnostic qualifiers, treatment and transplantation planning."
+            }
+          ]
+        },
+        {
+          "id": "aml-genetics",
+          "heading": "AML genetics: disease identity, relapse risk and therapeutic targets",
+          "paragraphs": [
+            {
+              "id": "aml-genetics-p3",
+              "text": "The defining lesions of core-binding-factor AML are t(8;21)/RUNX1::RUNX1T1 and inv(16) or t(16;16)/CBFB::MYH11. These generally define favorable risk under ELN 2022. Treatment in a suitable patient commonly uses cytarabine-based chemotherapy, sometimes with gemtuzumab ozogamicin, and molecular monitoring. Allogeneic transplantation in first remission is not the default for every CBF patient; molecular response and clinical context matter."
+            },
+            {
+              "id": "aml-genetics-p4",
+              "text": "Under ELN 2022, FLT3-ITD without adverse genetic lesions is intermediate risk; the FLT3-ITD allelic ratio is no longer used for risk assignment. TP53, selected cytogenetic abnormalities and myelodysplasia-related mutations may confer adverse risk, with important hierarchy rules and genetic exceptions. Rapid FLT3 and IDH1/2 testing identifies therapeutic targets; NPM1 and suitable fusions such as CBF also provide important molecular MRD markers."
+            },
+            {
+              "id": "aml-risk-context-20261201",
+              "text": "Biological risk is not a fixed label independent of treatment. ELN 2022 was developed mainly in intensively treated populations; a separate ELN 2024 framework addresses less-intensive HMA-based treatment. MRD, treatment response, performance status, comorbidity and treatment-related mortality must be considered alongside baseline genetics. The 2024 less-intensive framework was not designed for patients previously treated with an HMA and should not be directly generalized to them."
+            }
+          ]
+        },
+        {
+          "id": "aml-blast-threshold",
+          "heading": "Blast thresholds: name the classification system",
+          "paragraphs": [
+            {
+              "id": "aml-blast-threshold-p5",
+              "text": "A 20% blast threshold in blood or marrow remains important for many AML categories, but is not universal across genetically defined entities. ICC 2022 uses at least 10% blasts for many recurrent-genetic-abnormality categories; AML with BCR::ABL1 still requires at least 20% to avoid overlap with advanced CML. Report the classification system together with the genetic result."
+            },
+            {
+              "id": "aml-blast-threshold-p6",
+              "text": "WHO and ICC differ for some genetically defined and low-blast presentations. At a borderline blast count, review sample quality, blasts and blast equivalents, antecedent myeloid disease and genotype together. A lesion such as inv(16) with fewer than 10% blasts therefore requires an explicit classification system and hematopathology review rather than a universal categorical answer."
+            }
+          ]
+        },
+        {
+          "id": "aml-induction-consolidation",
+          "heading": "AML treatment: fitness, genotype and response depth",
+          "paragraphs": [
+            {
+              "id": "aml-induction-consolidation-p7",
+              "text": "For a patient suitable for intensive treatment, 7+3 cytarabine plus an anthracycline remains a major induction backbone; disease biology and patient characteristics determine the final regimen. A FLT3 inhibitor may be added for an appropriate FLT3-mutated AML; quizartinib specifically targets the FLT3-ITD setting and should not be generalized to FLT3-TKD. Post-remission therapy reduces relapse risk; normalization of counts does not mean treatment is complete."
+            },
+            {
+              "id": "aml-induction-consolidation-p8",
+              "text": "Azacitidine or decitabine plus venetoclax is a major option when intensive induction is unsuitable. It is not harmless or merely supportive: cytopenias, infection, tumor lysis and CYP3A interactions, particularly with azoles, require monitoring and regimen adjustment. Azacitidine plus ivosidenib is an option for selected IDH1-mutated AML. Age alone should not replace assessment of fitness, treatment goals and patient preferences."
+            },
+            {
+              "id": "aml-induction-consolidation-p9",
+              "text": "For refractory or relapsed disease, reassess marrow and genetics because the dominant clone and actionable targets may have changed. Salvage treatment, a clinical trial or allogeneic transplantation depends on prior therapy, remission duration, mutations, MRD and patient fitness. Relapsed APL requires a strategy informed by previous ATRA/ATO exposure, molecular response and transplant eligibility; one drug is not a universal salvage regimen."
+            },
+            {
+              "id": "aml-mrd-transplant-20261201",
+              "text": "Morphologic remission is not synonymous with MRD negativity. Standardized flow cytometry and, for suitable genotypes, molecular methods assess residual disease. Post-treatment MRD positivity increases relapse risk and may alter consolidation or transplant strategy; MRD negativity does not make relapse impossible. Transplantation is considered when its anticipated reduction in relapse justifies the individual risk of transplant mortality and morbidity."
+            }
+          ]
+        },
+        {
+          "id": "aml-pretherapy-support",
+          "heading": "Pretreatment assessment and concurrent supportive care",
+          "paragraphs": [
+            {
+              "id": "aml-pretherapy-support-p10",
+              "text": "Before anthracycline exposure, assess cardiac history and function; ECG and ventricular function assessment, usually echocardiography, help characterize risk. Review renal and hepatic function, concomitant medication, pregnancy potential, fertility and the need for fertility-preservation counseling. Lumbar puncture is not routine for asymptomatic AML and can be hazardous in coagulopathic APL."
+            },
+            {
+              "id": "aml-pretherapy-support-p11",
+              "text": "Febrile neutropenia is an emergency; appropriate antibacterial treatment should not be delayed while all culture results are awaited. Prophylaxis depends on the depth and duration of neutropenia, regimen, serostatus and local resistance patterns; HSV-seropositive patients receiving leukemia induction are an important group for antiviral prophylaxis. Antifungal selection and dose adjustment must account for interactions with venetoclax, TKIs and other agents."
+            },
+            {
+              "id": "aml-pretherapy-support-p12",
+              "text": "Red-cell and platelet transfusion is individualized to symptoms, bleeding, fever, DIC and planned procedures; one hemoglobin or platelet threshold does not suit every patient. Leukoreduced or irradiated components are selected according to risk and institutional policy. APL coagulopathy generally requires more intensive hemostatic support than prophylactic platelet transfusion in stable AML, maintained until the coagulopathy resolves."
+            }
+          ]
+        },
+        {
+          "id": "aml-hyperleukocytosis",
+          "heading": "Hyperleukocytosis, leukostasis and tumor-lysis risk",
+          "paragraphs": [
+            {
+              "id": "aml-hyperleukocytosis-p13",
+              "text": "Leukostasis is a clinical syndrome of blast-associated impaired perfusion. Dyspnea, hypoxemia, altered mental status, headache or focal deficits with a high blast burden are warning signs. Risk is not determined by the WBC alone and can occur below 100×10⁹/L. Urgent hematology assessment, cytoreduction and definitive leukemia treatment proceed alongside respiratory and metabolic support."
+            },
+            {
+              "id": "aml-hyperleukocytosis-p14",
+              "text": "Unnecessary elevation of hematocrit can aggravate viscosity in leukostasis, so red cells should not be transfused solely to correct a number without a clinical indication. Major bleeding or impaired oxygen delivery may nevertheless require targeted transfusion. Leukapheresis has a selective role in non-APL AML and must not delay definitive treatment."
+            },
+            {
+              "id": "aml-hyperleukocytosis-p15",
+              "text": "In APL, leukapheresis is not routine because of hemorrhagic risk; prioritize ATRA, correction of coagulopathy and risk-adapted cytoreduction. Assess tumor-lysis risk using disease burden, LDH, renal function and the intended therapy, with risk-appropriate monitoring of electrolytes, uric acid, creatinine and urine output."
+            },
+            {
+              "id": "aml-tls-management-20261201",
+              "text": "Tumor-lysis prevention includes hydration tailored to cardiac and renal status and risk-adapted urate-lowering therapy. Allopurinol prevents new uric acid formation; rasburicase degrades existing uric acid and is contraindicated in G6PD deficiency. Hyperkalemia, hyperphosphatemia, arrhythmia, seizures, AKI or refractory fluid overload requires urgent treatment; do not wait for creatinine to cross an arbitrarily high fixed threshold."
+            }
+          ]
+        },
+        {
+          "id": "apl-recognition",
+          "heading": "APL: early recognition and prevention of hemorrhagic death",
+          "paragraphs": [
+            {
+              "id": "apl-recognition-p16",
+              "text": "APL is defined by PML::RARA, usually from t(15;17). Abnormal promyelocytes, sometimes with bundles of Auer rods, together with bleeding, thrombocytopenia, low fibrinogen and coagulopathy should trigger immediate suspicion. A low WBC does not exclude APL; a rise after starting treatment may reflect differentiation."
+            },
+            {
+              "id": "apl-recognition-p17",
+              "text": "With strong suspicion of APL, start ATRA immediately with the hematology team while pursuing rapid PML::RARA confirmation. Platelets, cryoprecipitate or fibrinogen and, when indicated, plasma support aim to maintain fibrinogen above approximately 100–150 mg/dL, platelets above 30–50×10⁹/L and INR below 1.5; severe bleeding may require higher targets. Defer unnecessary invasive procedures until coagulopathy is controlled."
+            },
+            {
+              "id": "apl-recognition-p18",
+              "text": "For non-high-risk APL with presenting WBC ≤10×10⁹/L, ATRA plus ATO is a major treatment strategy. A presenting WBC above 10×10⁹/L calls for high-risk treatment planning and cytoreduction; the additional chemotherapy or other agent depends on the protocol. Monitor QTc, potassium, magnesium and liver function during ATO. Heparin and tranexamic acid are not routine treatments for APL coagulopathy."
+            }
+          ]
+        },
+        {
+          "id": "apl-differentiation",
+          "heading": "Differentiation syndrome: early treatment and severity-based decisions",
+          "paragraphs": [
+            {
+              "id": "apl-differentiation-p19",
+              "text": "During ATRA or ATO treatment, fever, weight gain, edema, hypotension, AKI, dyspnea, hypoxemia or pulmonary infiltrates may indicate differentiation syndrome. Treatment does not require every feature to be present. Infection, pulmonary hemorrhage and fluid overload are alternatives and may coexist; suspected differentiation syndrome must not distract from treating these conditions."
+            },
+            {
+              "id": "apl-differentiation-p20",
+              "text": "At the earliest clinical suspicion, start intravenous dexamethasone 10 mg every 12 hours and provide organ support. Temporarily interrupt ATRA or ATO for severe syndrome, especially respiratory or other organ failure; mild manifestations do not necessarily require interruption. Resume differentiation treatment after resolution according to the specialist plan."
+            },
+            {
+              "id": "apl-differentiation-p21",
+              "text": "Interpret rising WBC during differentiation therapy in relation to symptoms and timing; the rise alone does not establish progression or ATRA failure. Cytoreduction is guided by count kinetics and the protocol. Leukapheresis does not treat APL differentiation syndrome and can increase hemorrhagic risk."
+            }
+          ]
+        },
+        {
+          "id": "all-ph",
+          "heading": "Essential distinction: Philadelphia-positive ALL and CNS treatment",
+          "paragraphs": [
+            {
+              "id": "all-ph-p22",
+              "text": "BCR::ABL1 in B-ALL identifies a target for TKI treatment, but the complete regimen depends on age, fitness, genetics and molecular response. Integrate the TKI with an appropriate systemic program that may include chemotherapy or immunotherapy. The need for allogeneic transplantation is not uniform and is reassessed using response depth and disease risk."
+            },
+            {
+              "id": "all-ph-p23",
+              "text": "ALL requires dedicated CNS-directed treatment, using intrathecal therapy and CNS-active systemic components according to protocol. A good blood or marrow response does not itself eliminate CNS relapse risk, and imatinib does not replace CNS-directed treatment. Cranial irradiation is not universal for every adult and depends on risk and the treatment protocol."
+            }
+          ]
+        },
+        {
+          "id": "all-cns-burkitt",
+          "heading": "ALL and Burkitt: distinct biology and treatment programs",
+          "paragraphs": [
+            {
+              "id": "all-cns-burkitt-p24",
+              "text": "TKIs differ in CNS penetration and activity; dasatinib has greater CNS activity than imatinib. TKI selection alone nevertheless does not justify omitting dedicated CNS therapy. When lumbar puncture is contraindicated or declined, address the reason, bleeding risk and a feasible safe treatment plan with the patient and team."
+            },
+            {
+              "id": "all-cns-burkitt-p25",
+              "text": "Burkitt is a mature B-cell neoplasm driven by MYC; t(8;14) is a characteristic rearrangement. Historical L3 morphology or the term mature B-cell ALL must not lead to confusion with precursor B-ALL. Rapid proliferation, tumor-lysis risk and CNS assessment are central to treatment planning."
+            },
+            {
+              "id": "all-cns-burkitt-p26",
+              "text": "Burkitt treatment usually uses specific, intensive, shorter lymphoma-oriented programs rather than automatically adopting prolonged precursor-ALL maintenance. After treatment and response assessment, surveillance for relapse and late effects continues. Completion of a planned regimen is not the end of patient care."
+            }
+          ]
+        },
+        {
+          "id": "acute-source-review",
+          "heading": "Integrated decision pathway for acute leukemia",
+          "paragraphs": [
+            {
+              "id": "acute-source-review-p27",
+              "text": "First identify emergencies: suspected APL with bleeding, leukostasis, sepsis and metabolic instability are treated while diagnostic samples are obtained. Marrow, flow cytometry and genetics then define lineage and subtype. Fitness and treatment goals guide intensive induction or a less-intensive program; response and MRD inform post-remission decisions."
+            },
+            {
+              "id": "acute-source-review-p28",
+              "text": "A useful clinical summary answers four questions: Is there a treatable emergency now? Which genetic finding changes the diagnosis or therapy? Is the response only morphologic, or has MRD also been assessed? And what is the individual benefit-to-toxicity balance of the next treatment? This framework is more useful than memorizing one regimen for all AML."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "Independent authored teaching for an internal medicine resident, revised against the listed references on 1 December 2026. Question banks inform topic selection and provenance. The conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were not available and no page-by-page comparison or direct quotation is claimed. Newer references retain their own dates. Draft; formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "aml-eln-2022-35797463",
+          "title": "Diagnosis and management of AML in adults: ELN 2022 recommendations"
+        },
+        {
+          "id": "aml-nci-pdq",
+          "title": "NCI PDQ: Acute Myeloid Leukemia Treatment, health professional version"
+        },
+        {
+          "id": "all-nci-pdq",
+          "title": "NCI PDQ: Acute Lymphoblastic Leukemia Treatment, health professional version"
+        },
+        {
+          "id": "aml-eln-less-intensive-2024",
+          "title": "Genetic risk classification for AML receiving less-intensive therapies: ELN 2024"
+        },
+        {
+          "id": "apl-eln-2019",
+          "title": "Management of acute promyelocytic leukemia: ELN 2019 recommendations"
+        },
+        {
+          "id": "tls-eviq-108-v6",
+          "title": "eviQ: Prevention of tumour lysis syndrome, version 6"
+        },
+        {
+          "id": "all-dasatinib-cns-2008",
+          "title": "Porkka et al. Dasatinib crosses the blood-brain barrier and is an efficient therapy for central nervous system Philadelphia chromosome-positive leukemia"
+        },
+        {
+          "id": "asco-idsa-prophylaxis-2018",
+          "title": "ASCO/IDSA: Antimicrobial Prophylaxis for Adult Patients With Cancer-Related Immunosuppression"
+        }
+      ]
+    }
+  },
+  "assessmentRevisions": {}
+}

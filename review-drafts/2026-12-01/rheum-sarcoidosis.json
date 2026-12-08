@@ -1,0 +1,879 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "rheum-sarcoidosis",
+  "category": "rheum",
+  "targetPath": "content/rheum/rheum-sarcoidosis/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "4f0d43b1332427fb2031f2056d3d92ab021575975f43faa398476cf27199a563",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "بازنویسی آموزشی از بانک سؤال فارسی ارسالی؛ انتساب مطالب به Harrison 2025 در خود فایل آمده و مستقلاً بررسی نشده است. همه واحدها پیش‌نویس و نیازمند مرور مدرس هستند. شماره صفحات، صفحات PDF بیست‌صفحه‌ای است.",
+  "sources": [
+    {
+      "id": "sarcoidosis-fa-qbank-f2ccb8ae",
+      "title": "بانک سؤال فارسی سارکوئیدوز، ۴۶ سؤال در دو سری",
+      "type": "user-supplied-question-bank",
+      "note": "SHA256: f2ccb8aed04a13b67fcbf203fa6e44f4c1ae3fa1078e08c20436686333e11cab؛ ۲۰ صفحه متن بومی؛ ۵ تصویر اصل فقط در کش خصوصی دیده شدند. حق بازنشر تصاویر احراز نشده است؛ هیچ تصویر خامی در بسته عمومی قرار ندارد."
+    },
+    {
+      "id": "sarc-ats-2020-verified",
+      "title": "Diagnosis and Detection of Sarcoidosis: Official ATS Clinical Practice Guideline (2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7159433/",
+      "type": "final-guideline",
+      "checkedAt": "2026-12-01",
+      "note": "تعریف تشخیص، نمونه‌برداری EBUS، معاینه چشم و آزمایش‌های پایه و متابولیسم کلسیم خوانده شد؛ بسیاری توصیه‌ها شرطی و با قطعیت شواهد پایین‌اند."
+    },
+    {
+      "id": "sarc-ers-2021-verified",
+      "title": "ERS clinical practice guidelines on treatment of sarcoidosis (2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34140301/",
+      "type": "final-guideline",
+      "checkedAt": "2026-12-01",
+      "note": "توصیه‌های درمان برای خطر مرگ/ناتوانی یا افت کیفیت زندگی و نقش کاهنده استروئید در متن بازیابی‌شده خوانده شد؛ پروتکل کامل هر ارگان ادعا نمی‌شود."
+    }
+  ],
+  "lesson": [
+    {
+      "id": "sarc-les-pattern",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            2,
+            4,
+            6,
+            8,
+            11,
+            16
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "از الگوی چندسیستمی تا فرض تشخیصی",
+      "paragraphs": [
+        {
+          "id": "sarc-p-pattern-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                2,
+                4,
+                6,
+                8,
+                11,
+                16
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "همراهی سرفه خشک یا تنگی نفس، لنفادنوپاتی دوطرفه ناف ریه، آرتریت مچ پا، اریتم ندوزوم و التهاب چشم، احتمال سارکوئیدوز را بالا می‌برد. این ترکیب باید به بررسی بیماری چندسیستمی منجر شود؛ هیچ جزء منفرد آن تشخیص قطعی نمی‌دهد. اریتم ندوزوم به شکل ندول‌های قرمز یا متمایل به بنفش و دردناک جلوی ساق توصیف می‌شود. در تابلوی آرتریت مچ پا و این ضایعات، رادیوگرافی قفسه سینه بررسی مناسبی برای جست‌وجوی درگیری داخل قفسه سینه است.",
+          "legacyLoc": "lesson:0:0"
+        },
+        {
+          "id": "sarc-p-pattern-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                2,
+                4,
+                6,
+                8,
+                11,
+                16
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "تورم پاروتید همراه تب، یووئیت و فلج محیطی عصب فاسیال، الگوی Heerfordt یا uveoparotid fever را مطرح می‌کند. خشکی دهان در این زمینه الزاماً به معنی Sjögren نیست. این نام‌گذاری، ضرورت ارزیابی ارگان‌ها و افتراق عفونت را برطرف نمی‌کند.",
+          "legacyLoc": "lesson:0:1"
+        }
+      ]
+    },
+    {
+      "id": "sarc-les-diagnosis",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            2,
+            3,
+            4,
+            5,
+            7,
+            8
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "تشخیص: بافت در بستر بالینی و رد علل دیگر",
+      "paragraphs": [
+        {
+          "id": "sarc-p-diagnosis-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                2,
+                3,
+                4,
+                5,
+                7,
+                8
+              ]
+            },
+            {
+              "sourceId": "sarc-ats-2020-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "تشخیص سارکوئیدوز بر سه پایه استوار است: الگوی بالینی و تصویری سازگار، التهاب گرانولوماتوز غیرنکروزان در بافت مناسب در صورت نیاز، و کنارگذاشتن علل جایگزین. گرانولوم غیرپنیری به‌تنهایی بیماری را ثابت نمی‌کند؛ سل، عفونت قارچی، مواجهه شغلی، دارو و بدخیمی باید با زمینه سنجیده شوند. BAL می‌تواند برای بررسی عفونت و الگوی سلولی کمک کند، اما PPD منفی یا یک نشانگر آزمایشگاهی جای ارزیابی میکروبی و بالینی را نمی‌گیرد.",
+          "legacyLoc": "lesson:1:0"
+        },
+        {
+          "id": "sarc-p-diagnosis-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                2,
+                3,
+                4,
+                5,
+                7,
+                8
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "هیچ بیومارکر سرمی به‌تنهایی تشخیص سارکوئیدوز را قطعی نمی‌کند. ACE بالا نه تشخیص قطعی است و نه اندیکاسیون خودکار درمان؛ ارزش کمکی آن به زمینه بالینی و روش سنجش وابسته است. نسبت CD4/CD8 در BAL بالاتر از ۳٫۵ در کنار یافته‌های سازگار حمایت‌کننده است؛ نسبت طبیعی بیماری را رد نمی‌کند. نسبت سلولی خون محیطی جایگزین این ارزیابی نیست.",
+          "legacyLoc": "lesson:1:1"
+        }
+      ]
+    },
+    {
+      "id": "sarc-les-biopsy",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            3,
+            4,
+            7,
+            8
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "انتخاب محل نمونه‌برداری",
+      "paragraphs": [
+        {
+          "id": "sarc-p-biopsy-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                3,
+                4,
+                7,
+                8
+              ]
+            },
+            {
+              "sourceId": "sarc-ats-2020-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "برای بیوپسی، کم‌خطرترین محل دارای احتمال بافت تشخیصی را انتخاب کنید؛ ضایعه اختصاصی پوست، غده لنفاوی سطحی یا ضایعه ملتحمه ممکن است مناسب باشند. اریتم ندوزوم ساق یک panniculitis واکنشی و غیراختصاصی است و معمولاً محل مطلوب برای اثبات گرانولوم سارکوئیدی نیست. در فنوتیپ بسیار مشخص مانند Löfgren، ممکن است با تصمیم تخصصی و پیگیری نزدیک بتوان از بیوپسی صرف‌نظر کرد؛ وجود ویژگی غیرمعمول یا احتمال تشخیص جایگزین این تصمیم را تغییر می‌دهد.",
+          "legacyLoc": "lesson:2:0"
+        },
+        {
+          "id": "sarc-p-biopsy-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                3,
+                4,
+                7,
+                8
+              ]
+            },
+            {
+              "sourceId": "sarc-ats-2020-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "در لنفادنوپاتی مدیاستینال یا هیالر که نمونه‌برداری لازم دارد، EBUS-guided sampling معمولاً بر مدیاستینوسکوپی به‌عنوان روش اولیه ترجیح دارد؛ بازده و خطر آن باید با شرایط مرکز سنجیده شوند. در ارتشاح پارانشیم، بیوپسی ترانس‌برونکیال می‌تواند کمک کند. روش جراحی پس از بررسی گزینه‌های کم‌تهاجمی و نیاز تشخیصی مطرح می‌شود. FDG-PET/CT در وضعیت منتخب برای یافتن محل فعال و قابل نمونه‌برداری مفید است، اما آزمون ضروری همه بیماران نیست.",
+          "legacyLoc": "lesson:2:1"
+        }
+      ]
+    },
+    {
+      "id": "sarc-les-baseline",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            1,
+            2,
+            5,
+            7,
+            8
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "ارزیابی اولیه: حتی ارگان خاموش را ببینید",
+      "paragraphs": [
+        {
+          "id": "sarc-p-baseline-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                1,
+                2,
+                5,
+                7,
+                8
+              ]
+            },
+            {
+              "sourceId": "sarc-ats-2020-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "در ارزیابی پایه، شرح حال و معاینه چندسیستمی را با تصویر قفسه سینه و تست عملکرد ریه تکمیل کنید. راهنمای ATS 2020 معاینه پایه چشم، ECG، CBC، کراتینین، alkaline phosphatase و کلسیم سرم را برای کشف درگیری خاموش مطرح می‌کند؛ قدرت و قطعیت شواهد همه این توصیه‌ها یکسان نیست. سنجش هر دو 25(OH)D و 1,25(OH)₂D هنگامی اهمیت دارد که ارزیابی متابولیسم ویتامین D، به‌ویژه پیش از تصمیم درباره مکمل، لازم باشد؛ اندازه‌گیری همه آزمایش‌ها در هر مراجعه ضروری نیست.",
+          "legacyLoc": "lesson:3:0"
+        },
+        {
+          "id": "sarc-p-baseline-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                1,
+                2,
+                5,
+                7,
+                8
+              ]
+            },
+            {
+              "sourceId": "sarc-ats-2020-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "یووئیت می‌تواند بی‌علامت باشد؛ معاینه پایه چشم و ارزیابی سریع هر تغییر بینایی اهمیت دارند. کلسیم ادرار در بیمار دارای سنگ، هیپرکلسمی، نفروکلسینوز یا مسئله کلیوی قابل بررسی است، اما ضرورت آن برای همه بیماران بی‌علامت ثابت نیست. تصویربرداری گسترده استخوان، اکو یا هولتر روتین برای هر بیمار بدون نشانه ارگان مربوط، جایگزین ارزیابی هدفمند نیست؛ آزمون‌ها باید به پرسش بالینی مشخص پاسخ دهند.",
+          "legacyLoc": "lesson:3:1"
+        }
+      ]
+    },
+    {
+      "id": "sarc-les-lung",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "ریه، تصویر و تنگی نفس نامتناسب",
+      "paragraphs": [
+        {
+          "id": "sarc-p-lung-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                11,
+                12,
+                13
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "در CT، ندول‌های کوچک با توزیع پری‌لنفاتیک، اطراف باندل‌های برونکوواسکولار و زیرپلور، ضخیم‌شدن سپتوم‌های بین‌لوبولی و لنفادنوپاتی مدیاستینال یا هیالر الگوی مطرح سارکوئیدوز هستند. توده‌های متراکم با تغییر معماری نیز دیده می‌شوند. CT برای تعیین وسعت و هدایت نمونه‌برداری مفید است، ولی در هر بیمار الزام همگانی ندارد.",
+          "legacyLoc": "lesson:4:0"
+        },
+        {
+          "id": "sarc-p-lung-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                11,
+                12,
+                13
+              ]
+            },
+            {
+              "sourceId": "sarc-ats-2020-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "بیماری ریوی پیشرفته می‌تواند با فیبروز، برونشکتازی، کیست یا حفره همراه شود. حفره تازه در بیمار سرکوب‌ایمنی‌شده باید بررسی عفونت، از جمله قارچی یا مایکوباکتریایی، را برانگیزد و دلیل خودکار افزایش استروئید نیست. تنگی نفس نامتناسب، DLCO پایین یا افت اشباع هنگام فعالیت، احتمال فشار خون ریوی را مطرح می‌کنند. اکو برای برآورد احتمال مفید است و در صورت اندیکاسیون، کاتتریزاسیون قلب راست تشخیص و نوع همودینامیک فشار خون ریوی را روشن می‌کند.",
+          "legacyLoc": "lesson:4:1"
+        }
+      ]
+    },
+    {
+      "id": "sarc-les-cardiac",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            2,
+            3,
+            5,
+            12,
+            13
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "قلب: علامت هشدار از اکو طبیعی مهم‌تر است",
+      "paragraphs": [
+        {
+          "id": "sarc-p-cardiac-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                2,
+                3,
+                5,
+                12,
+                13
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "سنکوپ یا پیش‌سنکوپ، تپش قلب، بلوک هدایتی تازه و آریتمی در سارکوئیدوز زنگ خطر درگیری قلبی هستند. عملکرد طبیعی بطن چپ در اکو، نیاز به بررسی یافته ECG جدید را از بین نمی‌برد. بررسی تکمیلی می‌تواند شامل هولتر، signal-averaged ECG و تصویربرداری قلب باشد؛ MRI قلب با ماده حاجب از بررسی‌های مهم و ترجیحی در شک به درگیری میوکارد است.",
+          "legacyLoc": "lesson:5:0"
+        },
+        {
+          "id": "sarc-p-cardiac-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                2,
+                3,
+                5,
+                12,
+                13
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "سنکوپ، بلوک هدایت، آریتمی بطنی یا افت عملکرد بطن در سارکوئیدوز نیازمند ارزیابی سریع قلب و الکتروفیزیولوژی‌اند. تصمیم درباره pacemaker، ICD یا ablation بر نوع آریتمی، عملکرد بطن، خطر مرگ ناگهانی و شواهد التهاب یا اسکار تکیه دارد؛ یک یافته تصویری به‌تنهایی نسخه وسیله قلبی نیست. MRI قلب و FDG-PET در زمینه مناسب اطلاعات مکمل می‌دهند و بیوپسی میوکارد ممکن است به‌دلیل درگیری تکه‌ای منفی باشد. Reverse redistribution در اسکن‌های قدیمی تالیوم یا تکنسیوم توصیف شده است، اما جای ارزیابی خطر فعلی را نمی‌گیرد.",
+          "legacyLoc": "lesson:5:1"
+        }
+      ]
+    },
+    {
+      "id": "sarc-les-eye",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            4,
+            13,
+            14
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "چشم و عصب: خطر آسیب برگشت‌ناپذیر",
+      "paragraphs": [
+        {
+          "id": "sarc-p-eye-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                4,
+                13,
+                14
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "یووئیت از مهم‌ترین تظاهرات چشمی سارکوئیدوز است و می‌تواند قدامی، خلفی یا پان‌یووئیت، اغلب دوطرفه، باشد. قرمزی، درد، فوتوفوبی یا افت دید نیازمند معاینه سریع‌اند؛ نبود علامت نیز درگیری خاموش را منتفی نمی‌کند. التهاب مزمن می‌تواند به synechiae، گلوکوم، کاتاراکت و ادم ماکولا و در نهایت آسیب پایدار بینایی بینجامد. محل و شدت التهاب، درمان موضعی در برابر سیستمیک را تعیین می‌کنند.",
+          "legacyLoc": "lesson:6:0"
+        },
+        {
+          "id": "sarc-p-eye-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                4,
+                13,
+                14
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "افت ناگهانی دید ناشی از نوروپاتی اپتیک یک اورژانس است و نیاز به درمان فوری سرکوب ایمنی و ارزیابی تخصصی دارد؛ ثابت‌ماندن تصویر قفسه سینه فوریت چشمی را کم نمی‌کند. وجود ندول ملتحمه فرصت نمونه‌برداری کم‌تهاجمی می‌دهد، ولی نباید درمان تهدید فوری بینایی را به تعویق اندازد. درد نوروپاتیک نیز الزاماً نشانه فعالیت گرانولوماتوز قابل درمان با افزایش سرکوب ایمنی نیست؛ اختلال حس ارتعاش، حس موقعیت یا رفلکس‌ها بررسی نوروپاتی فیبر بزرگ با مطالعات هدایت عصبی را مطرح می‌کند.",
+          "legacyLoc": "lesson:6:1"
+        }
+      ]
+    },
+    {
+      "id": "sarc-les-calcium",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            1,
+            7,
+            15,
+            16
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "کلسیم، ویتامین D و کلیه",
+      "paragraphs": [
+        {
+          "id": "sarc-p-calcium-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                1,
+                7,
+                15,
+                16
+              ]
+            },
+            {
+              "sourceId": "sarc-ats-2020-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "ماکروفاژ گرانولوم می‌تواند با فعالیت خارج‌کلیوی 1α-hydroxylase، تولید calcitriol را خارج از تنظیم معمول افزایش دهد. پیامد آن افزایش جذب کلسیم، هیپرکلسیوری و گاهی هیپرکلسمی با PTH سرکوب‌شده است؛ 25(OH)D طبیعی یا پایین این مکانیسم را رد نمی‌کند. مصرف مکمل ویتامین D یا مواجهه شدید با آفتاب ممکن است مشکل را تشدید کند؛ تصمیم مکمل باید کلسیم، عملکرد کلیه و در صورت لزوم هر دو متابولیت ویتامین D را در نظر بگیرد.",
+          "legacyLoc": "lesson:7:0"
+        },
+        {
+          "id": "sarc-p-calcium-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                1,
+                7,
+                15,
+                16
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "آسیب کلیه می‌تواند از هیپرکلسمی، هیپرکلسیوری، سنگ و نفروکلسینوز یا نفریت بینابینی گرانولوماتوز ناشی شود. پیوری استریل، پروتئینوری خفیف یا رسوب کم‌یافته ممکن است دیده شوند، ولی هر افزایش کراتینین را نباید مستقیم به گرانولوم نسبت داد. هیپرکلسمی شدید علامت‌دار یک فوریت است: ارزیابی حجم و کلیه، درمان حمایتی و کاهش کلسیم متناسب با وضعیت بیمار هم‌زمان با کنترل علت انجام می‌شوند. گلوکوکورتیکوئید تولید calcitriol گرانولومی را کم می‌کند، اما جای احیای سنجیده و سایر اقدامات فوری لازم را نمی‌گیرد.",
+          "legacyLoc": "lesson:7:1"
+        }
+      ]
+    },
+    {
+      "id": "sarc-les-systemic",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "پوست، غدد و تظاهرات کمتر شایع",
+      "paragraphs": [
+        {
+          "id": "sarc-p-systemic-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                3,
+                4,
+                14,
+                15,
+                16,
+                17,
+                18
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "Lupus pernio به ضایعات مزمن قرمز مایل به بنفش صورت، به‌ویژه اطراف بینی، اشاره دارد و با پیش‌آگهی نامطلوب ارتباط دارد. غدد لنفاوی محیطی ممکن است مجزا، متحرک و بدون درد باشند؛ غدد گردنی، آگزیلاری، اپی‌تروکلئار و اینگوینال می‌توانند درگیر شوند. اسپلنومگالی و ندول‌های هیپودنس طحال ممکن است از نظر بالینی خاموش باشند. CBC یا LDH طبیعی به‌تنهایی بدخیمی را رد نمی‌کند.",
+          "legacyLoc": "lesson:8:0"
+        },
+        {
+          "id": "sarc-p-systemic-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                3,
+                4,
+                14,
+                15,
+                16,
+                17,
+                18
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "سارکوئیدوز گوارشی و تناسلی نادر است. درگیری معده می‌تواند با درد، سیری زودرس، تهوع یا کاهش وزن و درگیری اپیدیدیم با توده تظاهر کند. گرانولوم غیرنکروزان در این محل‌ها نیز باید همراه احتمال عفونت، Crohn و بدخیمی تفسیر شود؛ H. pylori منفی یا مارکر توموری طبیعی این افتراق‌ها را کامل نمی‌کند. تشخیص با تطبیق بافت، فنوتیپ چندسیستمی و بررسی هدفمند علل جایگزین انجام می‌شود.",
+          "legacyLoc": "lesson:8:1"
+        }
+      ]
+    },
+    {
+      "id": "sarc-les-treatment",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            1,
+            6,
+            9,
+            10
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "چه کسی نیاز به درمان دارد و با چه هدف؟",
+      "paragraphs": [
+        {
+          "id": "sarc-p-treatment-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                1,
+                6,
+                9,
+                10
+              ]
+            },
+            {
+              "sourceId": "sarc-ers-2021-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "هدف درمان، پیشگیری از مرگ یا ناتوانی ارگان و بهبود کیفیت زندگی است. ACE بالا یا صرف وجود گرانولوم، اندیکاسیون مستقل سرکوب ایمنی نیست. لنفادنوپاتی هیالر بی‌علامت بدون افت عملکرد و بدون درگیری تهدیدکننده ارگان را می‌توان با برنامه پیگیری مدیریت کرد. در مقابل، تهدید قلب، عصب، بینایی یا آسیب ریوی مهم و پیشرونده ممکن است درمان بخواهد؛ تصمیم باید بر پیامد عضو و بار علائم تکیه داشته باشد.",
+          "legacyLoc": "lesson:9:0"
+        },
+        {
+          "id": "sarc-p-treatment-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                1,
+                6,
+                9,
+                10
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "وقتی درمان لازم است، گلوکوکورتیکوئیدها خط اول‌اند. شروع رایج با حدود prednisone معادل ۲۰ تا ۴۰ mg/day یا ۰٫۵ mg/kg/day و سپس کاهش بر اساس پاسخ انجام می‌شود؛ این اعداد نسخه اختصاصی هر بیمار نیستند. دوز بالاتر در اغلب بیماری معمول الزاماً مؤثرتر نیست و عوارض بیشتری دارد. درگیری CNS، التهاب گسترده میوکارد یا بیماری چشمی تهدیدکننده دید به تصمیم تخصصی و گاهی درمان تهاجمی‌تر نیاز دارند.",
+          "legacyLoc": "lesson:9:1"
+        },
+        {
+          "id": "sarc-p-treatment-3",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                1,
+                6,
+                9,
+                10
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "Methotrexate از داروهای رایج خط دوم و کاهنده نیاز به استروئید است؛ انتخاب به عملکرد کبد و کلیه، مصرف الکل، قصد بارداری و تحمل وابسته است. Azathioprine، leflunomide و mycophenolate از جایگزین‌ها هستند. Hydroxychloroquine می‌تواند برای بیماری پوستی یا هیپرکلسمی مفید باشد، اما درمان توصیه‌شده ریوی نیست. در بیماری مقاوم یا ناتوانی در کاهش استروئید، infliximab یا adalimumab قابل بررسی‌اند؛ adalimumab شواهد کاربرد چشمی دارد. Etanercept در سارکوئیدوز اثربخشی نشان نداده است.",
+          "legacyLoc": "lesson:9:2"
+        }
+      ]
+    },
+    {
+      "id": "sarc-les-safety",
+      "sourceRefs": [
+        {
+          "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "pages": [
+            1,
+            4,
+            18,
+            19,
+            20
+          ]
+        }
+      ],
+      "reviewStatus": "draft",
+      "heading": "پایش، ایمنی دارویی و پیش‌آگهی",
+      "paragraphs": [
+        {
+          "id": "sarc-p-safety-1",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                1,
+                4,
+                18,
+                19,
+                20
+              ]
+            },
+            {
+              "sourceId": "sarc-ers-2021-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "در مصرف گلوکوکورتیکوئید، کمترین دوز مؤثر و مدت ممکن را هدف بگیرید و سلامت استخوان، وزن، فشارخون، قند و عوارض چشمی را پایش کنید. دوز و سرعت کاهش با ارگان، پاسخ و عود تفاوت دارند؛ یک عدد نگهدارنده ثابت برای همه بیماران مناسب نیست. در شروع درمان یا تغییر دوز، پیگیری نزدیک‌تر و پس از پایداری، فاصله بیشتر منطقی است؛ بدترشدن علائم، عملکرد یا آزمایش‌ها باید مراجعه زودتر را برانگیزد. نیاز مداوم به دوز قابل‌توجه، بررسی عامل کاهنده استروئید را مطرح می‌کند.",
+          "legacyLoc": "lesson:10:0"
+        },
+        {
+          "id": "sarc-p-safety-2",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                1,
+                4,
+                18,
+                19,
+                20
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "Methotrexate معمولاً با folic acid و پایش CBC، کبد و کلیه استفاده می‌شود؛ مصرف قابل‌توجه الکل، بیماری کبد و اختلال کلیه در ایمنی آن مؤثرند. Leflunomide نیز پایش خون و کبد می‌خواهد و در سمیت شدید، cholestyramine می‌تواند پاک‌سازی دارو را تسریع کند. Hydroxychloroquine نیازمند غربالگری شبکیه و توجه به تداخل‌هاست. پیش از anti-TNF، عفونت نهفته از جمله سل بررسی می‌شود؛ نارسایی قلب و عفونت فعال در انتخاب infliximab محدودیت مهم ایجاد می‌کنند.",
+          "legacyLoc": "lesson:10:1"
+        },
+        {
+          "id": "sarc-p-safety-3",
+          "sourceRefs": [
+            {
+              "sourceId": "sarcoidosis-fa-qbank-f2ccb8ae",
+              "pages": [
+                1,
+                4,
+                18,
+                19,
+                20
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "text": "Lupus pernio، یووئیت مزمن، سن بالاتر، هیپرکلسمی مزمن، نفروکلسینوز، فشار خون ریوی، بیماری ریوی فیبروتیک، درگیری سینوس، ضایعات استخوانی کیستیک، نوروسارکوئیدوز و درگیری قلبی با پیش‌آگهی نامطلوب ارتباط دارند. آدنوپاتی هیالر منفرد همان بار پیش‌آگهی فیبروز ریوی یا درگیری قلبی را ندارد. هیچ عامل منفردی جایگزین ارزیابی روند عملکرد ارگان نمی‌شود.",
+          "legacyLoc": "lesson:10:2"
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "sarc-les-pattern",
+          "heading": "From a multisystem pattern to a diagnostic hypothesis",
+          "paragraphs": [
+            {
+              "id": "sarc-p-pattern-1",
+              "text": "Dry cough or dyspnea, bilateral hilar lymphadenopathy, ankle arthritis, erythema nodosum and ocular inflammation together increase the likelihood of sarcoidosis. Investigate the multisystem pattern; no individual component establishes diagnosis. Erythema nodosum causes tender red-to-purple nodules over the anterior shins. With ankle arthritis and these lesions, a chest radiograph is appropriate to look for intrathoracic involvement."
+            },
+            {
+              "id": "sarc-p-pattern-2",
+              "text": "Parotid swelling with fever, uveitis and peripheral facial palsy suggests Heerfordt syndrome, or uveoparotid fever. Dry mouth in this setting does not necessarily mean Sjögren syndrome. Naming the syndrome does not remove the need for organ assessment or an infectious differential."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-diagnosis",
+          "heading": "Diagnosis: tissue in context and exclusion of alternatives",
+          "paragraphs": [
+            {
+              "id": "sarc-p-diagnosis-1",
+              "text": "Sarcoidosis diagnosis rests on a compatible clinical and imaging pattern, nonnecrotizing granulomatous inflammation in suitable tissue when needed, and exclusion of alternatives. Noncaseating granulomas alone do not establish it; consider TB, fungal infection, occupational exposure, medication and malignancy in context. BAL can assist infection and cellular assessment, but a negative PPD or one laboratory marker cannot replace microbiologic and clinical evaluation."
+            },
+            {
+              "id": "sarc-p-diagnosis-2",
+              "text": "No serum biomarker alone establishes sarcoidosis. Elevated ACE is neither definitive diagnosis nor an automatic indication for treatment; its supporting value varies with the clinical context and assay. A BAL CD4/CD8 ratio above 3.5 supports a compatible phenotype, but a normal ratio does not exclude sarcoidosis. Peripheral-blood cell ratios do not replace this assessment."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-biopsy",
+          "heading": "Choose the biopsy site",
+          "paragraphs": [
+            {
+              "id": "sarc-p-biopsy-1",
+              "text": "Choose the lowest-risk site likely to yield diagnostic tissue, such as a specific skin lesion, superficial node or conjunctival lesion. Shin erythema nodosum is a nonspecific reactive panniculitis and is generally not an ideal site for demonstrating sarcoid granulomas. With a highly characteristic phenotype such as Löfgren syndrome, specialists may omit biopsy with close follow-up; atypical features or a plausible alternative change that decision."
+            },
+            {
+              "id": "sarc-p-biopsy-2",
+              "text": "When mediastinal or hilar nodes require sampling, EBUS-guided sampling is generally preferred over mediastinoscopy initially, considering local yield and risk. Transbronchial biopsy may help with parenchymal infiltrates. Surgery is considered after evaluating less invasive alternatives and the diagnostic need. FDG-PET/CT can locate active, accessible tissue in selected cases but is not mandatory for all patients."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-baseline",
+          "heading": "Initial evaluation: detect clinically silent organ disease",
+          "paragraphs": [
+            {
+              "id": "sarc-p-baseline-1",
+              "text": "Complete a multisystem history and examination with chest imaging and pulmonary-function testing. ATS 2020 addresses baseline eye examination, ECG, CBC, creatinine, alkaline phosphatase and serum calcium to detect silent involvement; recommendation strength and evidence certainty differ. Measure both 25(OH)D and 1,25(OH)₂D when vitamin-D metabolism needs assessment, particularly before deciding on supplementation. Not every test is required at every visit."
+            },
+            {
+              "id": "sarc-p-baseline-2",
+              "text": "Uveitis can be asymptomatic, so baseline ophthalmic assessment and prompt evaluation of visual changes matter. Urinary calcium can be assessed with stones, hypercalcemia, nephrocalcinosis or a renal problem, but universal testing in asymptomatic patients is not established. Extensive bone imaging or routine echocardiography or Holter monitoring in every patient without relevant features does not replace targeted evaluation; each test should answer a defined clinical question."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-lung",
+          "heading": "Lungs, imaging and disproportionate dyspnea",
+          "paragraphs": [
+            {
+              "id": "sarc-p-lung-1",
+              "text": "CT may show small perilymphatic nodules along bronchovascular bundles and subpleural surfaces, interlobular septal thickening and mediastinal or hilar lymphadenopathy. Dense masses with architectural distortion can occur. CT helps define extent and guide sampling, but is not universally required in every patient."
+            },
+            {
+              "id": "sarc-p-lung-2",
+              "text": "Advanced lung disease may include fibrosis, bronchiectasis, cysts or cavities. A new cavity in an immunosuppressed patient warrants investigation for infection, including fungi and mycobacteria, rather than automatically increasing steroids. Disproportionate dyspnea, low DLCO or exertional desaturation raise concern for pulmonary hypertension. Echocardiography estimates probability, and right-heart catheterization, when indicated, establishes the diagnosis and hemodynamic type."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-cardiac",
+          "heading": "Cardiac warning signs matter despite a normal echocardiogram",
+          "paragraphs": [
+            {
+              "id": "sarc-p-cardiac-1",
+              "text": "Syncope or presyncope, palpitations, new conduction block and arrhythmia are cardiac warning signs in sarcoidosis. Normal left-ventricular function on echocardiography does not remove the need to investigate a new ECG finding. Further assessment can include Holter monitoring, signal-averaged ECG and cardiac imaging; contrast-enhanced cardiac MRI is an important preferred study for suspected myocardial involvement."
+            },
+            {
+              "id": "sarc-p-cardiac-2",
+              "text": "Syncope, conduction disease, ventricular arrhythmia or impaired ventricular function require prompt cardiology and electrophysiology assessment. Pacemaker, ICD and ablation decisions depend on rhythm, ventricular function, sudden-death risk and evidence of inflammation or scar; one imaging finding alone does not prescribe a device. Cardiac MRI and FDG-PET provide complementary information in context, while patchy disease can produce a negative myocardial biopsy. Reverse redistribution was described with older thallium or technetium scans but does not replace current risk assessment."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-eye",
+          "heading": "Eye and nerve disease: prevent irreversible damage",
+          "paragraphs": [
+            {
+              "id": "sarc-p-eye-1",
+              "text": "Uveitis is an important ocular manifestation and may be anterior, posterior or panuveitis, often bilateral. Redness, pain, photophobia or impaired vision require prompt examination; absence of symptoms does not exclude silent involvement. Chronic inflammation can cause synechiae, glaucoma, cataract and macular edema with permanent visual damage. Location and severity guide local versus systemic treatment."
+            },
+            {
+              "id": "sarc-p-eye-2",
+              "text": "Sudden visual loss from optic neuropathy is an emergency requiring urgent specialist evaluation and immunosuppressive treatment; stable chest imaging does not reduce ocular urgency. A conjunctival nodule may offer a low-risk biopsy site but must not delay treatment of immediately threatened vision. Neuropathic pain is not necessarily active granulomatous disease responsive to more immunosuppression; impaired vibration, position sense or reflexes warrants assessment of large-fiber neuropathy with nerve-conduction studies."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-calcium",
+          "heading": "Calcium, vitamin D and the kidneys",
+          "paragraphs": [
+            {
+              "id": "sarc-p-calcium-1",
+              "text": "Granuloma macrophages can express extrarenal 1α-hydroxylase and produce calcitriol outside normal regulation. Increased calcium absorption causes hypercalciuria and sometimes hypercalcemia with suppressed PTH; normal or low 25(OH)D does not exclude this mechanism. Vitamin-D supplementation or intense sunlight can worsen it. Supplement decisions should consider calcium, kidney function and, when needed, both vitamin-D metabolites."
+            },
+            {
+              "id": "sarc-p-calcium-2",
+              "text": "Kidney injury can result from hypercalcemia, hypercalciuria, stones, nephrocalcinosis or granulomatous interstitial nephritis. Sterile pyuria, mild proteinuria or a relatively bland sediment may occur, but not every creatinine rise is direct granulomatous infiltration. Severe symptomatic hypercalcemia is an emergency: assess volume and kidney function and provide individualized supportive and calcium-lowering treatment while controlling the cause. Glucocorticoids reduce granuloma-derived calcitriol but do not replace careful resuscitation or other necessary urgent measures."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-systemic",
+          "heading": "Skin, lymph nodes and less common manifestations",
+          "paragraphs": [
+            {
+              "id": "sarc-p-systemic-1",
+              "text": "Lupus pernio denotes chronic red-purple facial lesions, particularly around the nose, and is associated with a less favorable prognosis. Peripheral nodes may be discrete, mobile and painless; cervical, axillary, epitrochlear and inguinal nodes can be involved. Splenomegaly and hypodense splenic nodules may be clinically silent. A normal CBC or LDH alone does not exclude malignancy."
+            },
+            {
+              "id": "sarc-p-systemic-2",
+              "text": "Gastrointestinal and genital sarcoidosis are rare. Gastric involvement can cause pain, early satiety, nausea or weight loss; epididymal disease can present as a mass. Nonnecrotizing granulomas at these sites still require consideration of infection, Crohn disease and malignancy; negative H. pylori or normal tumor markers do not complete the differential. Integrate histology, the multisystem phenotype and targeted exclusion of alternatives."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-treatment",
+          "heading": "Who needs treatment, and for what goal?",
+          "paragraphs": [
+            {
+              "id": "sarc-p-treatment-1",
+              "text": "Treatment aims to prevent death or organ disability and improve quality of life. Elevated ACE or granulomas alone do not independently justify immunosuppression. Asymptomatic hilar lymphadenopathy without functional decline or threatened organs can be followed. Cardiac, neurologic or visual threat and important progressive lung injury may instead require treatment; base the decision on organ outcomes and symptom burden."
+            },
+            {
+              "id": "sarc-p-treatment-2",
+              "text": "Glucocorticoids are first-line when treatment is needed. A common starting range is prednisone equivalent approximately 20–40 mg/day or 0.5 mg/kg/day, followed by response-guided tapering; these figures are not a patient-specific prescription. Higher doses are not necessarily more effective in typical disease and add toxicity. CNS disease, extensive myocardial inflammation or sight-threatening eye disease requires specialist decisions and potentially more intensive treatment."
+            },
+            {
+              "id": "sarc-p-treatment-3",
+              "text": "Methotrexate is a commonly used second-line steroid-sparing drug, selected according to hepatic and kidney function, alcohol use, pregnancy plans and tolerance. Azathioprine, leflunomide and mycophenolate are alternatives. Hydroxychloroquine may help skin disease or hypercalcemia but is not recommended as pulmonary treatment. Resistant disease or inability to taper steroids may prompt infliximab or adalimumab; adalimumab has ocular evidence. Etanercept has not been effective for sarcoidosis."
+            }
+          ]
+        },
+        {
+          "id": "sarc-les-safety",
+          "heading": "Monitoring, medication safety and prognosis",
+          "paragraphs": [
+            {
+              "id": "sarc-p-safety-1",
+              "text": "Use the lowest effective glucocorticoid dose for the shortest feasible duration, monitoring bone health, weight, blood pressure, glucose and ocular complications. Dosing and tapering vary by organ, response and relapse; no fixed maintenance number suits everyone. Review more closely after initiation or dose changes and less frequently once stable; worsening symptoms, function or tests warrant earlier reassessment. Continued need for a substantial dose should prompt consideration of steroid-sparing treatment."
+            },
+            {
+              "id": "sarc-p-safety-2",
+              "text": "Methotrexate is generally accompanied by folic acid and CBC, hepatic and kidney monitoring; substantial alcohol use, liver disease and kidney impairment affect safety. Leflunomide also requires blood-count and liver monitoring, and cholestyramine can accelerate elimination in severe toxicity. Hydroxychloroquine requires retinal screening and interaction review. Screen for latent infection, including TB, before anti-TNF treatment; heart failure and active infection importantly constrain infliximab selection."
+            },
+            {
+              "id": "sarc-p-safety-3",
+              "text": "Features associated with a less favorable prognosis include lupus pernio, chronic uveitis, older age, chronic hypercalcemia, nephrocalcinosis, pulmonary hypertension, fibrotic lung disease, sinus disease, cystic bone lesions, neurosarcoidosis and cardiac involvement. Isolated hilar adenopathy does not carry the same prognostic burden as pulmonary fibrosis or cardiac disease. No single factor replaces assessment of organ-function trends."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "An independent lesson for private internal-medicine resident study. Prose and selected important references were reviewed on 1 December 2026. Its conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were unavailable; page-by-page matching or direct quotation is not claimed. External checks are bounded to the cited sections and do not certify every legacy statement or assessment key. Sources retain their actual dates and types. Draft: formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "sarcoidosis-fa-qbank-f2ccb8ae",
+          "title": "User-supplied Persian sarcoidosis question bank: 46 questions in two series"
+        },
+        {
+          "id": "sarc-ats-2020-verified",
+          "title": "Diagnosis and Detection of Sarcoidosis: Official ATS Clinical Practice Guideline (2020)"
+        },
+        {
+          "id": "sarc-ers-2021-verified",
+          "title": "ERS clinical practice guidelines on treatment of sarcoidosis (2021)"
+        }
+      ]
+    }
+  },
+  "assessmentRevisions": {}
+}

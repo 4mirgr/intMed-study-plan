@@ -32,6 +32,15 @@ lesson-first route below. Original MCQs retain their option ordering, source que
 question/answer pages, `sourceQuestionId` and `origin: source`; do not regenerate them from a
 paraphrased lesson. Source MCQ-only imports need no extra lesson model call.
 
+Owner revision 2026-12-01: a learner-facing lesson must teach the clinical subject without
+referring to “question X”, the PDF's prose, old keys or source-page coverage. Retain the
+original evidence and conflicts in structured provenance/private revision audits. Complete
+the independent resident-level synthesis against actually checked references, explicitly
+separating Harrison 22e conceptual scope from guideline updates and inaccessible book text.
+The source-only generator does not itself fetch guidelines: never claim it did. Its new
+lesson-output guard rejects obvious source narration before persistence, preserving the
+last saved draft; the source-MCQ extraction/preservation route remains unchanged.
+
 Missing/ambiguous/conflicting answers, unverifiable quotes/options, changed clinical numbers or
 negations, duplicate source numbers and visibly omitted questions stay `needs_review`, visible but
 excluded from teaching generation. Structural readiness is NOT clinical approval. Lessons and

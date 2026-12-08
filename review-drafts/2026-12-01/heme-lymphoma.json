@@ -1,0 +1,937 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "heme-lymphoma",
+  "category": "heme",
+  "targetPath": "content/heme/heme-lymphoma/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "e89de748f34bc50facfff48356e03f3340b3d277bc60b31003cd2c34fbab9810",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "پیش‌نویس آموزشی بر پایهٔ بازخوانی تصویریِ هر ۷ صفحه از فایل «6-لنفوم.pdf»؛ شامل بازنویسی و توضیح ۳۵ مفهوم آزمونی، درسنامه و تمرین‌های تألیفی. کلیدهای ناسازگار و محدودیت سؤال‌های تاریخی در متن مشخص شده‌اند؛ نیازمند بازبینی نهایی مدرس است. تصاویر اسکن‌شدهٔ منبع بازنشر نشده‌اند.",
+  "sources": [
+    {
+      "id": "lymphoma-upload-20261104-9ed3b982",
+      "title": "6-لنفوم.pdf — بانک سؤال ارسالی کاربر",
+      "type": "user-upload-pdf",
+      "note": "۷ صفحهٔ اسکن‌شده؛ ۳۵ سؤال و کلید انتهای فایل. نام نویسنده/ناشر و ویرایش در فایل مشخص نیست؛ از روی سال سؤال‌ها ادعای ویرایش ۲۰۲۵ نشده است. SHA-256: 9ed3b982819cfbce6eb40e1d1fb9f8c27309d4389cae13faa3a0728d7eabc00d",
+      "sha256": "9ed3b982819cfbce6eb40e1d1fb9f8c27309d4389cae13faa3a0728d7eabc00d",
+      "pageCount": 7
+    },
+    {
+      "id": "nci-aggressive-lymphoma-pdq",
+      "title": "NCI PDQ: Aggressive B-Cell Non-Hodgkin Lymphoma Treatment",
+      "type": "evidence-summary",
+      "url": "https://www.cancer.gov/types/lymphoma/hp/aggressive-b-cell-lymphoma-treatment-pdq",
+      "checkedAt": "2026-12-01",
+      "note": "Professional text fetched for DLBCL systemic approach and recurrent disease. No universal regimen or patient-level recommendation inferred."
+    },
+    {
+      "id": "nci-hcl-pdq",
+      "title": "NCI PDQ: Hairy Cell Leukemia Treatment",
+      "type": "evidence-summary",
+      "url": "https://www.cancer.gov/types/leukemia/hp/hairy-cell-treatment-pdq",
+      "checkedAt": "2026-12-01",
+      "note": "Professional summary fetched; classic immunophenotype, observation, cladribine with/without rituximab and infection caution checked."
+    },
+    {
+      "id": "nci-indolent-lymphoma-pdq",
+      "title": "NCI PDQ: Indolent B-Cell Non-Hodgkin Lymphoma Treatment",
+      "type": "evidence-summary",
+      "url": "https://www.cancer.gov/types/lymphoma/hp/indolent-b-cell-lymphoma-treatment-pdq",
+      "checkedAt": "2026-12-01",
+      "note": "Professional text fetched; gastric MALT response/monoclonality, H. pylori and HBV/anti-CD20 sections checked. Not a formal guideline."
+    }
+  ],
+  "lesson": [
+    {
+      "id": "lymphoma-l-assessment",
+      "heading": "رویکرد اولیه: از لنفادنوپاتی تا تشخیص بافتی",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-assessment-1",
+          "text": "بزرگی پایدار غدد لنفاوی، اسپلنومگالی، کاهش وزن، تب یا تعریق شبانه باید در کنار سیر بیماری، معاینه و CBC تفسیر شود. در بیماری با لنفوم شناخته‌شده نیز رشد سریع یک ناحیه، علائم سیستمیک تازه و جهش LDH می‌تواند نشان‌دهندهٔ تغییر رفتار بیماری باشد؛ برچسب قبلی جای نمونه‌برداری مجدد را نمی‌گیرد.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:0:0"
+        },
+        {
+          "id": "lymphoma-p-assessment-2",
+          "text": "تشخیص و انتخاب درمان بر بافت‌شناسی و ایمونوفنوتیپ استوار است، نه صرفاً محل توده. نمونهٔ کافی برای معماری بافت، IHC و بررسی‌های لازم مولکولی اهمیت دارد. در شک به تحول لنفوم فولیکولار، از ناحیهٔ مشکوک نمونه‌برداری می‌شود؛ شروع خودسرانهٔ کورتون پیش از نمونه‌برداری می‌تواند تشخیص را دشوار کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:0:1"
+        },
+        {
+          "id": "lymphoma-p-assessment-3",
+          "text": "در چارچوب مرحله‌بندی آناتومیک، درگیری غدد در دو سوی دیافراگم با مرحلهٔ III سازگار است؛ درگیری منتشر خارج‌گرهی مانند مغز استخوان می‌تواند مرحلهٔ IV را مطرح کند. PET–CT برای مرحله‌بندی و پاسخ‌سنجی لنفوم‌های FDG-avid مانند هوچکین و DLBCL مهم است. معاینهٔ طبیعیِ پایان درمان به‌تنهایی اثبات پاسخ کامل متابولیک نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1,
+                4,
+                5,
+                6
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:0:2"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lymphoma-l-gastric",
+      "heading": "لنفوم معده: MALT را با DLBCL یکسان نگیرید",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-gastric-1",
+          "text": "MALT معده یک لنفوم کم‌درجه است که می‌تواند به تحریک آنتی‌ژنی H. pylori وابسته باشد؛ بنابراین ریشه‌کنی عفونت بخش مهم رویکرد اولیه است. پاسخ آنکولوژیک باید با پیگیری آندوسکوپی و بافت‌شناسی سنجیده شود، نه فقط کاهش درد یا طبیعی شدن نمای ظاهری معده.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:1:0"
+        },
+        {
+          "id": "lymphoma-p-gastric-2",
+          "text": "در MALT موضعی، t(11;18) احتمال عدم پاسخ به ریشه‌کنی تنها را افزایش می‌دهد. پس از ارزیابی کامل مرحله و پاسخ، رادیوتراپی موضعی یکی از گزینه‌های کنترل بیماریِ موضعی مقاوم است؛ وجود این ترانسلوکاسیون به‌تنهایی معادل DLBCL یا مجوز R-CHOP برای هر بیمار نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:1:1"
+        },
+        {
+          "id": "lymphoma-p-gastric-3",
+          "text": "در MALT معده، باقی‌ماندن کلونالیته مولکولی لزوماً معادل لنفوم فعال یا ضرورت تشدید درمان نیست. پاسخ را با علائم، آندوسکوپی همراه نمونه‌برداری و روند بافت‌شناسی بسنجید؛ طبیعی‌شدن نمای ظاهری معده جای بیوپسی را نمی‌گیرد. رگرسیون پس از ریشه‌کنی H. pylori ممکن است تدریجی باشد و در بیمار پایدار و بی‌علامت، پیگیری برنامه‌ریزی‌شده بر مبنای ارزیابی تخصصی مناسب باشد. پیشرفت بالینی یا بافتی تصمیم متفاوتی می‌طلبد.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                2
+              ]
+            },
+            {
+              "sourceId": "nci-indolent-lymphoma-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:1:2",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "lymphoma-p-gastric-4",
+          "text": "DLBCL معده یک لنفوم تهاجمی است و باید از MALT کم‌درجه جدا شود. درمان معمولاً بر یک برنامه سیستمیک متناسب با DLBCL و مرحله و خطر آن استوار است؛ مثبت‌بودن H. pylori به‌تنهایی مجوز حذف درمان ضدلنفوم نیست. ریشه‌کنی عفونت و شرایط منتخب تخصصی جداگانه ارزیابی می‌شوند. جراحی روتین یا گاسترکتومی صرفاً به‌دلیل منشأ معده‌ای، جای درمان سیستمیک را نمی‌گیرد؛ خونریزی مهارنشدنی، سوراخ‌شدگی یا انسداد، تصمیم اورژانسی مستقل می‌خواهند.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1,
+                4
+              ]
+            },
+            {
+              "sourceId": "nci-aggressive-lymphoma-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:1:3",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "lymphoma-l-dlbcl",
+      "heading": "DLBCL: خطر، پیش‌آگهی، CNS و عود",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-dlbcl-1",
+          "text": "DLBCL بیماری تهاجمی ولی بالقوه درمان‌پذیر است. سن، LDH، وضعیت عملکردی، مرحله و بار درگیری خارج‌گرهی از داده‌های مهم برآورد خطرند؛ Hb به‌تنهایی از متغیرهای اصلی IPI کلاسیک نیست. تشخیص پاتولوژیک باید پیش از انتخاب رژیم از سایر لنفوم‌ها تفکیک شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:2:0"
+        },
+        {
+          "id": "lymphoma-p-dlbcl-2",
+          "text": "خطر درگیری CNS برای همهٔ بیماران یکسان نیست. درگیری کلیه یا آدرنال از یافته‌های هشداردهنده است و همراه سایر مؤلفه‌های خطر، ارزیابی اختصاصی می‌خواهد. درگیری مغز استخوان و سایر محل‌ها نیز باید در زمینهٔ کلی بیمار سنجیده شود. عبارت «هر DLBCL الزاماً پروفیلاکسی داخل‌نخاعی می‌خواهد» صحیح نیست؛ انتخاب پروفیلاکسی و روش آن نیازمند ارزیابی تخصصی است.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:2:1"
+        },
+        {
+          "id": "lymphoma-p-dlbcl-3",
+          "text": "در عود DLBCL، زمان عود و حساسیت بیماری به درمان اهمیت محوری دارند. در عود دیررس و بیمار واجد شرایط، درمان نجات‌بخش و در صورت پاسخ مناسب، درمان پُردوز همراه پیوند اتولوگ می‌تواند مطرح باشد. در بیماری اولیه مقاوم یا عود زودرس، مسیرهایی مانند CAR-T جایگاه مهمی دارند و ارزیابی در مرکز تخصصی نباید به تکرار خودکار شیمی‌درمانی محدود شود. انتخاب بین درمان سلولی، پیوند، داروهای هدفمند یا سایر گزینه‌ها به درمان قبلی، دسترسی، صلاحیت و رفتار بیماری وابسته است.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                5,
+                6
+              ]
+            },
+            {
+              "sourceId": "nci-aggressive-lymphoma-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:2:2",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            1,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "lymphoma-l-follicular",
+      "heading": "لنفوم فولیکولار: بی‌علامتی با تحول تهاجمی فرق دارد",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-follicular-1",
+          "text": "الگوی فولیکولار، بیان BCL2 و t(14;18) از سرنخ‌های لنفوم فولیکولارند. در بیماری کم‌بار و بی‌علامت، مشاهدهٔ فعال می‌تواند مناسب باشد؛ مرحلهٔ پیشرفته به‌تنهایی همیشه به معنی نیاز فوری به شیمی‌درمانی نیست. تصمیم به درمان به علائم، بار تومور و تهدید عملکرد اعضا وابسته است.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1,
+                5
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:3:0"
+        },
+        {
+          "id": "lymphoma-p-follicular-2",
+          "text": "در بیمار تحت مشاهده، ظهور تب و تعریق، رشد سریع غدد یا LDH بسیار بالا زنگ خطر تحول به لنفوم تهاجمی است. اقدام کلیدی، اثبات بافتی است؛ صرفاً ادامهٔ پیگیری یا تجویز تجربی استروئید کافی نیست. پس از تشخیص DLBCL، برنامهٔ درمان باید بر اساس بیماری تهاجمی بازتنظیم شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:3:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lymphoma-l-mantle",
+      "heading": "Mantle cell lymphoma: امضای مولکولی و درگیری گوارش",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-mantle-1",
+          "text": "ترکیب CD20 و CD5 مثبت، CD23 معمولاً منفی، افزایش Cyclin D1 و t(11;14) به نفع Mantle cell lymphoma است. این ترکیب به تفکیک آن از CLL کمک می‌کند؛ تفسیر نهایی بر مجموعهٔ مورفولوژی، ایمونوفنوتیپ و ژنتیک استوار است.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                2,
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:4:0"
+        },
+        {
+          "id": "lymphoma-p-mantle-2",
+          "text": "درگیری مغز استخوان، دستگاه گوارش به شکل پولیپوز لنفوماتوز و حلقه والدایر از الگوهای مهم Mantle cell lymphoma است. علائم گوارشی، خونریزی یا شواهد مشکوک می‌توانند بررسی آندوسکوپیک را ضروری کنند؛ میزان بررسی در مرحله‌بندی باید با زیرنوع، علائم و تصمیم درمانی هماهنگ شود. یک برنامه واحد کولونوسکوپی را نمی‌توان برای تمام لنفوم‌ها تجویز کرد.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "sourceId": "nci-aggressive-lymphoma-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:4:1",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "lymphoma-p-mantle-3",
+          "text": "سیر Mantle cell lymphoma ناهمگون است؛ بیماری کم‌بار و بی‌علامت در بعضی بیماران با مشاهده فعال مدیریت می‌شود، اما علائم B، رشد سریع، تکثیر بالا یا تهدید عملکرد ارگان، درمان را مطرح می‌کنند. سن فیزیولوژیک، وضعیت TP53، رفتار بیماری و اهداف بیمار در انتخاب درمان سیستمیک اهمیت دارند. در بیماران مناسب، نقش درمان‌های مبتنی بر cytarabine، داروهای هدفمند و پیوند اتولوگ باید در چارچوب راهبرد روز مرکز بررسی شود؛ داشتن سن پایین به‌تنهایی برای انتخاب یک مسیر ثابت کافی نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                2,
+                3
+              ]
+            },
+            {
+              "sourceId": "nci-aggressive-lymphoma-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:4:2",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "lymphoma-l-burkitt",
+      "heading": "Burkitt: رشد سریع، MYC و اورژانس لیز تومور",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-burkitt-1",
+          "text": "سلول‌های B با تکثیر بالا، نمای starry sky و جابه‌جایی MYC، اغلب t(8;14)، سرنخ Burkitt هستند. تودهٔ شکمی یا خارج‌گرهی نیز ممکن است تظاهر اولیه باشد. این تشخیص را نباید با لنفوم فولیکولارِ t(14;18) یا Mantle cellِ t(11;14) اشتباه گرفت.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1,
+                3,
+                4
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:5:0"
+        },
+        {
+          "id": "lymphoma-p-burkitt-2",
+          "text": "بار توموری زیاد، اسیداوریک بالا و اختلال کلیه خطر سندرم لیز تومور را برجسته می‌کنند؛ ارزیابی و پیشگیری باید پیش از درمان همراه با برنامهٔ درمانی پُرشتاب انجام شود. برداشتن کامل یک توده یا PET–CT طبیعی پس از جراحی، بیماری را به یک مسئلهٔ صرفاً جراحی تبدیل نمی‌کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:5:1"
+        },
+        {
+          "id": "lymphoma-p-burkitt-3",
+          "text": "در Burkitt، ارزیابی CNS و درمان/پیشگیری متناسب با پروتکل اهمیت ویژه دارد. اگر CSF سلول توموری داشته باشد یا بیمار علامت عصبی پیدا کند، موضوع دیگر «پروفیلاکسی» صرف نیست و درمان درگیری اثبات‌شدهٔ CNS لازم است. رادیوتراپی تنها یا Rituximab تنها پاسخ جایگزین کافی برای چنین وضعیت پُرخطر نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1,
+                4
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:5:2"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            1,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lymphoma-l-tcell",
+      "heading": "سرنخ‌های لنفوم‌های T-cell",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-tcell-1",
+          "text": "لنفادنوپاتی منتشر همراه تب، راش، آرترالژی، هیپرگاماگلوبولینمی پلی‌کلونال، Coombs مثبت و ائوزینوفیلی، لنفوم با منشأ T-follicular helper از نوع angioimmunoblastic را مطرح می‌کند. بیان مارکرهایی مانند CD10 و BCL6 در سلول‌های T، در کنار معماری بافت و سایر مارکرها تفسیر می‌شود؛ BCL6 مثبت به‌تنهایی رده B را اثبات نمی‌کند. ارزیابی بافتی کامل برای تفکیک از عفونت، واکنش دارویی و دیگر لنفوم‌ها ضروری است.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:6:0",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "lymphoma-p-tcell-2",
+          "text": "در لنفوم آناپلاستیکِ CD30 مثبت، وضعیت ALK در طبقه‌بندی و برآورد پیش‌آگهی اهمیت دارد؛ ALK مثبت در مجموع با پیش‌آگهی بهتر همراه است، ولی سن، مرحله و سایر عوامل خطر نیز اثر دارند. انتخاب درمان باید متناسب با زیرنوع و هدف مولکولی باشد. Rituximab علیه CD20 است و به‌طور خودکار برای یک لنفوم T-cell کاربرد ندارد؛ یک مارکر منفرد یا یک عدد بقای جمعیتی، پیش‌آگهی فرد را تعیین نمی‌کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:6:1",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "lymphoma-p-tcell-3",
+          "text": "Adult T-cell leukemia/lymphoma با HTLV-1 ارتباط دارد. در افتراقِ لنفوم‌های T-cell باید فنوتیپ، محل درگیری و تابلوی بالینی کنار هم قرار گیرند؛ راش در یک بیمار مبتلا به AITL را نمی‌توان بدون بررسی به Mycosis fungoides نسبت داد.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:6:2"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            1,
+            2,
+            5
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "lymphoma-l-hodgkin",
+      "heading": "هوچکین: تشخیص، پاسخ‌سنجی و پیگیری",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-hodgkin-1",
+          "text": "در زمینهٔ بالینی مناسب، CD15 و CD30 مثبت از یافته‌های لنفوم هوچکین کلاسیک‌اند. بزرگ شدن غدد، خارش و علائم B می‌توانند همراه باشند. مرحله و عوامل خطر برای برنامهٔ درمان مهم‌اند؛ درمان هوچکین را نباید با R-CHOPِ لنفوم B-cell یکسان دانست.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:7:0"
+        },
+        {
+          "id": "lymphoma-p-hodgkin-2",
+          "text": "در هوچکین کلاسیک، مرحله، بار بیماری و عوامل خطر، همراه با برنامه ارزیابی پاسخ، درمان را هدایت می‌کنند. ABVD یکی از رژیم‌های شناخته‌شده است؛ گزینه‌های جدیدتر نیز بر اساس مرحله و شرایط بیمار جایگاه دارند و نباید یک رژیم را تنها انتخاب همه بیماران دانست. در بیماری FDG-avid، PET–CT در ارزیابی پاسخ پایان درمان اهمیت دارد. پس از پاسخ کامل تأییدشده، درمان نگهدارنده یا پیوند برای هر بیمار به‌صورت خودکار لازم نیست و پیگیری برنامه‌ریزی‌شده ادامه می‌یابد.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                5,
+                6
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:7:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            5,
+            6
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "lymphoma-l-hcl",
+      "heading": "افتراق طحال بزرگ و سیتوپنی: Hairy cell leukemia",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-hcl-1",
+          "text": "Hairy cell leukemia را در بیماری با اسپلنومگالی، سیتوپنی، مونوسیتوپنی و دشواری آسپیراسیون مغز استخوان به علت فیبروز در نظر بگیرید. در فرم کلاسیک، TRAP و مارکرهای CD103، CD25 و CD22 از سرنخ‌های آزمونی‌اند و BRAF در بسیاری از موارد مطرح است؛ این الگو با Burkitt سازگار نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                6,
+                7
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:8:0"
+        },
+        {
+          "id": "lymphoma-p-hcl-2",
+          "text": "در Hairy cell leukemia کلاسیکِ علامت‌دار یا همراه سیتوپنیِ نیازمند درمان، Cladribine با یا بدون Rituximab از درمان‌های مؤثر است. بیمار بی‌علامت با شمارش‌های قابل‌قبول ممکن است ابتدا تحت مشاهده فعال قرار گیرد. عفونت فعال، نقص ایمنی و عملکرد کلیه و کبد در انتخاب و زمان درمان اهمیت دارند، زیرا purine analogueها می‌توانند سرکوب ایمنی طولانی ایجاد کنند. در وضعیت منتخب، راهبردهای هدفمندِ وابسته به BRAF نیز مطرح‌اند؛ اسپلنکتومی درمان روتین خط اول همه بیماران نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                6,
+                7
+              ]
+            },
+            {
+              "sourceId": "nci-hcl-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:8:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            6,
+            7
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "lymphoma-l-infections",
+      "heading": "عفونت، لنفوم و ایمنیِ پیش از درمان",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-infection-1",
+          "text": "EBV با برخی لنفوم‌های پس از پیوند و HTLV-1 با Adult T-cell leukemia/lymphoma ارتباط دارند. HCV، HIV و HHV-8 نیز در زمینه‌های خاص بیماری‌های لنفوپرولیفراتیو اهمیت دارند. نقش اتیولوژیک عفونت با خطر فعال‌شدن مجدد آن هنگام درمان دو مفهوم جداست.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                2,
+                4,
+                6
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:9:0"
+        },
+        {
+          "id": "lymphoma-p-infection-2",
+          "text": "پیش از درمان ضد-CD20 یا شیمی‌درمانیِ دارای خطر فعال‌شدن مجدد HBV، وضعیت عفونت را با آزمون‌های مناسب شامل HBsAg و anti-HBc و بر اساس پروتکل anti-HBs بررسی کنید. سابقه عفونتِ ظاهراً بهبودیافته خطر را صفر نمی‌کند. بیمار دارای HBV فعال یا سابقه مواجهه ممکن است به پیشگیری ضدویروسی و پایش اختصاصی نیاز داشته باشد؛ انتخاب میان پیشگیری و پایش و مدت آن به وضعیت سرولوژیک و شدت سرکوب ایمنی وابسته است. رابطه اتیولوژیک یک ویروس با لنفوم با خطر فعال‌شدن آن حین درمان دو مفهوم متفاوت‌اند.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                2,
+                4,
+                6
+              ]
+            },
+            {
+              "sourceId": "nci-indolent-lymphoma-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:9:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            2,
+            4,
+            6
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "lymphoma-l-cll-bridge",
+      "heading": "افتراق CLL و همولیز ایمنی",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-cll-1",
+          "text": "لنفوسیتوزِ سلول‌های بالغ با CD19، CD5 و CD23 مثبت به نفع CLL است. در بیماری با Hb پایین و رتیکولوسیت بالا، همولیز ایمنی را بررسی کنید؛ Hb پایین را نباید بدون تعیین علت، معادل نارسایی مغز استخوان یا نیاز قطعی به درمان ضدلوسمی دانست. در همولیز خودایمنیِ مناسب، کورتیکواستروئید می‌تواند درمان اولیه باشد؛ ارزیابی کامل در مبحث CLL آمده است.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                6
+              ]
+            }
+          ],
+          "legacyLoc": "lesson:10:0"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lymphoma-l-source-cautions",
+      "heading": "جمع‌بندی تصمیم‌گیری و امضاهای افتراقی",
+      "paragraphs": [
+        {
+          "id": "lymphoma-p-cautions-1",
+          "text": "برای تصمیم‌گیری در لنفوم، سه لایه را به‌ترتیب روشن کنید: تشخیص بافتی و زیرنوع، مرحله و بار بیماری، و صلاحیت و هدف درمان. لنفوم کم‌درجه بی‌علامت ممکن است مشاهده فعال بخواهد؛ بیماری تهاجمی یا تحول‌یافته معمولاً برنامه درمانی سریع‌تری می‌طلبد. بزرگی طحال، افزایش LDH یا مثبت‌بودن یک مارکر بدون این زمینه، برای تعیین رژیم کافی نیستند. تشخیص بافتیِ جدید هنگام تغییر رفتار بیماری می‌تواند از ادامه یک درمان نامتناسب جلوگیری کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "sourceId": "nci-indolent-lymphoma-pdq"
+            },
+            {
+              "sourceId": "nci-aggressive-lymphoma-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:11:0",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "lymphoma-p-cautions-2",
+          "text": "در مرور افتراقی، امضاهای بیماری را به مجموعه یافته‌ها پیوند دهید: MYC همراه تکثیر بسیار بالا، Burkitt را تقویت می‌کند؛ Cyclin D1 و t(11;14)، Mantle cell را؛ و CD103/CD25 همراه مونوسیتوپنی و dry tap، Hairy cell leukemia کلاسیک را. این سرنخ‌ها جای پاتولوژی کامل را نمی‌گیرند. خطر لیز تومور، عفونت و درگیری CNS نیز مستقل از تشخیص اسمی بررسی می‌شود تا اقدام حمایتی ضروری هنگام تکمیل طبقه‌بندی به تأخیر نیفتد.",
+          "sourceRefs": [
+            {
+              "sourceId": "lymphoma-upload-20261104-9ed3b982",
+              "pages": [
+                1,
+                4,
+                6,
+                7
+              ]
+            },
+            {
+              "sourceId": "nci-hcl-pdq"
+            },
+            {
+              "sourceId": "nci-aggressive-lymphoma-pdq"
+            }
+          ],
+          "legacyLoc": "lesson:11:1",
+          "reviewStatus": "draft"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lymphoma-upload-20261104-9ed3b982",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "lymphoma-l-assessment",
+          "heading": "Initial approach: from lymphadenopathy to tissue diagnosis",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-assessment-1",
+              "text": "Interpret persistent lymphadenopathy, splenomegaly, weight loss, fever or night sweats with the disease trajectory, examination and CBC. Even with known lymphoma, rapid growth at one site, new systemic symptoms or an LDH surge may indicate changed biology; the previous label does not replace repeat biopsy."
+            },
+            {
+              "id": "lymphoma-p-assessment-2",
+              "text": "Diagnosis and treatment selection depend on histology and immunophenotype, not mass location alone. Obtain enough tissue for architecture, immunohistochemistry and necessary molecular testing. When follicular transformation is suspected, sample the concerning site. Unsupervised corticosteroids before biopsy can obscure diagnosis."
+            },
+            {
+              "id": "lymphoma-p-assessment-3",
+              "text": "Anatomically, nodes on both sides of the diaphragm fit stage III; disseminated extranodal involvement, such as marrow disease, can indicate stage IV. PET–CT is important for staging and response assessment in FDG-avid lymphomas such as Hodgkin lymphoma and DLBCL. A normal examination at treatment completion does not prove a complete metabolic response."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-gastric",
+          "heading": "Gastric lymphoma: distinguish MALT from DLBCL",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-gastric-1",
+              "text": "Gastric MALT is an indolent lymphoma that may depend on H. pylori antigenic stimulation, so eradication is an important initial component. Assess oncologic response by endoscopic and histologic follow-up, not merely reduced pain or a visually normal stomach."
+            },
+            {
+              "id": "lymphoma-p-gastric-2",
+              "text": "In localized gastric MALT, t(11;18) increases the likelihood of nonresponse to eradication alone. After staging and response evaluation, local radiotherapy is one option for persistent localized disease. This translocation alone does not establish DLBCL or justify R-CHOP for every patient."
+            },
+            {
+              "id": "lymphoma-p-gastric-3",
+              "text": "Persistent molecular clonality in gastric MALT does not necessarily mean active lymphoma or a need to intensify treatment. Integrate symptoms, endoscopy with biopsy and the histologic trajectory; a normal visual appearance cannot replace biopsy. Regression after H. pylori eradication can be gradual, and planned observation may be appropriate in a stable, asymptomatic patient after specialist assessment. Clinical or histologic progression requires a different decision."
+            },
+            {
+              "id": "lymphoma-p-gastric-4",
+              "text": "Gastric DLBCL is aggressive and must be distinguished from indolent MALT. Treatment generally follows a systemic DLBCL plan appropriate to stage and risk; H. pylori positivity alone does not justify omitting lymphoma-directed therapy. Eradication and selected specialist scenarios are assessed separately. Routine gastrectomy solely because the primary site is gastric does not replace systemic therapy; uncontrolled hemorrhage, perforation or obstruction are distinct emergencies."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-dlbcl",
+          "heading": "DLBCL: risk, prognosis, CNS involvement and relapse",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-dlbcl-1",
+              "text": "DLBCL is aggressive but potentially curable. Age, LDH, performance status, stage and extranodal burden inform risk; hemoglobin alone is not a component of the classic IPI. Establish the pathology and distinguish other lymphoma subtypes before choosing treatment."
+            },
+            {
+              "id": "lymphoma-p-dlbcl-2",
+              "text": "CNS risk is not uniform across DLBCL. Renal or adrenal involvement is concerning and should be assessed with other risk factors. Marrow and other sites also require context. Not every DLBCL patient needs intrathecal prophylaxis; deciding whether and how to provide prophylaxis requires specialist risk assessment."
+            },
+            {
+              "id": "lymphoma-p-dlbcl-3",
+              "text": "At DLBCL relapse, timing and treatment sensitivity are central. In eligible patients with late relapse, salvage therapy followed by high-dose treatment and autologous transplantation can be considered if a suitable response is obtained. Primary refractory disease or early relapse gives pathways such as CAR-T an important role; specialist assessment should not default to repeated chemotherapy. Selection among cellular therapy, transplantation, targeted agents and other options depends on prior therapy, availability, fitness and biology."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-follicular",
+          "heading": "Follicular lymphoma: asymptomatic disease versus transformation",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-follicular-1",
+              "text": "A follicular growth pattern, BCL2 expression and t(14;18) support follicular lymphoma. Active surveillance may suit low-burden asymptomatic disease; advanced stage alone does not always require immediate chemotherapy. Symptoms, tumor burden and threatened organ function guide the treatment decision."
+            },
+            {
+              "id": "lymphoma-p-follicular-2",
+              "text": "During surveillance, new fever and sweats, rapid nodal growth or markedly elevated LDH raise concern for aggressive transformation. Histologic confirmation is crucial; observation alone or empirical steroids are insufficient. Once DLBCL is established, reset the plan for aggressive disease."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-mantle",
+          "heading": "Mantle cell lymphoma: molecular signature and gastrointestinal involvement",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-mantle-1",
+              "text": "CD20 and CD5 positivity, usually negative CD23, increased cyclin D1 and t(11;14) favor mantle cell lymphoma. The combination helps distinguish it from CLL, but final classification integrates morphology, immunophenotype and genetics."
+            },
+            {
+              "id": "lymphoma-p-mantle-2",
+              "text": "Marrow involvement, gastrointestinal lymphomatous polyposis and Waldeyer-ring disease are important mantle cell patterns. GI symptoms, bleeding or suspicious findings can require endoscopic assessment; the extent of staging evaluation should fit subtype, symptoms and treatment decisions. A single colonoscopy schedule cannot be applied to every lymphoma."
+            },
+            {
+              "id": "lymphoma-p-mantle-3",
+              "text": "Mantle cell biology is heterogeneous. Some asymptomatic low-burden patients can undergo active surveillance, whereas B symptoms, rapid growth, high proliferation or threatened organs favor treatment. Physiologic age, TP53 status, biology and patient goals inform systemic therapy. In suitable patients, cytarabine-based treatment, targeted agents and autologous transplantation should be evaluated within a current specialist strategy; young age alone does not mandate one fixed route."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-burkitt",
+          "heading": "Burkitt lymphoma: rapid growth, MYC and tumor lysis risk",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-burkitt-1",
+              "text": "Highly proliferative B cells, a starry-sky appearance and MYC rearrangement, often t(8;14), suggest Burkitt lymphoma. An abdominal or other extranodal mass may be the initial presentation. Distinguish it from t(14;18) follicular lymphoma and t(11;14) mantle cell lymphoma."
+            },
+            {
+              "id": "lymphoma-p-burkitt-2",
+              "text": "High tumor burden, elevated uric acid and renal impairment heighten tumor-lysis risk; assess and prevent it before treatment while organizing a rapid definitive plan. Complete excision of a mass or a normal postoperative PET–CT does not make the illness purely surgical."
+            },
+            {
+              "id": "lymphoma-p-burkitt-3",
+              "text": "CNS evaluation and protocol-specific treatment or prevention are particularly important in Burkitt lymphoma. Tumor cells in CSF or new neurologic findings move the issue beyond prophylaxis to treatment of established CNS involvement. Radiotherapy alone or rituximab alone is not an adequate substitute in this high-risk setting."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-tcell",
+          "heading": "Clues to T-cell lymphomas",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-tcell-1",
+              "text": "Generalized lymphadenopathy with fever, rash, arthralgia, polyclonal hypergammaglobulinemia, Coombs positivity and eosinophilia suggests a T-follicular-helper lymphoma of angioimmunoblastic type. Interpret CD10 and BCL6 in T cells with tissue architecture and other markers; BCL6 alone does not prove B-cell lineage. Adequate tissue assessment distinguishes infection, drug reaction and other lymphomas."
+            },
+            {
+              "id": "lymphoma-p-tcell-2",
+              "text": "In CD30-positive anaplastic large-cell lymphoma, ALK status informs classification and prognosis. ALK positivity is generally associated with better outcomes, but age, stage and other risk factors also matter. Select treatment by subtype and molecular target. Rituximab targets CD20 and is not automatically appropriate for a T-cell lymphoma; one marker or a population survival number cannot determine an individual’s prognosis."
+            },
+            {
+              "id": "lymphoma-p-tcell-3",
+              "text": "Adult T-cell leukemia/lymphoma is associated with HTLV-1. Distinguish T-cell lymphomas using phenotype, sites and clinical presentation together. A rash in AITL cannot be labelled mycosis fungoides without evaluation."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-hodgkin",
+          "heading": "Hodgkin lymphoma: diagnosis, response and follow-up",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-hodgkin-1",
+              "text": "In an appropriate setting, CD15 and CD30 positivity support classical Hodgkin lymphoma. Lymphadenopathy, pruritus and B symptoms may occur. Stage and risk guide planning; Hodgkin treatment must not be equated with B-cell lymphoma R-CHOP."
+            },
+            {
+              "id": "lymphoma-p-hodgkin-2",
+              "text": "Stage, burden, risk factors and the response-assessment plan guide classical Hodgkin therapy. ABVD is a recognized regimen, while newer options have selected stage- and patient-dependent roles; no one regimen is the only option for everyone. PET–CT is important at treatment completion in FDG-avid disease. After a confirmed complete response, maintenance treatment or transplantation is not automatically required; planned follow-up continues."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-hcl",
+          "heading": "Splenomegaly and cytopenia: hairy cell leukemia",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-hcl-1",
+              "text": "Consider hairy cell leukemia with splenomegaly, cytopenias, monocytopenia and a difficult marrow aspirate due to fibrosis. In classical disease, TRAP and CD103, CD25 and CD22 are useful clues, with BRAF alterations present in many cases. This pattern does not fit Burkitt lymphoma."
+            },
+            {
+              "id": "lymphoma-p-hcl-2",
+              "text": "Cladribine with or without rituximab is effective for classical hairy cell leukemia with symptoms or cytopenias requiring treatment. An asymptomatic patient with acceptable counts may initially undergo surveillance. Active infection, immune status and renal/hepatic function influence choice and timing because purine analogues can cause prolonged immune suppression. Selected BRAF-dependent targeted strategies are also available; splenectomy is not routine first-line therapy for all patients."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-infections",
+          "heading": "Infection, lymphoma and pretreatment safety",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-infection-1",
+              "text": "EBV is associated with some post-transplant lymphomas, and HTLV-1 with adult T-cell leukemia/lymphoma. HCV, HIV and HHV-8 are relevant in selected lymphoproliferative settings. An infection’s etiologic role and its reactivation risk during therapy are different concepts."
+            },
+            {
+              "id": "lymphoma-p-infection-2",
+              "text": "Before anti-CD20 treatment or chemotherapy carrying HBV-reactivation risk, assess HBV using appropriate tests including HBsAg, anti-HBc and, according to protocol, anti-HBs. Apparently resolved infection does not eliminate risk. Active infection or previous exposure may require antiviral prophylaxis and specific monitoring; selection and duration depend on serology and the degree of immune suppression. A virus’s etiologic relationship to lymphoma differs from its reactivation risk during therapy."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-cll-bridge",
+          "heading": "Distinguishing CLL-associated immune hemolysis",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-cll-1",
+              "text": "Mature lymphocytosis with CD19, CD5 and CD23 positivity supports CLL. With low hemoglobin and high reticulocytes, investigate immune hemolysis rather than assuming marrow failure or an obligatory indication for leukemia-directed treatment. Corticosteroids may be initial treatment for an appropriate autoimmune hemolytic process; the CLL topic provides the full evaluation."
+            }
+          ]
+        },
+        {
+          "id": "lymphoma-l-source-cautions",
+          "heading": "Decision-making summary and diagnostic signatures",
+          "paragraphs": [
+            {
+              "id": "lymphoma-p-cautions-1",
+              "text": "Clarify three layers in sequence: tissue diagnosis and subtype; stage and burden; then patient fitness and treatment goals. Indolent asymptomatic disease may allow surveillance, whereas aggressive or transformed lymphoma generally needs a faster treatment plan. Splenomegaly, raised LDH or one positive marker without this context cannot select a regimen. Rebiopsy when biology changes can prevent continued inappropriate treatment."
+            },
+            {
+              "id": "lymphoma-p-cautions-2",
+              "text": "Link diagnostic signatures to the overall pattern: MYC with very high proliferation supports Burkitt; cyclin D1 and t(11;14) support mantle cell; CD103/CD25 with monocytopenia and dry tap support classical hairy cell leukemia. These clues do not replace full pathology. Assess tumor lysis, infection and CNS risk separately so necessary supportive measures are not delayed while classification is completed."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "Private resident-level lesson draft with independent teaching prose and explicit references. Source checks on 1 December 2026 focused on revised claims and do not independently validate every legacy claim. The conceptual scope aligns with Harrison 22e (2025), but subscription chapter text was unavailable; no direct quotation, page reference or page-by-page concordance is claimed. Guidelines retain their actual dates and evidence types. Formal physician approval has not been recorded. Sections lacking retrievable citations are labelled as legacy text requiring review. Existing library assessments and flashcards are preserved and are not duplicated here.",
+      "sources": [
+        {
+          "id": "lymphoma-upload-20261104-9ed3b982",
+          "title": "User-supplied question-bank PDF: lymphoma"
+        },
+        {
+          "id": "nci-aggressive-lymphoma-pdq",
+          "title": "NCI PDQ: Aggressive B-Cell Non-Hodgkin Lymphoma Treatment"
+        },
+        {
+          "id": "nci-hcl-pdq",
+          "title": "NCI PDQ: Hairy Cell Leukemia Treatment"
+        },
+        {
+          "id": "nci-indolent-lymphoma-pdq",
+          "title": "NCI PDQ: Indolent B-Cell Non-Hodgkin Lymphoma Treatment"
+        }
+      ]
+    }
+  },
+  "assessmentRevisions": {}
+}

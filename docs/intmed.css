@@ -1330,3 +1330,6 @@ header.top .tab-btn:focus-visible{outline:2px solid #d5fff8;outline-offset:2px}
 
 /* Owner-scoped reference lessons use the available topic width. */
 .learn-row-private-reference > button { width: 100%; min-height: 44px; font: inherit; }
+
+/* Private Workshop editions share the existing compact topic controls. */
+.workshop-version-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.workshop-version-tools .secondary-action{flex:1 1 9rem;min-height:44px;font:inherit}.workshop-edition{flex:1 1 100%;color:var(--muted);font:inherit;font-size:.8rem}

@@ -37,6 +37,9 @@ jobs:
       - run: python3 scripts/content_pipeline.py validate
       - run: python3 scripts/content_pipeline.py check
       - run: python3 scripts/content_quality_audit_test.py
+      - run: python3 scripts/lesson_style_audit_test.py
+      - name: Check independent prose in resident review drafts
+        run: python3 scripts/lesson_style_audit.py --directory review-drafts/2026-12-01 --strict
       - run: python3 scripts/content_quality_gate_test.py
       - name: Prevent new publication-quality regressions without deleting legacy content
         run: python3 scripts/content_quality_gate.py

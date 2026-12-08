@@ -7,15 +7,18 @@
  function now(){return new Date().toISOString();}
  function attempts(b,topic,type){return Object.keys(state(b)).filter(function(k){return k.indexOf('exam-attempt:')===0;}).map(function(k){var a=state(b)[k];if(!a)return null;return Array.isArray(a.questions)?a:Object.assign({},a,{questions:(state(b)['exam-definition:'+a.definitionId]||{}).questions||[]});}).filter(function(a){return a&&a.id&&Array.isArray(a.questions)&&(!topic||a.topicId===topic)&&(!type||a.type===type);}).sort(function(a,b){return ((a.round||0)-(b.round||0))||(a.startedAt||'').localeCompare(b.startedAt||'')||a.id.localeCompare(b.id);});}
  function current(topic,type,b){var list=attempts(b,topic,type),latest=list[list.length-1];return latest&&!state(b)['exam-close:'+latest.id]?latest:null;}
+ // Keep an exact canonical question identity alongside translated display fields.
+ // Old definitions remain unchanged; only newly created definitions carry this field.
+ function freezeQuestion(q){var frozen={id:q.id,label:q.label,correctIndex:q.correctIndex,options:q.options};if(typeof q.contentSignature==='string'&&q.contentSignature)frozen.contentSignature=q.contentSignature;return frozen;}
  function catalogue(type,payload){
-  if(type==='mcq')return (payload.mcq||[]).map(function(q,i){return {id:String(q.id||i),label:q.stem,correctIndex:q.correctIndex,options:q.options};});
+  if(type==='mcq')return (payload.mcq||[]).map(function(q,i){return freezeQuestion({id:String(q.id||i),label:q.stem,correctIndex:q.correctIndex,options:q.options,contentSignature:q.contentSignature});});
   var list=[];(payload.kfPmp||[]).forEach(function(k,i){(k.steps||[]).forEach(function(step,j){list.push({id:String(k.id||i)+':'+String(step.id||('step'+j)),label:k.title+' — '+step.prompt});});});return list;
  }
  function start(topic,type,questions){
   if(!api.ready()||!questions.length)return null;
   var active=current(topic,type);if(active)return active;
   var list=attempts(null,topic,type),latest=list[list.length-1],time=new Date(Math.max(Date.now(),latest?Date.parse(latest.startedAt)+1:0)).toISOString();
-  var frozen=questions.map(function(q){return {id:q.id,label:q.label,correctIndex:q.correctIndex,options:q.options};}),encoded=JSON.stringify(frozen),definition=Object.keys(state()).filter(function(key){return key.startsWith('exam-definition:');}).map(function(key){return state()[key];}).find(function(d){return d.topicId===topic&&d.type===type&&JSON.stringify(d.questions)===encoded;});
+  var frozen=questions.map(freezeQuestion),encoded=JSON.stringify(frozen),definition=Object.keys(state()).filter(function(key){return key.startsWith('exam-definition:');}).map(function(key){return state()[key];}).find(function(d){return d.topicId===topic&&d.type===type&&JSON.stringify(d.questions)===encoded;});
   if(!definition){definition={id:global.crypto.randomUUID(),topicId:topic,type:type,questions:frozen};api.save('exam-definition:'+definition.id,definition);}
   var value={id:global.crypto.randomUUID(),topicId:topic,type:type,round:latest?(latest.round||0)+1:1,startedAt:time,definitionId:definition.id};
   api.save('exam-attempt:'+value.id,value);return Object.assign({},value,{questions:definition.questions});

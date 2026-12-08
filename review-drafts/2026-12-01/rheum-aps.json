@@ -1,0 +1,882 @@
+{
+  "format": "intmed-resident-review-patch-v1",
+  "topicId": "rheum-aps",
+  "category": "rheum",
+  "targetPath": "content/rheum/rheum-aps/data.json",
+  "baseCommit": "bb2ff06620c7576a40cd0789fa01562847fa17d8",
+  "baseSemanticSHA256": "d3a49b3196947ac1a140a2440d4acae21b5a2c741659b97313f4677b4fa094eb",
+  "reviewStatus": "draft",
+  "humanPhysicianApproval": false,
+  "sourceNote": "پیش‌نویس آموزشی تألیفی بر پایه بانک سؤال فارسی خصوصی ۱۴صفحه‌ای؛ انتساب به Harrison 2025 از خود فایل است، نه راستی‌آزمایی فصل اصلی یا راهنمای روز. متن و تصویر اصلی بازنشر نشده‌اند.",
+  "sources": [
+    {
+      "id": "aps-qbank-17388a84",
+      "title": "بانک سؤال خصوصی سندرم آنتی‌فسفولیپید",
+      "type": "private-question-bank",
+      "edition": "سؤالات ۱۳۹۵–۱۴۰۴ و ضمیمه با انتساب داخلی به Harrison 2025",
+      "note": "۱۴ صفحه دارای متن بومی؛ SHA-256: 17388a84ef39f3626ee8a8797fd68800270050e3052aa6b0b067c4f4d7d06a1d. استفاده برای استناد و بازنویسی؛ مجوز بازنشر متن و تصویر اصلی احراز نشده است."
+    },
+    {
+      "id": "aps-criteria-2023-verified",
+      "title": "2023 ACR/EULAR antiphospholipid syndrome classification criteria",
+      "url": "https://ard.eular.org/article/S0003-4967(24)10290-7/fulltext",
+      "type": "final-classification-criteria",
+      "checkedAt": "2026-12-01",
+      "note": "معیار ورود سه‌ساله، امتیازها و مرزهای تیتر مبتنی بر ELISA خوانده شد؛ برای طبقه‌بندی پژوهشی، نه جایگزین قضاوت تشخیصی."
+    },
+    {
+      "id": "aps-eular-2019-verified",
+      "title": "EULAR recommendations for management of antiphospholipid syndrome in adults (2019)",
+      "url": "https://ard.bmj.com/content/78/10/1296",
+      "type": "final-guideline",
+      "checkedAt": "2026-12-01",
+      "note": "متن توصیه‌های پیشگیری، VKA/INR، بارداری و پس از زایمان، CAPS و محدودیت شواهد خوانده شد."
+    }
+  ],
+  "lesson": [
+    {
+      "id": "aps-l-suspicion",
+      "heading": "چه زمانی APS را بررسی کنیم؟",
+      "paragraphs": [
+        {
+          "id": "aps-p-suspicion-1",
+          "text": "APS پیوندی میان ترومبوز، عوارض بارداری و آنتی‌بادی‌های آنتی‌فسفولیپید است. ترومبوز وریدی یا شریانی، به‌ویژه حادثه عروق مغزی در فرد جوان، و سابقه عوارض مشخص مامایی باید احتمال آن را مطرح کنند. وجود الگوی شبکه‌ای ارغوانی پوست یا ترومبوسیتوپنی این شک را تقویت می‌کند؛ هرکدام به‌تنهایی اثبات بیماری نیستند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                6,
+                9,
+                10
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:0:0"
+        },
+        {
+          "id": "aps-p-suspicion-2",
+          "text": "پانل کلاسیک aPL شامل lupus anticoagulant، anticardiolipin از نوع IgG/IgM و anti-β2GPI از نوع IgG/IgM است. ANA برای بررسی SLE همراه کاربرد دارد، اما جای پانل aPL را نمی‌گیرد؛ ANCA و آنتی‌بادی ضدپلاکت نیز جزو این پانل نیستند. آزمایش را در بستر فنوتیپ ترومبوتیک، مامایی یا دیگر تظاهرات سازگار درخواست کنید؛ افیوژن پریکارد منفرد دلیل اختصاصی برای تشخیص APS نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                6,
+                9,
+                10
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:0:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "aps-qbank-17388a84",
+          "pages": [
+            3,
+            6,
+            9,
+            10
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "aps-l-phenotypes",
+      "heading": "از ترومبوز بزرگ‌رگی تا تظاهرات میکروواسکولار",
+      "paragraphs": [
+        {
+          "id": "aps-p-phenotypes-1",
+          "text": "APS شریانی می‌تواند با TIA، سکته مغزی، ایسکمی حاد اندام، گانگرن انگشت، انسداد شریان شبکیه یا انفارکتوس احشایی تظاهر کند. وجود aPL احتمال مکانیسم ترومبوتیک مرتبط را تقویت می‌کند، اما علت را به‌تنهایی تعیین نمی‌کند. آترواسکلروز، آمبولی قلبی، واسکولیت و سایر اختلال‌های انعقادی باید بر حسب عضو و زمینه بررسی شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                2,
+                9,
+                12
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:1:0"
+        },
+        {
+          "id": "aps-p-phenotypes-2",
+          "text": "livedo racemosa الگویی شکسته، نامنظم و نامتقارن دارد؛ livedoid vasculopathy با پاپول‌های دردناک یا زخم‌های اندام تحتانی همراه است. شبکه پوستی به‌تنهایی با زخم دردناک یکسان نیست. بیماری دریچه‌ای قلب و ترومبوسیتوپنی نیز در دامنه‌های بالینی طبقه‌بندی دیده می‌شوند؛ این یافته‌ها باید با تشخیص‌های جایگزین سنجیده شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                2,
+                9,
+                12
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:1:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "aps-qbank-17388a84",
+          "pages": [
+            2,
+            9,
+            12
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "aps-l-laboratory",
+      "heading": "آزمایش، پایداری و پارادوکس LA",
+      "paragraphs": [
+        {
+          "id": "aps-p-laboratory-1",
+          "text": "aCL و anti-β2GPI از نوع IgG/IgM با ELISA استاندارد اندازه‌گیری می‌شوند. در سنجش aCL، کاردیولیپین همراه β2GPI و در سنجش anti-β2GPI، خود β2GPI هدف است. سنجش LA یک آزمایش عملکردی انعقاد است و با سنجش ایمنی این دو آنتی‌بادی یکسان نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                8,
+                9,
+                11,
+                12
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:2:0"
+        },
+        {
+          "id": "aps-p-laboratory-2",
+          "text": "LA با آزمون‌های انعقادی حساس به فسفولیپید، معمولاً dRVVT و یک آزمون حساس مبتنی بر aPTT، بررسی می‌شود؛ غربالگری، ارزیابی اختلاط و اثبات وابستگی به فسفولیپید اجزای تفسیرند. طولانی‌شدن dRVVT به‌تنهایی تشخیص را کامل نمی‌کند. Heparin، VKA و DOAC می‌توانند نتیجه را مخدوش کنند؛ زمان نمونه‌گیری و روش باید با آزمایشگاه هماهنگ شود و قطع ضدانعقاد برای انجام آزمایش نباید خودسرانه یا بدون موازنه خطر ترومبوز باشد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                8,
+                9,
+                11,
+                12
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:2:1"
+        },
+        {
+          "id": "aps-p-laboratory-3",
+          "text": "برای احراز پایداری aPL، آزمایش مثبت باید با فاصله حداقل ۱۲ هفته تکرار شود. مثبت شدن یک نوبت ممکن است گذرا باشد و به‌تنهایی APS را ثابت نمی‌کند. تکرار آزمایش برای مستندسازی پایداری با تصمیم درمان ترومبوز حاد دو مسئله جداست؛ بیمار دچار DVT نباید صرفاً برای انتظار نتیجه سه ماه بعد بی‌درمان بماند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                8,
+                9,
+                11,
+                12
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:2:2"
+        },
+        {
+          "id": "aps-p-laboratory-4",
+          "text": "نام lupus anticoagulant به اثر آزمایشگاهی وابسته به فسفولیپید اشاره دارد: PTT می‌تواند طولانی شود در حالی که فنوتیپ بالینی بیمار ترومبوتیک است. از طولانی شدن PTT به‌تنهایی نباید خطر خونریزی را استنتاج یا ضرورت درمان ترومبوز را نفی کرد. این گزاره به معنی ناممکن بودن خونریزی در بیمار، به‌ویژه هنگام درمان ضدانعقاد، نیست.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                8,
+                9,
+                11,
+                12
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:2:3"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "aps-qbank-17388a84",
+          "pages": [
+            3,
+            8,
+            9,
+            11,
+            12
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "aps-l-classification",
+      "heading": "طبقه‌بندی پژوهشی را جای تشخیص بالینی نگذاریم",
+      "paragraphs": [
+        {
+          "id": "aps-p-classification-1",
+          "text": "معیارهای ACR/EULAR 2023 ابتدا وجود یک آزمون aPL مثبت در فاصله حداکثر سه سال از تظاهر بالینی مرتبط را به‌عنوان معیار ورود می‌خواهند؛ سپس دست‌کم سه امتیاز بالینی و سه امتیاز آزمایشگاهی برای طبقه‌بندی لازم است. حوزه‌های بالینی شامل ترومبوآمبولی وریدی، ترومبوز شریانی، درگیری میکروواسکولار، مامایی، دریچه‌ای و هماتولوژیک‌اند. یافته‌ای با توضیح جایگزین به همان اندازه یا بیشتر محتمل، نباید به APS امتیاز داده شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                4,
+                5,
+                13
+              ]
+            },
+            {
+              "sourceId": "aps-criteria-2023-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:3:0"
+        },
+        {
+          "id": "aps-p-classification-2",
+          "text": "معیارهای طبقه‌بندی برای ایجاد گروه‌های پژوهشی با اختصاصیت بالا طراحی شده‌اند؛ نرسیدن به آستانه امتیاز به‌تنهایی بیماری را در فرد رد نمی‌کند و رسیدن به آن نیز بررسی علل جایگزین را حذف نمی‌کند. در هر حوزه قواعد وزن‌دهی و بالاترین امتیاز قابل احتساب باید رعایت شوند؛ جمع ساده همه یافته‌ها صحیح نیست. درمان ترومبوز حاد بر اساس تشخیص بالینی و خطر بیمار آغاز می‌شود و نباید منتظر تکمیل امتیاز یا تکرار سه‌ماهه آنتی‌بادی بماند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                4,
+                5,
+                13
+              ]
+            },
+            {
+              "sourceId": "aps-criteria-2023-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:3:1"
+        },
+        {
+          "id": "aps-p-classification-3",
+          "text": "در معیارهای ۲۰۲۳، LA و الگوی ایزوتایپ و تیتر aCL/anti-β2GPI در وزن آزمایشگاهی نقش دارند. برای سنجش‌های ELISA مورد استفاده در این چارچوب، تیتر متوسط ۴۰ تا ۷۹ و بالا حداقل ۸۰ واحد تعریف شده است؛ این مرزها را نباید بدون توجه به روش و کالیبراسیون به هر دستگاه یا واحد آزمایشگاهی منتقل کرد. در بیمار دارای DVT و یک پانل مثبت، درمان ترومبوز ممکن است ضروری باشد، اما پایداری aPL فقط با تکرار مناسب، معمولاً با فاصله حداقل ۱۲ هفته، مستند می‌شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                4,
+                5,
+                13
+              ]
+            },
+            {
+              "sourceId": "aps-criteria-2023-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:3:2"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "aps-qbank-17388a84",
+          "pages": [
+            3,
+            4,
+            5,
+            13
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "aps-l-risk",
+      "heading": "فرد حامل آنتی‌بادی با APS ترومبوتیک تفاوت دارد",
+      "paragraphs": [
+        {
+          "id": "aps-p-risk-1",
+          "text": "حامل aPL بدون ترومبوز یا عارضه مامایی، الزاماً APS بالینی ندارد. خطر با LA پایدار، مثبت بودن چندگانه یا تیتر بالا و پایدار، وجود SLE و عوامل خطر قلبی‌عروقی افزایش می‌یابد. EULAR 2019 برای حاملان دارای پروفایل پرخطر و برخی بیماران SLE بدون حادثه قبلی، aspirin کم‌دوز را توصیه می‌کند؛ پیش از تجویز، خطر خونریزی و عوامل فردی نیز سنجیده می‌شوند. یک aCL مثبت منفرد، به‌ویژه در عفونت، پروفایل پرخطر پایدار را ثابت نمی‌کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                1,
+                3,
+                7,
+                8,
+                10,
+                11
+              ]
+            },
+            {
+              "sourceId": "aps-eular-2019-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:4:0"
+        },
+        {
+          "id": "aps-p-risk-2",
+          "text": "پیشگیری اولیه را از درمان APS ترومبوتیک جدا کنید: برای هر حامل آنتی‌بادی، warfarin یا LMWH با دوز درمانی تجویز نمی‌شود. ترک سیگار، کنترل فشارخون و سایر خطرهای عروقی و پیشگیری مناسب در موقعیت‌های پرخطر مانند جراحی، بستری یا بی‌حرکتی اهمیت دارند. در برنامه بارداری، سابقه مامایی و ترومبوتیک، پروفایل aPL و وجود SLE تعیین می‌کنند آیا aspirin به‌تنهایی یا همراه heparin لازم است.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                1,
+                3,
+                7,
+                8,
+                10,
+                11
+              ]
+            },
+            {
+              "sourceId": "aps-eular-2019-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:4:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "aps-qbank-17388a84",
+          "pages": [
+            1,
+            3,
+            7,
+            8,
+            10,
+            11
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "aps-l-thrombosis",
+      "heading": "ترومبوز حاد و پیشگیری ثانویه",
+      "paragraphs": [
+        {
+          "id": "aps-p-thrombosis-1",
+          "text": "در APS با نخستین ترومبوز وریدی، VKA مانند warfarin با هدف INR برابر ۲ تا ۳ درمان مرجع پیشگیری ثانویه است. ترومبوز حاد ابتدا به ضدانعقاد مؤثر نیاز دارد و انتقال به VKA با همپوشانی heparin بر اساس پروتکل انجام می‌شود. در ترومبوز بدون عامل محرک، درمان طولانی‌مدت معمولاً توصیه می‌شود؛ در حادثه برانگیخته، مدت درمان با پروفایل aPL، خطر عود و خونریزی فردی می‌شود.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                9,
+                11
+              ]
+            },
+            {
+              "sourceId": "aps-eular-2019-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:5:0"
+        },
+        {
+          "id": "aps-p-thrombosis-2",
+          "text": "در نخستین ترومبوز شریانی APS، EULAR 2019 درمان VKA با INR هدف ۲ تا ۳ یا ۳ تا ۴ را با توجه به خطر عود و خونریزی مطرح می‌کند؛ VKA با INR برابر ۲ تا ۳ همراه aspirin کم‌دوز نیز در بیمار منتخب قابل بررسی است. شدت بیشتر برای همه بیماران الزام نیست. در عود، پیش از افزایش INR، افزودن aspirin یا تغییر به LMWH، پایبندی، زمان در محدوده درمانی، تداخل دارویی و علل دیگر حادثه باید ارزیابی شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                9,
+                11
+              ]
+            },
+            {
+              "sourceId": "aps-eular-2019-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:5:1"
+        },
+        {
+          "id": "aps-p-thrombosis-3",
+          "text": "DOACها جایگزین روتین VKA در APS پرخطر نیستند. در triple positivity یا سابقه ترومبوز شریانی، به‌ویژه درباره rivaroxaban، نگرانی افزایش حوادث وجود دارد و VKA ترجیح دارد. عود شریانی زیر warfarin دلیل تبدیل خودکار به یک DOAC نیست؛ ابتدا صحت تشخیص حادثه، کنترل INR و عوامل قابل اصلاح بررسی می‌شوند. انتخاب استثنایی داروی دیگر در شرایط ویژه به تصمیم آگاهانه تخصصی نیاز دارد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                1,
+                2,
+                3,
+                4,
+                9,
+                11
+              ]
+            },
+            {
+              "sourceId": "aps-eular-2019-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:5:2"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "aps-qbank-17388a84",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            9,
+            11
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "aps-l-pregnancy",
+      "heading": "بارداری: حامل پرخطر، APS مامایی و APS ترومبوتیک",
+      "paragraphs": [
+        {
+          "id": "aps-p-pregnancy-1",
+          "text": "در APS مامایی بدون ترومبوز قبلی، ترکیب aspirin کم‌دوز و heparin با دوز پیشگیرانه، غالباً LMWH، راهبرد معمول بارداری است. در زن دارای APS ترومبوتیک، aspirin همراه heparin با دوز درمانی مطرح می‌شود. حامل آنتی‌بادی بدون این سابقه‌ها الزاماً به heparin درمانی نیاز ندارد؛ خطر مادر، جفت و جنین و خطر خونریزی باید جداگانه ارزیابی شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                2,
+                5,
+                6,
+                7,
+                8,
+                11
+              ]
+            },
+            {
+              "sourceId": "aps-eular-2019-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:6:0"
+        },
+        {
+          "id": "aps-p-pregnancy-2",
+          "text": "طیف مامایی APS شامل از دست‌رفتن مکرر بارداری زودرس، مرگ جنین و زایمان زودرس مرتبط با پره‌اکلامپسی شدید یا نارسایی جفت است. سن بارداری، تعداد و توالی حوادث و رد علل دیگر در تفسیر اهمیت دارند؛ هر سقط منفرد به APS منتسب نمی‌شود. فراوانی یک نوع عارضه با وزن آن در معیارهای پژوهشی یکسان نیست و نباید جای ارزیابی اختصاصی مامایی را بگیرد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                2,
+                5,
+                6,
+                7,
+                8,
+                11
+              ]
+            },
+            {
+              "sourceId": "aps-eular-2019-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:6:1"
+        },
+        {
+          "id": "aps-p-pregnancy-3",
+          "text": "در عارضه مامایی مکرر باوجود aspirin و heparin پیشگیرانه، ابتدا پایبندی، زمان شروع و علل مامایی دیگر را بازبینی کنید. افزایش heparin به دوز درمانی، افزودن HCQ یا prednisolone کم‌دوز در سه‌ماهه اول از گزینه‌های تخصصی EULAR 2019 هستند، اما شواهد آنها محدود است. IVIG ممکن است فقط در موارد بسیار منتخب مطرح شود؛ هیچ‌کدام درمان همگانی تمام زنان aPL مثبت نیستند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                2,
+                5,
+                6,
+                7,
+                8,
+                11
+              ]
+            },
+            {
+              "sourceId": "aps-eular-2019-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:6:2"
+        },
+        {
+          "id": "aps-p-pregnancy-4",
+          "text": "پس از زایمان، خطر ترومبوز افزایش می‌یابد و برنامه ضدانعقاد باید پیش از ترخیص روشن باشد. در APS مامایی که طی بارداری heparin پیشگیرانه دریافت کرده، ادامه دوز پیشگیرانه تا شش هفته پس از زایمان قابل بررسی است؛ در APS ترومبوتیک، ازسرگیری ضدانعقاد درمانی بر اساس هموستاز و برنامه بلندمدت لازم می‌شود. Aspirin به‌تنهایی جایگزین همگانی این تصمیم‌ها نیست و خطر خونریزی، روش زایمان و شیردهی نیز باید لحاظ شوند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                2,
+                5,
+                6,
+                7,
+                8,
+                11
+              ]
+            },
+            {
+              "sourceId": "aps-eular-2019-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:6:3"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "aps-qbank-17388a84",
+          "pages": [
+            2,
+            5,
+            6,
+            7,
+            8,
+            11
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "aps-l-caps",
+      "heading": "CAPS: یک فوریت چندعضوی",
+      "paragraphs": [
+        {
+          "id": "aps-p-caps-1",
+          "text": "CAPS را در بیمار دارای ترومبوز عمدتاً عروق کوچک و نارسایی سریع چند عضو مطرح کنید. چارچوب کلاسیک قطعی شامل درگیری دست‌کم سه عضو یا سیستم، بروز هم‌زمان یا در کمتر از یک هفته، تأیید بافتی انسداد عروق کوچک در دست‌کم یک عضو و وجود aPL است. همه بیماران بدحال مستندات کامل ندارند؛ شک بالینی و ارزیابی موارد محتمل باید هم‌زمان با درمان فوری پیش بروند و نباید برای اثبات بافتی ناممکن، اقدام ضروری عقب بیفتد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                1,
+                2,
+                10,
+                13,
+                14
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:7:0"
+        },
+        {
+          "id": "aps-p-caps-2",
+          "text": "همولیز میکروآنژیوپاتیک و ترومبوسیتوپنی می‌توانند در CAPS دیده شوند و آن را رد نمی‌کنند. افتراق فوری شامل TTP، HUS، DIC، HIT و ترومبوز ناشی از عفونت یا بدخیمی است. زمان‌بندی آسیب اعضا، مواجهه دارویی، انعقاد، اسمیر و آزمون‌های اختصاصی متناسب با احتمال پیش‌آزمون باید بررسی شوند. شباهت فنوتیپ به CAPS، وجود همه معیارهای طبقه‌بندی یا کناررفتن علل قابل درمان دیگر را ثابت نمی‌کند.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                1,
+                2,
+                10,
+                13,
+                14
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:7:1"
+        },
+        {
+          "id": "aps-p-caps-3",
+          "text": "در CAPS، درمان ترکیبی با heparin، گلوکوکورتیکوئید و تعویض پلاسما یا IVIG، همراه شناسایی و درمان عامل محرک مانند عفونت، راهبرد اصلی است. این یک فوریت چندتخصصی است و warfarin به‌تنهایی درمان کافی مرحله حاد نیست. در بیماری مقاوم، rituximab یا مهار کمپلمان با eculizumab ممکن است در مرکز باتجربه بررسی شوند؛ شواهد محدود این انتخاب‌ها را نباید به درمان روتین APS تعمیم داد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                1,
+                2,
+                10,
+                13,
+                14
+              ]
+            },
+            {
+              "sourceId": "aps-eular-2019-verified"
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:7:2"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "aps-qbank-17388a84",
+          "pages": [
+            1,
+            2,
+            10,
+            13,
+            14
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "aps-l-limits",
+      "heading": "وقتی پانل کلاسیک منفی یا شواهد ناقص است",
+      "paragraphs": [
+        {
+          "id": "aps-p-limits-1",
+          "text": "در فنوتیپ بسیار مشکوک با پانل کلاسیک منفی، ابتدا روش و زمان آزمایش، مصرف ضدانعقاد، پایداری نتایج و تشخیص‌های جایگزین را بازبینی کنید. آنتی‌بادی‌های غیرمعیاری مانند anti-phosphatidylserine/prothrombin ممکن است در بررسی تخصصی اطلاعات کمکی بدهند، اما جایگزین پانل کلاسیک یا اثبات‌کننده خودکار «APS سرونگاتیو» نیستند. درمان طولانی‌مدت پرخطر را نباید فقط به یک آزمون غیرمعیاری متکی کرد.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                4,
+                7,
+                8,
+                9,
+                10,
+                12,
+                13
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:8:0"
+        },
+        {
+          "id": "aps-p-limits-2",
+          "text": "مسیر عملی از تظاهر بالینی آغاز می‌شود: ابتدا ترومبوز یا اختلال مامایی را با معیار مستقل تأیید و فوریت آن را درمان کنید؛ سپس پانل aPL، پایداری آن و علل جایگزین را ارزیابی کنید. مرحله بعد، تعیین فنوتیپ و خطر برای انتخاب پیشگیری اولیه، ضدانعقاد ثانویه یا برنامه بارداری است. این ترتیب مانع دو خطای مهم می‌شود: تأخیر درمان حادثه حاد برای تکمیل آزمایش و تجویز ضدانعقاد درمانی به هر فرد با آنتی‌بادی مثبت.",
+          "sourceRefs": [
+            {
+              "sourceId": "aps-qbank-17388a84",
+              "pages": [
+                3,
+                4,
+                7,
+                8,
+                9,
+                10,
+                12,
+                13
+              ]
+            }
+          ],
+          "reviewStatus": "draft",
+          "legacyLoc": "lesson:8:1"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "aps-qbank-17388a84",
+          "pages": [
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13
+          ]
+        }
+      ],
+      "reviewStatus": "draft"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "lesson": [
+        {
+          "id": "aps-l-suspicion",
+          "heading": "When should APS be investigated?",
+          "paragraphs": [
+            {
+              "id": "aps-p-suspicion-1",
+              "text": "APS links thrombosis, pregnancy morbidity and antiphospholipid antibodies. Venous or arterial thrombosis, especially cerebrovascular events in a young person, and characteristic obstetric complications should raise suspicion. A violaceous reticular skin pattern or thrombocytopenia supports the possibility, but neither establishes disease alone."
+            },
+            {
+              "id": "aps-p-suspicion-2",
+              "text": "The classic aPL panel includes lupus anticoagulant, IgG/IgM anticardiolipin and IgG/IgM anti-β2GPI. ANA can assess associated SLE but does not replace the aPL panel; ANCA and antiplatelet antibodies are not panel components. Request testing in a compatible thrombotic, obstetric or other phenotype; isolated pericardial effusion is not a specific basis for an APS diagnosis."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-phenotypes",
+          "heading": "From large-vessel thrombosis to microvascular disease",
+          "paragraphs": [
+            {
+              "id": "aps-p-phenotypes-1",
+              "text": "Arterial APS may cause TIA, stroke, acute limb ischemia, digital gangrene, retinal arterial occlusion or visceral infarction. aPL supports a related thrombotic mechanism but does not independently establish causation. Assess atherosclerosis, cardiac embolism, vasculitis and other coagulation disorders according to the organ and context."
+            },
+            {
+              "id": "aps-p-phenotypes-2",
+              "text": "Livedo racemosa has a broken, irregular and asymmetric pattern, while livedoid vasculopathy can cause painful papules or lower-limb ulcers. A reticular skin pattern is not the same as a painful ulcer. Valvular disease and thrombocytopenia are also classification domains; assess alternative explanations for these findings."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-laboratory",
+          "heading": "Testing, persistence and the LA paradox",
+          "paragraphs": [
+            {
+              "id": "aps-p-laboratory-1",
+              "text": "IgG/IgM aCL and anti-β2GPI are measured with standardized ELISA-based assays. The aCL assay targets cardiolipin with β2GPI, whereas anti-β2GPI targets β2GPI itself. LA testing measures a functional coagulation effect and is not the same as the immunologic measurement of these two antibodies."
+            },
+            {
+              "id": "aps-p-laboratory-2",
+              "text": "Assess LA with phospholipid-sensitive coagulation assays, generally dRVVT and a sensitive aPTT-based assay; screening, mixing assessment and demonstration of phospholipid dependence contribute to interpretation. Prolonged dRVVT alone does not establish LA. Heparin, VKA and DOACs can interfere; coordinate sampling and methods with the laboratory. Do not stop anticoagulation independently or without weighing thrombosis risk merely to perform testing."
+            },
+            {
+              "id": "aps-p-laboratory-3",
+              "text": "Document aPL persistence by repeating positive testing at least 12 weeks apart. A single positive result can be transient and does not establish APS. Confirming persistence is separate from treating acute thrombosis; a patient with DVT should not remain untreated while awaiting a result 3 months later."
+            },
+            {
+              "id": "aps-p-laboratory-4",
+              "text": "The term lupus anticoagulant refers to a phospholipid-dependent in-vitro effect: PTT may be prolonged despite a thrombotic clinical phenotype. Prolongation alone does not establish bleeding risk or negate the need to treat thrombosis. This does not mean bleeding is impossible, particularly during anticoagulant treatment."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-classification",
+          "heading": "Do not replace clinical diagnosis with research classification",
+          "paragraphs": [
+            {
+              "id": "aps-p-classification-1",
+              "text": "The 2023 ACR/EULAR criteria require an aPL-positive test within 3 years of an associated clinical manifestation for entry, followed by at least 3 clinical points and 3 laboratory points for classification. Clinical domains cover venous thromboembolism, arterial thrombosis, microvascular, obstetric, valvular and hematologic disease. Do not attribute a finding to APS when another explanation is equally or more likely."
+            },
+            {
+              "id": "aps-p-classification-2",
+              "text": "Classification criteria create highly specific research cohorts. Falling below the score threshold does not alone exclude disease in an individual, and meeting it does not eliminate alternative diagnoses. Follow domain weighting and highest-score rules rather than simply adding every finding. Acute thrombosis treatment follows the clinical diagnosis and risk; it must not wait for score completion or repeat antibody testing after 3 months."
+            },
+            {
+              "id": "aps-p-classification-3",
+              "text": "In the 2023 framework, LA and aCL/anti-β2GPI isotype and titer patterns affect laboratory weighting. For the ELISA assays in this framework, moderate titers are 40–79 units and high titers are at least 80; do not transfer these boundaries to every platform or unit without checking method and calibration. DVT with one positive panel may require thrombosis treatment, but aPL persistence requires appropriately timed repetition, generally at least 12 weeks apart."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-risk",
+          "heading": "Antibody carriers differ from thrombotic APS",
+          "paragraphs": [
+            {
+              "id": "aps-p-risk-1",
+              "text": "An aPL carrier without thrombosis or pregnancy morbidity does not necessarily have clinical APS. Risk rises with persistent LA, multiple positivity or persistently high titers, associated SLE and cardiovascular risks. EULAR 2019 recommends low-dose aspirin for high-risk carriers and selected SLE patients without previous events; assess bleeding risk and individual circumstances first. One isolated positive aCL, especially during infection, does not establish a persistent high-risk profile."
+            },
+            {
+              "id": "aps-p-risk-2",
+              "text": "Separate primary prevention from thrombotic APS treatment: not every antibody carrier should receive warfarin or therapeutic LMWH. Smoking cessation, blood-pressure and other vascular-risk control, and suitable prophylaxis during surgery, admission or immobility are important. Pregnancy plans depend on obstetric and thrombotic history, aPL profile and SLE, determining whether aspirin alone or aspirin with heparin is appropriate."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-thrombosis",
+          "heading": "Acute thrombosis and secondary prevention",
+          "paragraphs": [
+            {
+              "id": "aps-p-thrombosis-1",
+              "text": "For a first venous thrombosis in APS, VKA such as warfarin with target INR 2–3 is the reference secondary-prevention treatment. Acute thrombosis first requires effective anticoagulation; transition to VKA uses heparin overlap according to protocol. Unprovoked thrombosis generally warrants long-term treatment. For a provoked event, individualize duration by aPL profile, recurrence risk and bleeding risk."
+            },
+            {
+              "id": "aps-p-thrombosis-2",
+              "text": "For a first arterial APS thrombosis, EULAR 2019 considers VKA with target INR 2–3 or 3–4 according to recurrence and bleeding risk. VKA with INR 2–3 plus low-dose aspirin is another selected option; higher intensity is not mandatory for everyone. Before increasing INR, adding aspirin or switching to LMWH after recurrence, assess adherence, time in therapeutic range, drug interactions and other causes."
+            },
+            {
+              "id": "aps-p-thrombosis-3",
+              "text": "DOACs are not routine VKA substitutes in high-risk APS. With triple positivity or previous arterial thrombosis, recurrent-event concerns, particularly with rivaroxaban, favor VKA. An arterial recurrence on warfarin does not automatically justify switching to a DOAC; establish the event, INR control and correctable factors first. Exceptional alternatives in special circumstances require an informed specialist decision."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-pregnancy",
+          "heading": "Pregnancy: high-risk carriers, obstetric APS and thrombotic APS",
+          "paragraphs": [
+            {
+              "id": "aps-p-pregnancy-1",
+              "text": "For obstetric APS without previous thrombosis, the usual pregnancy strategy is low-dose aspirin with prophylactic heparin, commonly LMWH. For thrombotic APS, aspirin with therapeutic heparin is considered. Antibody carriers without these histories do not automatically require therapeutic heparin; assess maternal, placental, fetal and bleeding risks separately."
+            },
+            {
+              "id": "aps-p-pregnancy-2",
+              "text": "APS pregnancy morbidity includes recurrent early pregnancy loss, fetal death and premature delivery associated with severe preeclampsia or placental insufficiency. Interpretation requires gestational age, number and sequence of events and exclusion of other causes; not every isolated miscarriage is APS. Frequency of a complication is not identical to its research-criteria weight and does not replace dedicated obstetric assessment."
+            },
+            {
+              "id": "aps-p-pregnancy-3",
+              "text": "With recurrent obstetric complications despite aspirin and prophylactic heparin, first reassess adherence, treatment timing and alternative obstetric causes. Increasing heparin to therapeutic intensity, adding HCQ or low-dose first-trimester prednisolone are specialist EULAR 2019 options with limited evidence. IVIG is reserved for highly selected circumstances; none is universal treatment for every aPL-positive woman."
+            },
+            {
+              "id": "aps-p-pregnancy-4",
+              "text": "Thrombotic risk rises postpartum, so define the anticoagulation plan before discharge. After obstetric APS treated with prophylactic heparin during pregnancy, continuing prophylaxis for 6 weeks postpartum can be considered. Thrombotic APS generally requires resumption of therapeutic anticoagulation according to hemostasis and the long-term plan. Aspirin alone is not a universal substitute; also consider bleeding, delivery method and breastfeeding."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-caps",
+          "heading": "CAPS: a multiorgan emergency",
+          "paragraphs": [
+            {
+              "id": "aps-p-caps-1",
+              "text": "Consider catastrophic APS with predominantly small-vessel thrombosis and rapid multiorgan failure. The classic definite framework includes at least 3 organs or systems, simultaneous development or onset within less than 1 week, histologic small-vessel occlusion in at least 1 organ and aPL positivity. Critically ill patients may lack complete documentation; evaluate probable cases while urgently treating, without delaying necessary action for unattainable tissue proof."
+            },
+            {
+              "id": "aps-p-caps-2",
+              "text": "Microangiopathic hemolysis and thrombocytopenia can occur in CAPS and do not exclude it. The urgent differential includes TTP, HUS, DIC, HIT and infection- or malignancy-related thrombosis. Assess injury timing, medication exposure, coagulation, blood film and targeted tests according to pretest probability. A CAPS-like phenotype does not establish every classification criterion or exclude other treatable causes."
+            },
+            {
+              "id": "aps-p-caps-3",
+              "text": "CAPS is generally treated with heparin, glucocorticoids and plasma exchange or IVIG, together with identification and treatment of triggers such as infection. It is a multidisciplinary emergency, and warfarin alone is insufficient during the acute phase. Resistant cases may warrant rituximab or complement inhibition with eculizumab at an experienced center; limited evidence does not justify routine use throughout APS."
+            }
+          ]
+        },
+        {
+          "id": "aps-l-limits",
+          "heading": "When the classic panel is negative or evidence is incomplete",
+          "paragraphs": [
+            {
+              "id": "aps-p-limits-1",
+              "text": "With a strongly suggestive phenotype but a negative classic panel, reassess testing methods and timing, anticoagulant interference, persistence and alternative diagnoses. Noncriteria antibodies such as anti-phosphatidylserine/prothrombin may provide specialist supporting information, but neither replace the classic panel nor automatically establish seronegative APS. Do not base high-risk long-term treatment solely on one noncriteria test."
+            },
+            {
+              "id": "aps-p-limits-2",
+              "text": "Begin with the clinical manifestation: independently confirm thrombosis or the obstetric disorder and treat its urgency, then assess the aPL panel, persistence and alternative explanations. Next define phenotype and risk to choose primary prevention, secondary anticoagulation or a pregnancy strategy. This sequence prevents two major errors: delaying acute treatment to finish testing, and prescribing therapeutic anticoagulation to every antibody-positive individual."
+            }
+          ]
+        }
+      ],
+      "sourceNote": "An independent lesson for private internal-medicine resident study. Prose and selected important references were reviewed on 1 December 2026. Its conceptual scope aligns with Harrison 22e (2025), but the subscription chapters were unavailable; page-by-page matching or direct quotation is not claimed. External checks are bounded to the cited sections and do not certify every legacy statement or assessment key. Sources retain their actual dates and types. Draft: formal physician approval has not been recorded.",
+      "sources": [
+        {
+          "id": "aps-qbank-17388a84",
+          "title": "User-supplied private Persian antiphospholipid-syndrome question bank"
+        },
+        {
+          "id": "aps-criteria-2023-verified",
+          "title": "2023 ACR/EULAR antiphospholipid syndrome classification criteria"
+        },
+        {
+          "id": "aps-eular-2019-verified",
+          "title": "EULAR recommendations for management of antiphospholipid syndrome in adults (2019)"
+        }
+      ]
+    }
+  },
+  "assessmentRevisions": {}
+}
