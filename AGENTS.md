@@ -34,6 +34,14 @@ relevant headings in the handoff/history with `rg` before loading long documents
 smoke-only; `npm run test:browser:all` is the complete local browser inventory used
 by CI. These profiles do not replace the full SQL/Python/server checks in CI.
 
+## Destination and voice for incoming medical material
+
+File each upload under its clinical topic in Library/workshop. Use its verified
+concepts to extend the resident lesson, flashcards and exam material. Classroom
+uses the resulting lessons for sequenced conceptual teaching and application.
+Follow the editorial and evidence rules in `docs/content-protocol.md` for all
+learner-facing text, including answer explanations and English overlays.
+
 ## Required workflow
 
 1. Preserve existing user changes and use the existing checkout; do not create a worktree.

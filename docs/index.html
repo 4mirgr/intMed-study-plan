@@ -398,9 +398,9 @@
       <label>نوع محتوای ورودی<select id="contentReviewSourceMode"><option value="auto">تشخیص خودکار</option><option value="question_bank">بانک سؤال و پاسخنامه</option><option value="prose">متن آموزشی / درسنامه</option></select></label>
       <p class="section-caption">در حالت بانک سؤال، سؤال‌ها و پاسخ‌های مستند حفظ می‌شوند و درسنامه و فلش‌کارت از نکات پاسخ ساخته می‌شوند. پاسخ‌های ناقص یا متناقض برای بررسی جدا می‌مانند.</p>
       <div class="content-review-generation-options">
-        <label><input type="checkbox" name="contentReviewOutput" value="lesson"> درسنامهٔ کامل</label>
-        <label><input type="checkbox" name="contentReviewOutput" value="flashcards"> فلش‌کارت</label>
-        <label><input type="checkbox" name="contentReviewOutput" value="mcq"> سؤال چهارگزینه‌ای</label>
+        <label><input type="checkbox" name="contentReviewOutput" value="lesson" checked> درسنامهٔ کامل</label>
+        <label><input type="checkbox" name="contentReviewOutput" value="flashcards" checked> فلش‌کارت</label>
+        <label><input type="checkbox" name="contentReviewOutput" value="mcq" checked> سؤال چهارگزینه‌ای</label>
         <label><input type="checkbox" name="contentReviewOutput" value="kf"> KF / PMP</label>
       </div>
       <button type="button" id="contentReviewGenerate" class="content-review-inline-action">ساخت خروجی‌های انتخاب‌شده</button>
@@ -441,11 +441,11 @@
 
   <div class="tab-panel" id="tabPanelClassroom" aria-label="آموزش شخصی"><div id="classroomRoot"></div></div>
   <template id="learningProfileAssets"><link rel="stylesheet" href="learning-profile.css?v=b4148deeb93eebb1"><link data-module-script href="js/intmed-learning-profile.js?v=6f9bb83331e7468e"></template>
-  <template id="languageAssets"><link data-module-script href="js/intmed-i18n.js?v=2e6e4d9ebf421d10"></template>
-  <template id="classroomAssets"><link rel="stylesheet" href="intmed-classroom.css?v=48a8940bf9832628"><link data-classroom-script href="js/intmed-classroom-plan.js?v=c5091331a1ed22db"><link data-classroom-script href="js/intmed-classroom-calendar.js?v=e075b775b8305612"><link data-classroom-script href="js/intmed-classroom.js?v=08b9e12212f71978"></template>
+  <template id="languageAssets"><link data-module-script href="js/intmed-i18n.js?v=0374d3f478879b74"></template>
+  <template id="classroomAssets"><link rel="stylesheet" href="intmed-classroom.css?v=65cae6bea6045b43"><link data-classroom-script href="js/intmed-classroom-plan.js?v=c5091331a1ed22db"><link data-classroom-script href="js/intmed-classroom-calendar.js?v=e075b775b8305612"><link data-classroom-script href="js/intmed-classroom.js?v=b4882454a4fb470a"></template>
   <div class="tab-panel active" id="tabPanelEducation">
     <h2 class="section-title">کتابخانه و کارگاه</h2>
-    <details class="education-guide">
+    <details id="workshopGuide" class="education-guide">
       <summary><span class="education-guide-icon" aria-hidden="true">✦</span><span><strong>راهنمای استفاده از کتابخانه و کارگاه</strong><small>جست‌وجو، مطالعه، تست، هایلایت و یادداشت شخصی</small></span><span class="fold-chevron" aria-hidden="true">⌄</span></summary>
       <div class="education-guide-body"><ul><li>نام مبحث، نشانهٔ بالینی، درمان یا عبارت داخل درس را در جست‌وجوی زیر بنویسید.</li><li>هر سرفصل را باز کنید و بین درسنامه، فلش‌کارت، آزمون، KF/PMP، تصاویر و جداول جابه‌جا شوید.</li><li>با انتخاب متن می‌توانید هایلایت یا یادداشت بسازید؛ فهرست این دو زیر همان مبحث و در دفتر شخصی شما جداست.</li><li>قلب، مبحث را به علاقه‌مندی‌ها می‌افزاید و برچسب وضعیت مسیر مرور شما را مشخص می‌کند.</li></ul></div>
     </details>
@@ -454,6 +454,10 @@
       <button type="button" id="educationSearchClear" class="education-search-clear" hidden>پاک‌کردن</button>
       <p id="educationSearchStatus" role="status" aria-live="polite">همهٔ مباحث نمایش داده می‌شوند.</p>
     </div>
+    <details id="privateWorkshop" class="education-guide" hidden>
+      <summary><strong>کارگاه‌های من</strong><span class="fold-chevron" aria-hidden="true">⌄</span></summary>
+      <div id="workshopRoot"></div>
+    </details>
     <div id="topicsRoot"></div>
   </div>
 
@@ -464,7 +468,7 @@
 
 <script src="config.js?v=066d4f9726ed485f"></script>
 <script src="js/intmed-backend.js?v=887ac9154864166b"></script>
-<script src="js/intmed-content-review.js?v=ec53ba9a935b051c"></script>
+<script src="js/intmed-content-review.js?v=1033b99195a3fb19"></script>
 <script src="js/intmed-theme.js?v=f593546dd99ba332"></script>
 <script src="js/intmed-registration.js?v=8dc807d2d91c5771"></script>
 <script src="js/intmed-login.js?v=1ef28dcd45672d19"></script>
@@ -474,5 +478,5 @@
 <script src="js/intmed-dashboard.js?v=3b48aa74d2f68a8c"></script>
 <script src="js/intmed-support.js?v=00ff7ed16170eee9"></script>
 <script src="js/intmed-motion.js?v=5185491e3eeace42"></script>
-<script src="js/intmed-app.js?v=be2eff4120b152d4"></script>
+<script src="js/intmed-app.js?v=82a2bf1e1bdbc571"></script>
 <script src="js/intmed-pwa.js?v=824f130f71f1e9ce"></script>

@@ -381,7 +381,8 @@ sourceSummary باید یک پاراگراف فارسی منسجم، اختصا�
 مهم‌ترین نکات طلایی دارای شاهد را جمع‌بندی کند، عبارت کلی و تبلیغاتی نداشته باشد و دانستهٔ بیرونی نیفزاید.
 هر MCQ دقیقاً stem/options چهارعضوی/correctIndex/explanation/reviewStatus دارد. هر KF فقط prompt و
 expectedAnswer و reviewStatus دارد. منبع/صفحه برای ادعاها را در sourceEvidence نگه دار. لحن فارسی
-روان و آموزشی باشد، اما عدد، دوز یا ادعای بدون شاهد نساز. reasoning را در خروجی ننویس."""
+روان و آموزشی باشد. مطالب را در سطح رزیدنت با پیوند یافته و تصمیم بالینی بنویس؛ شمارهٔ سؤال،
+پاراگراف، فایل و روند استخراج را در متن درس، صورت سؤال و پاسخ تشریحی نیاور. عدد، دوز یا ادعای بدون شاهد نساز. reasoning را در خروجی ننویس."""
 
 
 def compact_chunk(config: dict[str, Any], text: str) -> dict[str, Any]:
@@ -956,7 +957,7 @@ def integrate_publish_job(config: dict[str, Any], job: dict[str, Any]) -> None:
         kf = [row for row in (draft.get("kfDrafts") or []) if isinstance(row, dict) and row.get("prompt") and row.get("expectedAnswer")]
         if kf:
             payload.setdefault("kfPmp", []).append({"id": item_id + "-kf", "title": str(job.get("title") or label),
-                "vignette": summary, "sourceRefs": [{"sourceId": source_id}],
+                "sourceRefs": [{"sourceId": source_id}],
                 "steps": [{"id": item_id + "-kf-" + str(index + 1), "prompt": row["prompt"],
                            "expectedAnswer": row["expectedAnswer"], "sourceRefs": source_refs(row)}
                           for index, row in enumerate(kf)]})

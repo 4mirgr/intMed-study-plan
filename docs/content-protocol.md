@@ -20,6 +20,35 @@ also follow `AGENTIC_CONTENT.md`.
 - Medical accuracy, question quality, and image interpretation require human review even
   when automated validation passes.
 
+## From an upload to resident teaching
+
+- **Workshop** is the destination for incoming material. Match each clinical concept
+  to its topic and extend its existing lesson, active-recall cards and exam items.
+  Use KF/PMP when the evidence supports an evolving clinical decision. Preserve
+  previously saved attempts, notes, identifiers and the owner's access boundary.
+- **Classroom** is a teaching sequence built from the workshop lessons. Give each
+  session a focused objective, an explanation of the underlying mechanism, a
+  clinical application and a check for understanding. Sequence prerequisites
+  before decisions and adapt depth to residents in internal medicine.
+- Write every heading, paragraph, question, explanation, card and figure caption
+  so that a resident can understand it independently. Extract the finding, its
+  patient context, implication and exceptions, then write fresh, fluent Persian.
+  For example, write «در نارسایی قلبی، افزایش فشار وریدی به تجمع مایع در بافت
+  کمک می‌کند.» Avoid «در پاراگراف سوم گفته شده…», page/question numbers, PDF
+  references and descriptions of editorial work inside the teaching. For an
+  English overlay, express the same clinical reasoning in natural English.
+- Use Harrison’s Principles of Internal Medicine, 22nd edition (2025), and
+  relevant authoritative guidelines to complete missing explanations when the
+  actual evidence is available. Record edition/date, relevant population and
+  location in the review metadata. Verify thresholds, units, timing, doses and
+  contraindications before adding them. If a necessary reference is unavailable
+  or conflicts with an answer key, flag the point for the editor until resolved.
+- Retain source/page/answer-key evidence for editorial verification in structured
+  fields. Original question stems, option ordering, answer keys and supporting
+  quotes remain available for comparison. Express a clinical rationale in
+  the learner's answer explanation only when it is supported. Preserve required
+  image attribution and rights information.
+
 ## Source and figure handling
 
 - Record source references beside the smallest practical content unit with `sourceRefs`.
