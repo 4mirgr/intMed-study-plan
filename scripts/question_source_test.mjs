@@ -75,7 +75,7 @@ const blocked={...bank,questions:[{...bank.questions[0],status:'needs_review',is
 r=await run({bank:blocked,request:{outputs:['lesson']}});
 assert.equal(r.status,409);assert.equal(r.calls.length,0,'withheld questions cannot feed generated teaching content');
 const mixed={...bank,questions:[...bank.questions,{...bank.questions[0],id:'bad-q',stem:'SECRET_UNSUPPORTED_QUESTION',status:'needs_review',issues:['answer_missing']}]};
-const lessonResult={lessonDrafts:[{heading:'بررسی مغز',paragraphs:['MRI در سؤال منبع پاسخ صحیح است.'],keyPoints:['MRI'],sourcePages:[1,2]}]};
+const lessonResult={lessonDrafts:[{heading:'بررسی مغز',paragraphs:['MRI برای بررسی مغز به کار می‌رود.'],keyPoints:['MRI'],sourcePages:[1,2]}]};
 r=await run({bank:mixed,request:{outputs:['lesson']},responses:[lessonResult]});
 assert.equal(r.status,200);assert.ok(!JSON.stringify(r.calls).includes('SECRET_UNSUPPORTED_QUESTION'),'only verified source questions feed derived lessons');
 assert.ok(JSON.stringify(r.calls).includes('پاسخ مستند'),'lesson instructions require supported answer-based synthesis');

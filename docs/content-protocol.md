@@ -6,6 +6,29 @@ contains rules, not session history.
 For multi-agent source ingestion, figure quality, question-design gates, and publish checkpoints,
 also follow `AGENTIC_CONTENT.md`.
 
+## Workshop-first intake and Education (owner clarification, 2026-12-08)
+
+Every supplied PDF/image first enriches the appropriate **Library & Workshop** topic:
+read and extract its clinical concepts, then prepare a coherent resident-level lesson,
+original questions with explanations for every option, atomic flashcards, and supported
+algorithms/tables/figures. Do not equate attaching a file or adding a reference course
+with completing these artifacts. Report any genuinely missing artifact honestly.
+
+**Education** builds a scheduled conceptual teaching program from those prepared Workshop
+lessons, with deliberate sequencing, active recall and personalized review. Raw-upload
+reference collections belong in Workshop. Keep a single reusable explanation of shared
+concepts and cross-link it where appropriate; expand the disease-specific reasoning rather
+than duplicating the same paragraphs. Existing study plans, answers and notes survive
+relocation; retain original session keys and prior versions in private state.
+
+The reader should not need the input PDF or its numbering to understand any explanation.
+This applies to lesson prose, headings, flashcards, question rationales, algorithms, tables
+and authored figure captions. File/paragraph/question provenance and the source-checking
+process belong in structured metadata and the private/admin audit, not the lesson body.
+Names/years of guidelines or classifications may remain when clinically meaningful, and
+required image attribution must not be removed. New authored material requires complete
+Persian and English display overlays keyed by stable IDs.
+
 ## Language and teaching rules
 
 - In Persian medical prose use «کبد», never «جگر» for the liver. Proper names such as
@@ -19,6 +42,28 @@ also follow `AGENTIC_CONTENT.md`.
   Persian translation would be unnatural.
 - Medical accuracy, question quality, and image interpretation require human review even
   when automated validation passes.
+
+### Independent resident-level lessons (owner revision, 2026-12-01)
+
+A question bank identifies high-yield concepts; it is not the prose chapter. Write a
+self-contained clinical explanation: mechanism → presentation → diagnostic reasoning and
+differential → treatment decisions → monitoring, to the extent supported by checked sources.
+Do not narrate “according to question 12”, “the PDF says”, old answer-key disputes, source
+page coverage, or the generation/review process inside teaching paragraphs. Preserve those
+details in sourceCoverage, structured sourceRefs and the private revision audit instead.
+Do not merely remove these phrases and leave an incomplete outline.
+
+Check consequential claims against the actual published source text. Identify the guideline
+year, population, classification system and treatment context; distinguish historical exam
+answers from current practice and final guidelines from drafts. Question distractors are
+never evidence. Preserve original questions, keys, stable IDs, frozen attempts and notes;
+save the prior prose before a revision. The source-only generator cannot claim web research
+that it did not perform; a checked-reference synthesis must receive the actual evidence.
+
+Harrison 22e (2025) is the intended conceptual curriculum, not an assertion of access to its
+subscription chapters. Never invent chapter/page references, quotations or page-by-page
+alignment. Keep newly authored lessons and assessments as drafts until actual physician
+review; produce complete English display overlays for new private Classroom packs.
 
 ## Source and figure handling
 

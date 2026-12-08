@@ -34,6 +34,20 @@ relevant headings in the handoff/history with `rg` before loading long documents
 smoke-only; `npm run test:browser:all` is the complete local browser inventory used
 by CI. These profiles do not replace the full SQL/Python/server checks in CI.
 
+## Content destination and teaching contract
+
+User-supplied PDFs/images enrich the matching topic in **Library & Workshop** first:
+independent resident-level lesson, original practice with explained options, flashcards,
+and supported algorithms/tables/figures. **Education** is a scheduled conceptual teaching
+program derived from prepared Workshop content; do not create an Education reference
+course merely to hold an upload. Retain private source payloads and provenance privately.
+Write fluent self-contained Persian plus complete English display overlays for new
+material. Never narrate the input question, PDF paragraph, extraction or source-review
+process in learner prose. Keep scientific guideline names/years when clinically useful;
+keep file/page/question provenance in audit metadata. Preserve stable IDs, notes, frozen
+attempts, existing content and main study plans during migration. Follow
+`docs/content-protocol.md` and `docs/CLASSROOM_AND_LANGUAGE.md` for the full contract.
+
 ## Required workflow
 
 1. Preserve existing user changes and use the existing checkout; do not create a worktree.

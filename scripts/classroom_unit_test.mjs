@@ -33,6 +33,7 @@ state['classroom-answer:b:q1'].selectedIndex=4;assert.equal(model.score(state,b)
 const courses={'classroom:course:course':{id:'course',startDate:'2026-11-29',days:[]},'unrelated':{id:'unrelated',days:[]},'classroom:course:bad':{id:'bad',days:'invalid'}};
 courses['classroom:course:constructor']={id:'constructor',days:[]};
 assert.equal(model.courses(courses).length,1);
+courses['classroom:course:moved']={id:'moved',kind:'reference',contentHome:'workshop',days:[]};assert.equal(model.courses(courses).length,1,'Uploaded references live in Workshop rather than the Education chooser');assert.equal(model.courses(courses,'moved').length,2,'Explicit history access preserves the archived reference course');
 assert.equal(fs.readFileSync('docs/js/intmed-classroom.js','utf8').includes('localStorage'),false,'private classroom data has no independent browser persistence');
 language='en';
 assert.equal(model.ui('۲۱۰ دقیقه'),'210 minutes');assert.equal(model.ui('آموزش'),'Learning');assert.equal(model.ui('آموزش شما آماده شروع است'),'Your learning space is ready to begin');
