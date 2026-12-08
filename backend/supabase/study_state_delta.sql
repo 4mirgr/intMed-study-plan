@@ -33,7 +33,7 @@ begin
  if found then return jsonb_build_object('applied',true,'duplicate',true,'updated_at',applied_time); end if;
  for change in select value from jsonb_array_elements(p_changes) loop
   section_name:=change->>'section';item_key:=change->>'key';highlight_id:=change->>'id';
-  if jsonb_typeof(change)<>'object' or section_name not in ('itemState','meta','highlights')
+  if jsonb_typeof(change) is distinct from 'object' or section_name is null or section_name not in ('itemState','meta','highlights')
    or item_key is null or length(item_key) not between 1 and 512 or item_key in ('__proto__','constructor','prototype')
    or jsonb_typeof(change->'deleted') is distinct from 'boolean'
    or ((change->>'deleted')::boolean=false and not change?'value') then

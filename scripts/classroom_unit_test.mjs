@@ -77,3 +77,24 @@ assert.equal(JSON.stringify(catalogueState),beforeCatalogue,'catalogue and plann
 console.log('Learning catalogue passed: subject ordering, excluded scopes, honest readiness, cross-subject deduplication, reference-only plans and owner isolation.');
 const orderedCourses=model.courses({'classroom:course:nephro-20261129':{id:'nephro-20261129',startDate:'2026-11-29',days:[]},'classroom:course:new-gut':{id:'new-gut',kind:'curriculum',startDate:'2026-12-08',days:[]},'classroom:course:personal':{id:'personal',kind:'learning',startDate:'2026-12-08',days:[]}});
 assert.deepEqual(Array.from(orderedCourses,c=>c.id),['nephro-20261129','personal','new-gut'],'new curriculum courses do not displace the existing nephrology exam plan');
+// A topic can span several teaching lessons (e.g. Na/K and acid-base/Ca,
+// or nephritic and nephrotic disease). Selecting it schedules every distinct
+// source lesson, including later updates, while aliases never duplicate one.
+const multiState=structuredClone(catalogueState),multiBeforeBase=JSON.stringify(catalogueState);
+const secondUnit={id:'u3',sessionId:'s3',title:'درس دوم کلیه',topicIds:['nephro-aki'],estimatedMinutes:75,objectives:[],chapters:[]};
+multiState['classroom:course:renal'].units.push(secondUnit);
+multiState['classroom:course:renal'].i18n.en.units.push({id:'u3',title:'Second kidney lesson',objectives:[]});
+multiState['classroom:session:renal:s3']={id:'s3',courseId:'renal',review:[{id:'r',paragraphs:['مطلب دوم']}],i18n:{en:{title:'Second kidney lesson'}}};
+const updateUnit={...secondUnit,id:'update-unit',sessionId:'update-session',title:'به‌روزرسانی کلیه'};
+multiState['classroom:course:renal-update']={id:'renal-update',kind:'curriculum',days:[],units:[updateUnit],i18n:{en:{units:[{id:'update-unit',title:'Kidney update',objectives:[]}]}}};
+multiState['classroom:session:renal-update:update-session']={id:'update-session',courseId:'renal-update',review:[{id:'r',paragraphs:['به‌روزرسانی']}],i18n:{en:{title:'Kidney update'}}};
+multiState['classroom:course:renal-alias']={id:'renal-alias',kind:'curriculum',days:[],units:[{...multiState['classroom:course:renal'].units[0],id:'alias-one',sessionId:'alias-one'},{...secondUnit,id:'alias-two',sessionId:'alias-two'}],sessionRefs:{'alias-one':{courseId:'renal',sessionId:'s1'},'alias-two':{courseId:'renal',sessionId:'s3'}}};
+const multiBefore=JSON.stringify(multiState),multiGroups=model.teachingCatalogue(multiState,topicMap),akiTopic=multiGroups[0].topics.find(topic=>topic.id==='nephro-aki');
+assert.equal(akiTopic.readyEntries.length,3,'all same-course and update-course lessons are ready; aliases are deduplicated');
+const allAki=model.selectedUnits(multiGroups,{'nephro-aki':true,'nephro-azotemia':true,'gi-ascites':true});
+assert.equal(allAki.units.length,4,'a selected topic includes every relevant lesson plus selected other subjects');
+assert.deepEqual(Array.from(Object.values(allAki.sessionRefs),ref=>ref.courseId+':'+ref.sessionId),['renal:s1','renal:s3','renal-update:update-session','gut:s2'],'stable teaching order within each prioritized subject');
+assert.deepEqual(Array.from(allAki.englishUnits,unit=>unit.title),['Kidney lesson','Second kidney lesson','Kidney update','Ascites lesson']);
+assert.equal(JSON.stringify(multiState),multiBefore,'complete topic selection preserves every source course and session');
+assert.equal(JSON.stringify(catalogueState),multiBeforeBase,'shared baseline remains untouched');
+console.log('Multi-lesson topic coverage passed: all units and guideline updates included, alias deduplication and stable teaching sequence.');

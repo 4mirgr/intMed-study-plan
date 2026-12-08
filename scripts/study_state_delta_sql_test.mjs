@@ -52,6 +52,28 @@ await assert.rejects(()=>mutate([],[],operation(),pending),/approved study owner
 await assert.rejects(()=>mutate([],[],operation(),''),/approved study owner/);
 await assert.rejects(()=>mutate([{section:'itemState',key:'__proto__',deleted:true}]),/invalid study delta/);
 await assert.rejects(()=>mutate([change('tooBig',{text:'x'.repeat(1048576)})]),/invalid study delta/);
+// Every malformed shape must reject explicitly and roll back the whole call,
+// including a preceding valid entry and its idempotency receipt.
+for(const invalid of [
+ {key:'missing-section',deleted:true},
+ {section:null,key:'null-section',deleted:true},
+ null,
+ {section:'itemState',key:'missing-deleted',value:{text:'invalid'}},
+ {section:'itemState',key:'null-deleted',deleted:null,value:{text:'invalid'}},
+ {section:'itemState',key:'string-deleted',deleted:'false',value:{text:'invalid'}},
+ {section:'itemState',key:'missing-value',deleted:false},
+ change('activity:nephro-aki:2026-12-08','invalid activity',{}),
+ change('activity:nephro-aki:2026-12-08',{opens:1},'invalid baseline'),
+ change('activity:nephro-aki:2026-12-08',{opens:'not a number'},{}),
+]){
+ const negativeId=operation();
+ const beforeState=(await db.query('select state from study_state where user_id=$1',[owner])).rows[0].state;
+ const beforeReceipts=(await db.query('select count(*)::int as n from intmed_study_operations where user_id=$1',[owner])).rows[0].n;
+ await assert.rejects(()=>mutate([change('must-rollback',{text:'preceding valid mutation'}),invalid],[],negativeId),/invalid study delta|invalid activity delta|invalid input syntax/);
+ assert.deepEqual((await db.query('select state from study_state where user_id=$1',[owner])).rows[0].state,beforeState,'an invalid entry rolls back every earlier mutation');
+ assert.equal((await db.query('select count(*)::int as n from intmed_study_operations where user_id=$1',[owner])).rows[0].n,beforeReceipts,'a rejected request leaves no receipt');
+ assert.equal((await db.query('select count(*)::int as n from intmed_study_operations where user_id=$1 and operation_id=$2',[owner,negativeId])).rows[0].n,0,'the rejected operation ID remains unused');
+}
 await db.exec('set role anon');
 await assert.rejects(()=>db.query('select public.merge_intmed_study_delta($1,$2,$3)',[operation(),'[]','[]']),/permission denied/);
 await db.exec('reset role');

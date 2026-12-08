@@ -210,6 +210,10 @@ try{
  const giCourse={...course,id:'fixture-gi',kind:'curriculum',title:'آموزش گوارش',units:[giUnit],days:[{id:giUnit.id,title:giUnit.title,kind:'learn',sessionId:giUnit.sessionId,sessionIds:[giUnit.sessionId],unitIds:[giUnit.id],topicIds:giUnit.topicIds,objectives:giUnit.objectives,minutes:giUnit.estimatedMinutes,date:null}],i18n:{en:{title:'Gastroenterology learning',units:[{id:giUnit.id,title:'Ascites',objectives:['Assess ascites']}]}}};
  delete giCourse.examDate;delete giCourse.startDate;delete giCourse.startTime;delete giCourse.dailyMinutes;
  const giSession={...session,id:'gi-session',courseId:giCourse.id,title:'آسیت',i18n:{en:{...session.i18n.en,title:'Ascites'}}};
+ const giSecondUnit={...giUnit,id:'gi-u2',sessionId:'gi-session-two',title:'آسیت مقاوم'};
+ giCourse.units.push(giSecondUnit);giCourse.i18n.en.units.push({id:giSecondUnit.id,title:'Refractory ascites',objectives:['Manage refractory ascites']});
+ giCourse.days.push({id:giSecondUnit.id,title:giSecondUnit.title,kind:'learn',sessionId:giSecondUnit.sessionId,sessionIds:[giSecondUnit.sessionId],unitIds:[giSecondUnit.id],topicIds:giSecondUnit.topicIds,objectives:giSecondUnit.objectives,minutes:giSecondUnit.estimatedMinutes,date:null});
+ states[owner].itemState['classroom:session:'+giCourse.id+':'+giSecondUnit.sessionId]={...giSession,id:giSecondUnit.sessionId,title:giSecondUnit.title,i18n:{en:{...giSession.i18n.en,title:'Refractory ascites'}}};
  states[owner].itemState['classroom:course:'+giCourse.id]=giCourse;
  states[owner].itemState['classroom:session:'+giCourse.id+':'+giSession.id]=giSession;
  const sourceBeforePlanning=JSON.stringify(states[owner].itemState);
@@ -226,12 +230,17 @@ try{
   assert.equal(await root.locator('[data-teaching-topic="nephro-aki"]').isChecked(),true);
   assert.equal(await root.locator('[data-teaching-topic="gi-ascites"]').isChecked(),true);
   if(language==='en')assert(!/[\u0600-\u06ff]/.test(await root.locator('.cr-catalogue').innerText()),'Catalogue and planner UI are fully English');
+  const topicGroup=root.locator('[data-teaching-subject="gi"]');if(!await topicGroup.evaluate(node=>node.open))await topicGroup.locator(':scope > summary').click();
+  const lessonChoice=topicGroup.locator('.cr-catalogue-lessons');await lessonChoice.locator('summary').click();
+  assert.equal(await lessonChoice.locator('.cr-catalogue-lesson-entry').count(),2,'Every distinct lesson for a shared topic is available');
+  assert.match(await lessonChoice.textContent(),language==='en'?/Refractory ascites/:/آسیت مقاوم/);
   for(const width of [1440,390,320]){await page.setViewportSize({width,height:1000});await noOverflow('Learning catalogue '+language+' '+width);}
  }
+ await root.locator('[data-teaching-subject="gi"] .cr-catalogue-lessons').getByRole('button',{name:'آسیت مقاوم',exact:true}).click();assert.equal(await root.locator('.cr-day-heading h3').textContent(),'آسیت مقاوم','The additional lesson opens instead of silently reusing the first');
  const customForm=root.locator('.cr-catalogue-planner');await customForm.locator('input[type="text"]').fill('برنامه ترکیبی من');await customForm.locator('input[type="date"]').fill('2026-12-15');await customForm.locator('button[type="submit"]').click();
  await page.waitForFunction(()=>document.querySelector('.cr-hero h2')?.textContent==='برنامه ترکیبی من');await flush();
  const newPlans=Object.entries(states[owner].itemState).filter(([key])=>key.startsWith('classroom:course:study-'));
- assert.equal(newPlans.length,1);const newPlan=newPlans[0][1];assert.equal(newPlan.units.length,2);assert.equal(Object.keys(newPlan.sessionRefs).length,2);
+ assert.equal(newPlans.length,1);const newPlan=newPlans[0][1];assert.equal(newPlan.units.length,3);assert.equal(Object.keys(newPlan.sessionRefs).length,3);assert(Object.values(newPlan.sessionRefs).some(ref=>ref.sessionId==='gi-session-two'),'Selecting one shared topic schedules its second lesson as well');
  const expectedAfter=JSON.parse(sourceBeforePlanning);expectedAfter[newPlans[0][0]]=newPlan;assert.equal(JSON.stringify(states[owner].itemState),JSON.stringify(expectedAfter),'Creating a mixed plan only adds its own course metadata');
  await root.locator('.cr-section-button').nth(2).click();assert.equal(await root.locator('.cr-question').count(),5,'Referenced source lesson remains fully usable');
  await page.evaluate(()=>window.IntMedI18n.setLanguage('en'));assert.match(await root.locator('.cr-question-stem').first().textContent(),/Synthetic scenario/);
