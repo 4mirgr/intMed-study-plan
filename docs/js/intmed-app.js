@@ -2491,12 +2491,11 @@
         explain.dataset.hlTopic = topicId;
         if(q.explanation || q.explain) applyHighlightsToContainer(explain, topicId, explainLocKey);
         var feedback=document.createElement("p");feedback.className="mcq-feedback";feedback.setAttribute("role","status");feedback.hidden=true;
-        var sources=document.createElement("div");sources.className="question-sources";sources.hidden=true;
-        (q.sourceRefs||[]).forEach(function(ref){var source=(effectiveTopicContent(topicId).sources||[]).find(function(s){return s.id===ref.sourceId;});if(source&&/^https?:\/\//.test(source.url||"")){var anchor=document.createElement("a");anchor.href=source.url;anchor.target="_blank";anchor.rel="noopener noreferrer";anchor.textContent=source.title;sources.appendChild(anchor);}});
+        // Structured source evidence remains available to editors, outside the learner's answer explanation.
         function showResult(result){
           block.querySelectorAll(".mcq-opt").forEach(function(button,index){button.disabled=true;if(!changed){button.classList.toggle("correct",index===q.correctIndex);button.classList.toggle("incorrect",index===result.selectedIndex&&!result.correct);button.classList.toggle("chosen",index===result.selectedIndex);}});
           feedback.hidden=false;feedback.classList.toggle("correct",result.correct===true);feedback.classList.toggle("incorrect",result.correct!==true);feedback.textContent=(result.correct?"✓ پاسخ درست ثبت شده است. ":"✕ پاسخ نادرست ثبت شده است. ")+(changed?"صورت یا گزینه‌های سؤال تغییر کرده‌اند؛ برای تمرین تازه نوبت جدید بسازید.":(q.optionExplanations&&q.optionExplanations[result.selectedIndex]||""));
-          explain.classList.add("show");sources.hidden=false;var details=block.querySelector(".option-reasons");if(details)details.hidden=false;
+          explain.classList.add("show");var details=block.querySelector(".option-reasons");if(details)details.hidden=false;
         }
         (q.options||[]).forEach(function(opt, idx){
           var ob=document.createElement("button");ob.type="button";ob.className="mcq-opt";ob.textContent=opt;ob.disabled=!!saved||!!changed||!exams.canAnswer(attempt,qKey);
@@ -2504,7 +2503,6 @@
         });
         block.appendChild(feedback);block.appendChild(explain);
         if(q.optionExplanations){var reasons=document.createElement("details");reasons.className="option-reasons";var summary=document.createElement("summary");summary.textContent="تحلیل تمام گزینه‌ها";reasons.appendChild(summary);q.optionExplanations.forEach(function(reason,i){var paragraph=document.createElement("p");paragraph.textContent=faDigits(i+1)+". "+reason;reasons.appendChild(paragraph);});reasons.hidden=true;block.appendChild(reasons);block.querySelectorAll(".mcq-opt").forEach(function(button){button.addEventListener("click",function(){reasons.hidden=false;});});}
-        block.appendChild(sources);
         if(saved)showResult(saved);
         panel.appendChild(block);
       });
