@@ -84,3 +84,29 @@
 @media(max-width:680px){.cr-subject-navigation{grid-template-columns:1fr;padding:14px;gap:12px}.cr-subject-actions .cr-button{flex-basis:100px}.cr-subject-select select{font-size:.9rem}.cr-subject-navigation .cr-button{width:auto}}
 
 .cr-subject-navigation:not(.has-subject-selector) .cr-subject-actions{grid-column:1/-1}
+
+.cr-curriculum-hero h2{margin:0;font-size:clamp(1.25rem,3vw,1.65rem)}
+.cr-curriculum-hero p{margin:4px 0 0;color:var(--ink-dim);font-size:.82rem}
+.cr-curriculum-layout{grid-template-columns:minmax(0,1fr)}
+.cr-curriculum-roadmap{position:static}
+.cr-curriculum-roadmap .cr-days{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+ gap:8px;
+ padding:8px 14px 14px;
+ overflow:visible;
+}
+.cr-curriculum-roadmap .cr-days li{min-width:0;margin:0}
+.cr-curriculum-roadmap .cr-day{
+ min-height:50px;
+ height:100%;
+ align-items:center;
+ padding:10px 12px;
+ border-color:var(--border);
+ background:var(--surface-2);
+}
+.cr-curriculum-roadmap .cr-day:is(:hover,.is-current){border-color:var(--accent);background:var(--accent-soft);transform:none}
+.cr-curriculum-roadmap .cr-day.is-current{box-shadow:none}
+@media(max-width:680px){
+ .cr-curriculum-roadmap .cr-days{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.25rem),1fr))}
+}

@@ -262,7 +262,7 @@ try{
  const plainSubjects=[['nephro','نفرولوژی','Nephrology'],['gi','گوارش و کبد','Gastroenterology and hepatology'],['endo','غدد و متابولیسم','Endocrinology and metabolism'],['pulm','ریه','Pulmonology']];
  for(const [category,titleFA,titleEN] of plainSubjects.filter(s=>['endo','pulm'].includes(s[0]))){const topic=category==='endo'?'endo-diabetes-tx':'pulm-asthma',id='education-'+category+'-20261208',unit={id:category+'-u1',sessionId:category+'-s1',title:titleFA,topicIds:[topic],objectives:[],chapters:[],estimatedMinutes:90};states[owner].itemState['classroom:course:'+id]={id,kind:'curriculum',title:'آموزش مفهومی '+titleFA,units:[unit],days:[{id:unit.id,title:titleFA,unitIds:[unit.id],kind:'learn',sessionId:unit.sessionId,sessionIds:[unit.sessionId],topicIds:unit.topicIds,objectives:[],date:null}],i18n:{en:{title:'Conceptual '+titleEN,units:[{id:unit.id,title:titleEN,objectives:[]}]}}};states[owner].itemState['classroom:session:'+id+':'+unit.sessionId]={...session,id:unit.sessionId,courseId:id,title:titleFA,i18n:{en:{...session.i18n.en,title:titleEN}}};}
  // Use a built-in ID for the previously tested GI library too.
- const builtInGI={...giCourse,id:'education-gi-20261208',sessionRefs:{[giUnit.sessionId]:{courseId:giCourse.id,sessionId:giUnit.sessionId},[giSecondUnit.sessionId]:{courseId:giCourse.id,sessionId:giSecondUnit.sessionId}}};states[owner].itemState['classroom:course:'+builtInGI.id]=builtInGI;
+ const builtInGI={...giCourse,id:'education-gi-20261208',days:giCourse.days.map((day,index)=>index?{...day,date:'2099-12-31'}:day),sessionRefs:{[giUnit.sessionId]:{courseId:giCourse.id,sessionId:giUnit.sessionId},[giSecondUnit.sessionId]:{courseId:giCourse.id,sessionId:giSecondUnit.sessionId}}};states[owner].itemState['classroom:course:'+builtInGI.id]=builtInGI;
  // Both GI source records remain available to the readiness resolver; the subject
  // chooser still gets a single GI option, just like the two nephrology records.
  await page.reload();await flush();await header();await page.locator('#tabBtnClassroom').click();await root.locator('.cr-curriculum-hero').waitFor();await page.evaluate(()=>window.IntMedI18n.setLanguage('fa'));
@@ -273,6 +273,20 @@ try{
  await page.evaluate(()=>window.IntMedClassroom.open({courseId:'nephro-20261129',dayId:'day-01'}));assert.equal(await root.locator('.cr-hero').count(),1,'An existing plan deep link opens that plan');
  await root.locator('[data-study-view="lessons"]').click();assert.equal(await root.locator('.cr-curriculum-hero h2').textContent(),'نفرولوژی');
  assert.equal(JSON.stringify(states[owner].itemState['classroom:course:nephro-20261129']),protectedRenal,'Browsing the merged subject never rewrites the saved exam timetable');
+ const beforeLessonBrowsing=JSON.stringify(states[owner].itemState);
+ await page.setViewportSize({width:390,height:844});
+ for(const [category,lastTitle] of [['nephro','بخش آزمایشی 2'],['gi','آسیت مقاوم']]){
+  await root.locator('.cr-subject-select select').selectOption(category);
+  const lessonList=root.locator('.cr-curriculum-roadmap .cr-days');
+  assert.equal(await lessonList.locator('.cr-day').count(),2,'Every ready lesson appears at once');
+  assert(await lessonList.evaluate(list=>getComputedStyle(list).display==='grid'&&list.scrollWidth<=list.clientWidth),'The mobile curriculum does not hide lessons behind a horizontal rail');
+  await lessonList.locator('.cr-day').last().click();
+  assert.equal(await root.locator('.cr-day-heading h3').textContent(),lastTitle,'The last lesson opens without waiting for any stored date');
+  assert(await root.locator('.cr-day-heading h3').evaluate(title=>document.activeElement===title),'Lesson selection moves keyboard focus to the selected lesson');
+  await root.getByRole('button',{name:'بازگشت به فهرست درس‌ها',exact:true}).click();
+  assert(await lessonList.locator('.cr-day.is-current').evaluate(button=>document.activeElement===button),'Returning from a lesson restores focus to its card');
+ }
+ assert.equal(JSON.stringify(states[owner].itemState),beforeLessonBrowsing,'Opening curriculum lessons does not write progress, notes or schedule data');
  for(const language of ['fa','en']){
   await page.evaluate(lang=>window.IntMedI18n.setLanguage(lang),language);
   for(const [category,titleFA,titleEN] of plainSubjects){await root.locator('.cr-subject-select select').selectOption(category);assert.equal(await root.locator('.cr-subject-select option[value="'+category+'"]').count(),1);assert.equal(await root.locator('.cr-subject-select option:checked').textContent(),language==='fa'?titleFA:titleEN);assert.equal(await root.locator('.cr-subject-plan').isEnabled(),true,'Every ready subject has its own planning entry');assert.equal(await root.locator('.cr-curriculum-hero h2').textContent(),language==='fa'?titleFA:titleEN);if(language==='en')assert(!/[\u0600-\u06ff]/.test(await root.locator('.cr-subject-navigation').innerText()),'Subject navigation is completely English');for(const width of [1440,390,320]){await page.setViewportSize({width,height:1000});await noOverflow('Subject navigation '+category+' '+language+' '+width);}}

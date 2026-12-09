@@ -52,6 +52,7 @@
   'درس و سؤال‌های تالیفی این جلسه پیش‌نویس آموزشی شخصی‌اند و تایید بالینی مستقل ندارند.':'This authored lesson and its questions are private educational drafts without independent clinical approval.',
   'بخش‌های جلسه':'Lesson sections','درس بالینی':'Clinical review','الگوریتم‌ها':'Algorithms','سناریوهای بورد':'Board-style cases','مرور سریع':'Quick recall','راهنماها و منابع':'Guidelines and sources',
   'درس این روز را مطالعه کردم؛ این علامت نمره آزمون نیست.':'I studied this lesson. This mark is not a practice-test score.',
+  'بازگشت به فهرست درس‌ها':'Back to lesson list','این درس را مطالعه کردم.':'I studied this lesson.',
   'برای دیدن آموزش شخصی، ورود و بارگیری اطلاعات حساب باید کامل شود.':'Finish signing in and loading your account to view your private learning space.',
   'آموزش شما آماده شروع است':'Your learning space is ready to begin',
   'هنوز برنامه شخصی در حساب شما ثبت نشده است. با آماده‌شدن دوره، درس‌ها و تمرین‌های همان دوره اینجا دیده می‌شوند.':'No personal course has been added to this account yet. Its lessons and practice will appear here when available.',
@@ -226,8 +227,8 @@
  }
  function plannedCompletion(course,day){var refs=sessionIds(day);return refs.length?refs.every(function(id){return (items()[prefix+'complete:'+course.id+':'+id]||{}).read===true;}):(items()[prefix+'complete:'+course.id+':plan-'+day.date]||{}).read===true;}
  function sourceLinks(){/* Provenance is retained in private metadata, outside the learner's prose. */}
- function renderHero(host,course){
-  if(course.kind==='curriculum'){var prepared=list(course.units).filter(function(unit){return !!resolveSession(items(),course,unit.sessionId);}).length,box=el('section',null,'cr-card cr-curriculum-hero');box.append(el('p','آموزش گام به گام','cr-eyebrow'),el('h2',displayCourseTitle(course)),el('p','درس را انتخاب کنید یا از منوی مباحث، برنامه شخصی بسازید.'),el('span',number.format(prepared)+' درس آماده','cr-review-badge'));host.append(box);return;}
+ function renderHero(host,course,availableDays){
+  if(course.kind==='curriculum'){var box=el('section',null,'cr-card cr-curriculum-hero');box.append(el('h2',displayCourseTitle(course)),el('p',number.format(availableDays.length)+' درس آماده'));host.append(box);return;}
   var days=list(course.days),done=days.filter(function(d){return plannedCompletion(course,d);}).length,remaining=daysBetween(today(),course.examDate);
   var hero=el('section',null,'cr-hero'),copy=el('div',null,'cr-hero-copy');copy.append(el('p','یادگیری فعال · مرور هدفمند','cr-eyebrow'),el('h2',displayCourseTitle(course)),el('p','هر روز یک مسیر روشن: درس، تصمیم بالینی، تمرین و مرور اشتباهات.','cr-hero-description'));
   var chips=el('div',null,'cr-hero-chips');chips.append(el('span',number.format(days.length)+' روز برنامه'),el('span',number.format(course.dailyMinutes||0)+' دقیقه در روز'),el('span',remaining==null?'تاریخ امتحان مشخص نشده':remaining>0?number.format(remaining)+' روز تا امتحان':remaining===0?'امروز روز امتحان است':'تاریخ امتحان گذشته است'));if(course.targetFirstPassDays)chips.append(el('span','هدف دور اول: '+number.format(course.targetFirstPassDays)+' روز'));copy.append(chips);
@@ -286,7 +287,33 @@
   list(course.planWarnings).forEach(function(warning){fold.append(el('p',typeof warning==='string'?warning:warning.message||'ظرفیت برنامه را بررسی کنید.','cr-plan-warning'));});host.append(fold);
  }
  function renderReferenceHeader(host,course){var card=sectionCard(course.title||'مطالعه تکمیلی','cr-reference-header');card.append(el('p','این مباحث تکمیلی مستقل از برنامه آزمون شما هستند و تاریخ، بودجه زمانی و پیشرفت برنامه اصلی را تغییر نمی‌دهند.'));host.append(card);}
- function renderRoadmap(host,course){var reference=course.kind==='reference',curriculum=course.kind==='curriculum',aside=el('aside',null,'cr-roadmap'+(reference?' cr-reference-roadmap':'')),header=el('div',null,'cr-section-heading');header.append(el('h3',reference?'مباحث تکمیلی':curriculum?'درس‌ها و گام‌های آموزش':'مسیر روزانه'),el('small',reference?'یک مبحث را انتخاب کنید':curriculum?'یک درس را انتخاب کنید':'گام بعدی را انتخاب کنید'));aside.append(header);var days=el('ol',null,'cr-days');list(course.days).forEach(function(day,index){var item=el('li'),complete=plannedCompletion(course,day),b=button('',function(){dayId=day.id;selectedSession='';section='review';render();},'cr-day'+(dayId===day.id?' is-current':'')+(complete?' is-complete':''));b.setAttribute('aria-pressed',String(dayId===day.id));b.append(el('span',complete?'✓':number.format(index+1),'cr-day-number'));var words=el('span',null,'cr-day-copy');words.append(el('strong',day.title||(reference?(english()?'Topic ':'مبحث '):'روز ')+number.format(index+1)),el('small',reference?'مطالعه اختیاری':curriculum?'مطالعه مفهومی و تمرین':shownDate(day.date)+' · '+number.format(day.minutes||course.dailyMinutes||0)+' دقیقه'));b.append(words);item.append(b);days.append(item);});aside.append(days);host.append(aside);}
+ function renderRoadmap(host,course,availableDays){
+  var reference=course.kind==='reference',curriculum=course.kind==='curriculum';
+  var aside=el('aside',null,'cr-roadmap'+(reference?' cr-reference-roadmap':curriculum?' cr-curriculum-roadmap':''));
+  var header=el('div',null,'cr-section-heading');
+  header.append(el('h3',reference?'مباحث تکمیلی':curriculum?'همه درس‌ها':'مسیر روزانه'));
+  if(!curriculum)header.append(el('small',reference?'یک مبحث را انتخاب کنید':'گام بعدی را انتخاب کنید'));
+  aside.append(header);
+  var days=el('ol',null,'cr-days');
+  availableDays.forEach(function(day,index){
+   var item=el('li'),complete=plannedCompletion(course,day);
+   var b=button('',function(){
+    dayId=day.id;selectedSession='';section='review';render();
+    if(curriculum){
+     var lesson=root.querySelector('.cr-lesson'),title=lesson&&lesson.querySelector('.cr-day-heading h3');
+     if(title){title.tabIndex=-1;title.focus({preventScroll:true});lesson.scrollIntoView({block:'start'});}
+    }
+   },'cr-day'+(dayId===day.id?' is-current':'')+(complete?' is-complete':''));
+   b.setAttribute('aria-pressed',String(dayId===day.id));
+   if(complete||!curriculum)b.append(el('span',complete?'✓':number.format(index+1),'cr-day-number'));
+   var words=el('span',null,'cr-day-copy');
+   var fallback=curriculum?(english()?'Lesson ':'درس '):reference?(english()?'Topic ':'مبحث '):'روز ';
+   words.append(el('strong',day.title||fallback+number.format(index+1)));
+   if(!curriculum)words.append(el('small',reference?'مطالعه اختیاری':shownDate(day.date)+' · '+number.format(day.minutes||course.dailyMinutes||0)+' دقیقه'));
+   b.append(words);item.append(b);days.append(item);
+  });
+  aside.append(days);host.append(aside);
+ }
  function renderCalendar(host,course,day){
   var calendar=global.IntMedClassroomCalendar,box=el('div',null,'cr-calendar-actions');
   if(!calendar||typeof calendar.googleUrl!=='function'||typeof calendar.download!=='function'){box.append(el('small','ابزار تقویم هنوز بارگیری نشده است. با باز کردن دوباره بخش آموزش می‌توانید تلاش کنید.'));host.append(box);return;}
@@ -323,7 +350,13 @@
  function renderUpdates(host,session){if(!list(session.updates).length)host.append(el('p','به‌روزرسانی مستقلی برای این جلسه ثبت نشده است.','cr-empty'));list(session.updates).forEach(function(part){var card=sectionCard(part.title,'cr-update'),kind=part.kind==='draft'?'پیش‌نویس؛ راهنمای نهایی نیست':part.kind==='final'?'راهنمای نهایی':'منبع تکمیلی';card.append(el('span',kind,'cr-review-badge'),el('p',part.text));sourceLinks(card,part.sourceIds,session);host.append(card);});}
  function renderNotes(host,course,session){var card=sectionCard('دفتر مرور این جلسه','cr-notes'),key=noteKey(course,session),local=localNoteKey(course,session),saved=items()[key]||{},label=el('label','اشتباه‌ها، نکات مبهم و سؤال‌هایی که باید بپرسید'),input=el('textarea');input.rows=5;input.maxLength=20000;input.setAttribute('data-user-content','');input.value=draftNotes[local]!==undefined?draftNotes[local]:text(saved.text);input.dataset.classroomNote=local;input.addEventListener('input',function(){draftNotes[local]=input.value;});label.append(input);card.append(label,button('ذخیره یادداشت شخصی',function(){var value=input.value;draftNotes[local]=value;save([[key,{text:value,updatedAt:stamp()}]],function(){if(draftNotes[local]===value)delete draftNotes[local];});}));host.append(card);}
  function renderDay(host,course,day){
-  var reference=course.kind==='reference',curriculum=course.kind==='curriculum',main=el('div',null,'cr-lesson'),heading=sectionCard(day.title,'cr-day-heading'),starting=validTime(day.startTime)?day.startTime:validTime(course.startTime)?course.startTime:'09:00',shownTime=english()?starting:starting.replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[Number(d)];});if(reference)heading.append(el('p','مطالعه اختیاری','cr-reference-note'));else if(curriculum)heading.append(el('p','مطالعه آزاد · قابل برنامه‌ریزی','cr-reference-note'));else heading.append(el('p',shownDate(day.date)+' · '+number.format(day.minutes||course.dailyMinutes||0)+' دقیقه مطالعه و تمرین · شروع '+shownTime+' تهران','cr-day-date'));
+  var reference=course.kind==='reference',curriculum=course.kind==='curriculum',main=el('div',null,'cr-lesson'),heading=sectionCard(day.title,'cr-day-heading'),starting=validTime(day.startTime)?day.startTime:validTime(course.startTime)?course.startTime:'09:00',shownTime=english()?starting:starting.replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[Number(d)];});
+  if(reference)heading.append(el('p','مطالعه اختیاری','cr-reference-note'));
+  else if(curriculum)heading.append(button('بازگشت به فهرست درس‌ها',function(){
+   var current=root.querySelector('.cr-curriculum-roadmap .cr-day.is-current');
+   if(current){current.focus({preventScroll:true});current.scrollIntoView({block:'center'});}
+  },'cr-link-button'));
+  else heading.append(el('p',shownDate(day.date)+' · '+number.format(day.minutes||course.dailyMinutes||0)+' دقیقه مطالعه و تمرین · شروع '+shownTime+' تهران','cr-day-date'));
   if(list(day.chapters).length)heading.append(el('p','فصل‌های فهرست شما: '+day.chapters.map(function(value){return typeof value==='number'?number.format(value):text(value);}).join(english()?', ':'، ')));
   var objectives=el('ul',null,'cr-objectives');list(day.objectives).forEach(function(o){objectives.append(el('li',o));});heading.append(objectives);var links=el('div',null,'cr-topic-links');list(day.topicIds).forEach(function(id){var topic=api.topics&&api.topics()[id];if(topic)links.append(button('باز کردن '+topicTitle(id,topic.label),function(){api.goto(id);},'cr-link-button'));});heading.append(links);main.append(heading);
   if(!reference&&!curriculum)renderCalendar(heading,course,day);
@@ -337,7 +370,7 @@
   if(english()&&session.translationMissing)main.append(el('p','The English lesson translation is not ready yet. The original Persian lesson and your study history are preserved.','cr-translation-note'));
   var nav=el('nav',null,'cr-section-nav');nav.setAttribute('aria-label',ui('بخش‌های جلسه'));[['review','درس بالینی'],['algorithms','الگوریتم‌ها'],['questions','سناریوهای بورد'],['flashcards','مرور سریع'],['updates','به‌روزرسانی‌های بالینی'],['figures','تصاویر']].forEach(function(pair){var b=button(pair[1],function(){section=pair[0];render();},'cr-section-button'+(section===pair[0]?' is-active':''));b.setAttribute('aria-pressed',String(section===pair[0]));nav.append(b);});main.append(nav);
   var body=el('div',null,'cr-session-body');if(section==='figures'){if(!list(session.figures).length)body.append(el('p','تصویری برای این جلسه ثبت نشده است.','cr-empty'));renderFigures(body,session);renderWorkshopMaterial(body,day,'images');}else if(section==='algorithms'){renderAlgorithms(body,session);renderWorkshopMaterial(body,day,'images');renderWorkshopMaterial(body,day,'kfPmp');}else if(section==='questions')renderQuestions(body,course,session);else if(section==='flashcards')renderCards(body,session);else if(section==='updates')renderUpdates(body,session);else renderReview(body,session);main.append(body);
-  renderRelated(main,course,session);var completion=el('label',null,'cr-completion'),check=el('input'),completeKey=prefix+'complete:'+course.id+':'+session.id;check.type='checkbox';check.checked=(items()[completeKey]||{}).read===true;check.addEventListener('change',function(){save([[completeKey,{read:check.checked,updatedAt:stamp()}]]);render();});completion.append(check,el('span',reference?'این مبحث را مطالعه کردم؛ این علامت نمره آزمون نیست.':'درس این روز را مطالعه کردم؛ این علامت نمره آزمون نیست.'));main.append(completion);renderNotes(main,course,session);host.append(main);
+  renderRelated(main,course,session);var completion=el('label',null,'cr-completion'),check=el('input'),completeKey=prefix+'complete:'+course.id+':'+session.id;check.type='checkbox';check.checked=(items()[completeKey]||{}).read===true;check.addEventListener('change',function(){save([[completeKey,{read:check.checked,updatedAt:stamp()}]]);render();});completion.append(check,el('span',reference?'این مبحث را مطالعه کردم؛ این علامت نمره آزمون نیست.':curriculum?'این درس را مطالعه کردم.':'درس این روز را مطالعه کردم؛ این علامت نمره آزمون نیست.'));main.append(completion);renderNotes(main,course,session);host.append(main);
  }
  function render(){
   if(!api)return;root=document.getElementById('classroomRoot');if(!root)return;
@@ -351,11 +384,24 @@
   var catalogue=courses(items(),historyCourseId).map(viewCourse),groups=subjectGroups(catalogue,api.topics&&api.topics()),course=catalogue.find(function(c){return c.id===courseId;})||defaultSubjectCourse(groups[0])||catalogue[0];root.replaceChildren();root.classList.add('intmed-classroom');root.setAttribute('data-i18n-content','');root.dir=english()?'ltr':'rtl';root.lang=language();renderTeachingCatalogue(root);
   if(!course){var empty=sectionCard('آموزش شما آماده شروع است');empty.append(el('p','هنوز برنامه شخصی در حساب شما ثبت نشده است. با آماده‌شدن دوره، درس‌ها و تمرین‌های همان دوره اینجا دیده می‌شوند.'));root.append(empty);return;}
   if(shouldPlan&&course.kind!=='reference'){var requestedGroup=groups.find(function(g){return g.courses.some(function(c){return c.id===course.id;});});if(requestedGroup){beginSubjectPlan(requestedGroup);return;}}
-  courseId=course.id;var days=list(course.days),day=days.find(function(d){return d.id===dayId;});if(!day){var due=days.filter(function(d){return d.date<=today();});day=due[due.length-1]||days[0];}if(!day){root.append(el('p',course.kind==='reference'?'هنوز مبحث تکمیلی در این مجموعه ثبت نشده است.':'برنامه این دوره هنوز روزبندی نشده است.','cr-empty'));return;}dayId=day.id;
+  courseId=course.id;var curriculum=course.kind==='curriculum',days=list(course.days);
+  if(curriculum){
+   var courseItems=items();
+   days=days.filter(function(d){
+    return sessionIds(d).some(function(id){var ref=resolveSession(courseItems,course,id);return ref&&list(ref.value.review).length;});
+   });
+  }
+  var day=days.find(function(d){return d.id===dayId;});
+  if(!day){
+   if(curriculum)day=days[0];
+   else{var due=days.filter(function(d){return d.date<=today();});day=due[due.length-1]||days[0];}
+  }
+  if(day)dayId=day.id;
   if(course.kind!=='reference')renderSubjectNavigation(root,groups,course);if(course.kind==='reference'&&catalogue.length>1){var label=el('label','انتخاب دوره','cr-course-select'),select=el('select');catalogue.forEach(function(c){var option=el('option',c.title||c.id);option.value=c.id;option.selected=c.id===course.id;select.append(option);});select.addEventListener('change',function(){courseId=select.value;if(courseId!==historyCourseId)historyCourseId='';dayId='';selectedSession='';render();});label.append(select);root.append(label);}
-  root.classList.toggle('is-reference-course',course.kind==='reference');if(course.kind==='reference')renderReferenceHeader(root,course);else{renderHero(root,course);if(course.kind!=='curriculum')renderSettings(root,course);}var statusBar=el('div',null,'cr-status-bar'),message=el('p',syncMessage,'cr-save-status');message.setAttribute('role','status');message.dataset.error=String(syncError);var retry=button('تلاش دوباره برای ذخیره',function(){save([]).then(function(ok){if(ok)render();});},'cr-link-button cr-sync-retry');retry.hidden=!syncError;statusBar.hidden=!syncMessage&&!syncError;statusBar.append(message,retry);root.append(statusBar);
-  var layout=el('div',null,'cr-layout');renderRoadmap(layout,course);renderDay(layout,course,day);root.append(layout);
-  if(global.requestAnimationFrame)global.requestAnimationFrame(function(){var current=root.querySelector('.cr-day.is-current'),rail=root.querySelector('.cr-days');if(current&&rail&&rail.scrollWidth>rail.clientWidth){var cardRect=current.getBoundingClientRect(),railRect=rail.getBoundingClientRect();if(cardRect.left<railRect.left||cardRect.right>railRect.right)rail.scrollBy({left:(cardRect.left+cardRect.width/2)-(railRect.left+railRect.width/2),behavior:'auto'});}});
+  root.classList.toggle('is-reference-course',course.kind==='reference');if(course.kind==='reference')renderReferenceHeader(root,course);else{renderHero(root,course,days);if(!curriculum)renderSettings(root,course);}var statusBar=el('div',null,'cr-status-bar'),message=el('p',syncMessage,'cr-save-status');message.setAttribute('role','status');message.dataset.error=String(syncError);var retry=button('تلاش دوباره برای ذخیره',function(){save([]).then(function(ok){if(ok)render();});},'cr-link-button cr-sync-retry');retry.hidden=!syncError;statusBar.hidden=!syncMessage&&!syncError;statusBar.append(message,retry);root.append(statusBar);
+  if(!day){root.append(el('p',course.kind==='reference'?'هنوز مبحث تکمیلی در این مجموعه ثبت نشده است.':curriculum?'متن این جلسه هنوز آماده نشده است.':'برنامه این دوره هنوز روزبندی نشده است.','cr-empty'));return;}
+  var layout=el('div',null,'cr-layout'+(curriculum?' cr-curriculum-layout':''));renderRoadmap(layout,course,days);renderDay(layout,course,day);root.append(layout);
+  if(!curriculum&&global.requestAnimationFrame)global.requestAnimationFrame(function(){var current=root.querySelector('.cr-day.is-current'),rail=root.querySelector('.cr-days');if(current&&rail&&rail.scrollWidth>rail.clientWidth){var cardRect=current.getBoundingClientRect(),railRect=rail.getBoundingClientRect();if(cardRect.left<railRect.left||cardRect.right>railRect.right)rail.scrollBy({left:(cardRect.left+cardRect.width/2)-(railRect.left+railRect.width/2),behavior:'auto'});}});
   if(focusKey){var next=root.querySelector('[data-classroom-note]');if(next&&next.dataset.classroomNote===focusKey){next.focus({preventScroll:true});next.setSelectionRange(selectionStart,selectionEnd);}}
   if(settingsFocus){var settingsInput=document.getElementById(settingsFocus);if(settingsInput)settingsInput.focus({preventScroll:true});}
  }
