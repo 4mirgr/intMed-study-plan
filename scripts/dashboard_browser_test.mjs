@@ -7,6 +7,19 @@ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeri
 let admin=false,profileWrites=0,stateWrites=0,adminUpdates=0,conversations=[];
 const profiles=[{id:owner,username:'owner',full_name:'کاربر آزمایشی',degree:'رزیدنت',email:'owner@example.com',approved:true,role:'user',province:'تهران',specialty:'پزشکی داخلی'},{id:other,username:'member',full_name:'کاربر دوم',role:'user',approved:true,email:'other@example.com'},{id:pending,username:'pending',role:'user',approved:false,rejected:false}];
 const states={[owner]:{itemState:{[topic]:{note:'یادداشت قبلی',status:'ضعیف'}},highlights:{[topic]:[{id:'stable-hl',quote:'متن مهم',note:'یادداشت هایلایت'}]},meta:{}},[other]:{itemState:{['activity:'+topic+':'+today]:{opens:5,seconds:120,lastOpenedAt:new Date().toISOString()},['favorite:'+topic]:{favorite:true}},highlights:{},meta:{}},[pending]:{itemState:{},highlights:{},meta:{}}};
+const examDay=new Date(Date.parse(today+'T12:00:00Z')+16*86400000).toISOString().slice(0,10);
+function curriculum(category,topicId,title,enTitle){const id='education-'+category+'-20261208',unit={id:'unit-01',title:'درس ساختگی',topicIds:[topicId],sessionId:'lesson-01',objectives:[],estimatedMinutes:90};return {id,kind:'curriculum',title,units:[unit],days:[{id:'unit-01',kind:'learn',date:null,title:'درس ساختگی',topicIds:[topicId],sessionId:'lesson-01',unitIds:[unit.id]}],i18n:{en:{title:enTitle,units:[{id:unit.id,title:'Synthetic lesson',objectives:[]}]}}};}
+const educationFixtures={
+ 'classroom:course:nephro-20261129':{id:'nephro-20261129',title:'آموزش نفرولوژی؛ دور اول۱۰روزه',examDate:examDay,dailyMinutes:210,units:[{id:'aki',topicIds:['nephro-aki']}],days:[{id:'day-01',date:today,title:'درس ساختگی کلیه',topicIds:['nephro-aki']}],i18n:{en:{title:'Nephrology training: first pass',days:[{id:'day-01',title:'Synthetic renal lesson'}]}}},
+ 'classroom:course:education-nephro-20261208':curriculum('nephro','nephro-aki','آموزش جامع نفرولوژی: از تصمیم بالینی تا تمرین','Comprehensive nephrology teaching'),
+ 'classroom:course:education-gi-20261208':curriculum('gi','gi-cirrhosis','آموزش مفهومی گوارش و کبد','Conceptual gastroenterology teaching'),
+ 'classroom:course:education-endo-20261208':curriculum('endo','endo-diabetes-tx','آموزش مفهومی غدد و متابولیسم','Conceptual endocrine teaching'),
+ 'classroom:course:education-pulm-20261208':curriculum('pulm','pulm-copd','آموزش مفهومی ریه','Conceptual lung teaching'),
+ 'classroom:course:custom-renal':{id:'custom-renal',kind:'learning',title:'برنامه شیفت شب من',examDate:examDay,dailyMinutes:45,units:[{id:'aki',topicIds:['nephro-aki']}],days:[],i18n:{en:{title:'My night-shift plan'}}},
+ 'classroom:course:custom-mixed':{id:'custom-mixed',kind:'learning',title:'برنامه ترکیبی من',examDate:examDay,dailyMinutes:60,units:[{id:'mixed',topicIds:['nephro-aki','gi-cirrhosis']}],days:[],i18n:{en:{title:'My mixed plan'}}},
+ 'classroom:course:hidden-workshop':{id:'hidden-workshop',kind:'reference',contentHome:'workshop',title:'مرجع خصوصی',days:[]}
+};
+Object.assign(states[owner].itemState,educationFixtures);const courseOriginals=JSON.stringify(educationFixtures);
 const page=await browser.newPage({ignoreHTTPSErrors:process.env.INTMED_SELF_SIGNED_TEST==='1',viewport:{width:390,height:844}});await page.clock.install({time:new Date()});
 await page.addInitScript(id=>localStorage.setItem('intmed_supabase_session',JSON.stringify({access_token:'test-token',user:{id,email:'owner@example.com'}})),owner);
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -55,6 +68,27 @@ try{
  await row.locator('.mcq-block').first().locator('.mcq-opt').nth(payload.mcq[0].correctIndex).click();await page.waitForTimeout(700);
  assert.equal(states[owner].itemState['quiz:'+topic+':'+payload.mcq[0].id].firstCorrect,true);
  await page.locator('#tabBtnDashboard').click();assert.ok((await page.locator('#studyQuizSummary').textContent()).includes('۱۰۰'));assert.ok((await page.locator('#studyMetrics').textContent()).includes('۱'));assert.equal(await page.locator('#studyTagged [data-insight-topic]').count(),1);
+ const teaching=page.locator('#classroomDashboardPlans');
+ assert.equal(await teaching.locator('[data-education-subject=nephro]').count(),1,'The exam plan and full nephrology library form one subject card');
+ assert.deepEqual(await teaching.locator('article > h4').allTextContents(),['نفرولوژی','گوارش و کبد','غدد و متابولیسم','ریه','برنامه ترکیبی من']);
+ assert.doesNotMatch(await teaching.innerText(),/آموزش (?:جامع|مفهومی)|undefined/,'Builtin headings are short and templates do not invent exam values');
+ assert.match(await teaching.locator('[data-education-subject=nephro]').innerText(),/برنامه شیفت شب من/,'The custom plan name is retained inside the subject');
+ for(const category of ['gi','endo','pulm']){const card=teaching.locator('[data-education-subject='+category+']');assert.equal(await card.locator('[data-education-schedule]').count(),1);assert.equal(await card.locator('.classroom-dashboard-plan').count(),0,'Undated curricula are not personal schedules');assert.doesNotMatch(await card.innerText(),/آزمون:|روزانه|undefined|۰ دقیقه/);}
+ await page.evaluate(()=>window.IntMedI18n.setLanguage('en'));
+ assert.deepEqual(await teaching.locator('article > h4').allTextContents(),['Nephrology','Gastroenterology and liver','Endocrinology and metabolism','Pulmonology','My mixed plan']);
+ assert.doesNotMatch(await teaching.innerText(),/[\u0600-\u06ff]/,'Authored subject/planning display is completely English');
+ await page.evaluate(()=>window.IntMedI18n.setLanguage('fa'));
+ // Load the lazy module once, then observe dashboard navigation arguments only.
+ await page.locator('#tabBtnClassroom').click();await page.waitForFunction(()=>!!window.IntMedClassroom);
+ await page.evaluate(()=>{window.__dashboardLearningOpens=[];window.__dashboardOriginalOpen=window.IntMedClassroom.open;window.IntMedClassroom.open=options=>window.__dashboardLearningOpens.push(options);});
+ await page.locator('#tabBtnDashboard').click();
+ await teaching.locator('[data-education-schedule=education-gi-20261208]').click();
+ assert.deepEqual(await page.evaluate(()=>window.__dashboardLearningOpens.at(-1)),{courseId:'education-gi-20261208',planning:true},'Subject planning targets the selected library without a fabricated schedule');
+ await page.locator('#tabBtnDashboard').click();await teaching.locator('[data-education-manage=nephro-20261129]').click();
+ assert.deepEqual(await page.evaluate(()=>window.__dashboardLearningOpens.at(-1)),{courseId:'nephro-20261129',settings:true},'The original exam plan remains the settings target');
+ await page.locator('#tabBtnDashboard').click();
+ assert.equal(JSON.stringify(Object.fromEntries(Object.keys(educationFixtures).map(key=>[key,states[owner].itemState[key]]))),courseOriginals,'Reading/grouping/planning navigation never rewrites any course');
+ await page.evaluate(()=>window.IntMedClassroom.open=window.__dashboardOriginalOpen);
  await page.locator('#planDateOpen').click();assert.equal(await page.locator('#planDate').getAttribute('aria-expanded'),'true');assert.ok(await page.locator('.persian-calendar-day').count()>=29);await page.locator('.persian-calendar-day.selected').click();assert.equal(await page.locator('#planDate').getAttribute('aria-expanded'),'false');assert.match(await page.locator('#planDate').inputValue(),/^[۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2}$/);
  const clock=page.locator('#planStartTime');
  assert.equal(await clock.locator('option:checked').allTextContents().then(values=>values.join(':')),'۰۹:۰۰');

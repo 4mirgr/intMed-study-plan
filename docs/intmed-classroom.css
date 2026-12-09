@@ -75,3 +75,12 @@
 @media(max-width:680px){.cr-catalogue-topic{flex-wrap:wrap;gap:9px;padding:12px}.cr-catalogue-topic-actions{max-width:none;width:100%;justify-content:flex-start;padding-inline-start:29px;box-sizing:border-box}.cr-catalogue-topic-actions .cr-button{width:auto}.cr-catalogue-planner{grid-template-columns:1fr}.cr-catalogue-subject>summary{font-size:.87rem;padding:12px}.cr-catalogue-copy strong{font-size:.8rem}}
 .cr-lesson{scroll-margin-block-start:calc(var(--intmed-header-height,220px) + 16px)}
 .cr-catalogue-lessons{min-width:0;max-width:100%;text-align:start}.cr-catalogue-lessons>summary{list-style-position:inside;cursor:pointer;font-size:.74rem;box-sizing:border-box}.cr-catalogue-lesson-entry{display:flex;flex-wrap:wrap;gap:3px 8px;padding:8px 0;border-block-end:1px solid var(--border)}.cr-catalogue-lesson-entry>.cr-link-button:first-child{flex-basis:100%;text-align:start;font-weight:600;line-height:1.9;overflow-wrap:anywhere}.cr-catalogue-lesson-entry:last-child{border-block-end:0}
+
+/* One subject entry combines its lesson library and private schedules. */
+.cr-subject-navigation{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);align-items:end;gap:14px;margin-block:0 20px;padding:16px;border:1px solid var(--border-strong);border-radius:18px;background:var(--surface-2);min-width:0}
+.cr-subject-select,.cr-plan-select{display:grid;gap:7px;min-width:0;color:var(--ink-dim);font-size:.8rem;line-height:1.8}.cr-subject-select select,.cr-plan-select select{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600}
+.cr-subject-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0}.cr-subject-actions .cr-button{flex:1 1 125px;min-height:46px;padding:9px 12px;font-size:.8rem;white-space:normal}.cr-subject-mode.is-active{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}.cr-subject-plan{font-weight:700}.cr-plan-select{grid-column:1/-1}.cr-subject-plan-note{font-size:.78rem!important;color:var(--accent-ink)}
+@media(min-width:681px){.cr-catalogue-planner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.cr-subject-navigation{grid-template-columns:1fr;padding:14px;gap:12px}.cr-subject-actions .cr-button{flex-basis:100px}.cr-subject-select select{font-size:.9rem}.cr-subject-navigation .cr-button{width:auto}}
+
+.cr-subject-navigation:not(.has-subject-selector) .cr-subject-actions{grid-column:1/-1}

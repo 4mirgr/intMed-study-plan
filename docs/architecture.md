@@ -240,3 +240,15 @@ IDs. The existing nephro exam plan remains the default. Prepared courses current
 in the confirmed owner's private bucket as authored drafts; adding UI catalogue entries
 does not publish uploaded source material or imply physician review. Full English display
 overlays translate authored content while user-entered names/notes retain their values.
+
+### Subject navigation and existing plans (2026-12-09)
+
+Education exposes one subject entry per taxonomy category with short display names.
+The original nephrology exam plan and the expanded nephrology library belong to the
+same subject. All Lessons and My Plans are views within it, not duplicate subjects.
+Grouping is read-only: raw course/session IDs, schedules, notes and locked attempts
+remain intact. Internal teaching lookup still sees every source course and deduplicates
+actual session references, so electrolyte, glomerular and guideline-update lessons are
+not lost. Each subject can preselect its ready units in the existing planner; only an
+explicit submit creates a separate schedule. Undated libraries never display fake exam
+dates or zero-minute daily budgets. Custom plan names remain user content.

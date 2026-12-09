@@ -135,20 +135,51 @@
     });if(!tasks.length)empty(root,'مباحث را همراه تاریخ و زمان به برنامهٔ شخصی خود اضافه کنید.');
     var classroom=document.getElementById('classroomDashboardPlans');
     if(!classroom){classroom=document.createElement('section');classroom.id='classroomDashboardPlans';classroom.className='neon-panel';root.closest('section').after(classroom);}
-    classroom.replaceChildren();var heading=document.createElement('h3');heading.textContent='برنامه‌های آموزش';classroom.append(heading);
-    var courses=Object.keys(b.itemState).filter(function(key){return key.indexOf('classroom:course:')===0;}).map(function(key){return b.itemState[key];}).filter(function(course){return course&&course.id&&course.kind!=='reference'&&Array.isArray(course.days);});
-    if(!courses.length)empty(classroom,'دوره آموزشی شما پس از تنظیم در آموزش، اینجا نیز نمایش داده می‌شود.');
-    function learningDayTitle(course,day,overlay,english){
-      if(!english)return day.title;
-      if(day.kind==='consolidate')return 'First-pass consolidation and mixed practice';
-      var refs=day.kind==='review'?day.reviewUnitIds:day.unitIds;
-      if(Array.isArray(refs)&&refs.length)return (day.kind==='review'?'Targeted review: ':'')+refs.map(function(id){var unit=(overlay.units||[]).find(function(u){return u.id===id;});return unit&&unit.title&&!/[\u0600-\u06ff]/.test(unit.title)?unit.title:'Study section';}).join(' · ');
-      var translated=(overlay.days||[]).find(function(d){return d.id===day.id;});return translated&&translated.title&&!/[\u0600-\u06ff]/.test(translated.title)?translated.title:day.kind==='review'?'Targeted review':'Scheduled study';
+    var english=global.IntMedI18n&&global.IntMedI18n.language()==='en';
+    function label(fa,en){return english?en:fa;}
+    function count(value){return new Intl.NumberFormat(english?'en-US':'fa-IR').format(Math.max(0,Number(value)||0));}
+    function text(value){return typeof value==='string'?value:'';}
+    function list(value){return Array.isArray(value)?value:[];}
+    function date(value){if(typeof value!=='string'||!/^\d{4}-\d\d-\d\d$/.test(value))return false;var parsed=Date.parse(value+'T12:00:00Z');return Number.isFinite(parsed)&&new Date(parsed).toISOString().slice(0,10)===value;}
+    function title(course){var overlay=course.i18n&&course.i18n.en||{};return english?overlay.title||course.title||'Your learning plan':course.title||'برنامه من';}
+    var names={nephro:['نفرولوژی','Nephrology'],gi:['گوارش و کبد','Gastroenterology and liver'],endo:['غدد و متابولیسم','Endocrinology and metabolism'],pulm:['ریه','Pulmonology']},groups=Object.create(null),topicMap=api.topics();
+    function subject(course){
+      var found=Object.create(null);list(course.units).concat(list(course.days)).forEach(function(unit){list(unit.topicIds).forEach(function(id){var topic=topicMap[id],category=topic&&topic.catId||text(id).split('-')[0];if(category)found[category]=true;});});
+      var ids=Object.keys(found);if(ids.length===1)return ids[0];if(ids.length>1)return 'plan:'+course.id;
+      var builtin=course.id==='nephro-20261129'?'nephro':/^education-([a-z]+)-[0-9]{8}$/.exec(text(course.id));return typeof builtin==='string'?builtin:builtin?builtin[1]:'plan:'+course.id;
     }
-    courses.forEach(function(course){var english=global.IntMedI18n&&global.IntMedI18n.language()==='en',overlay=english&&course.i18n&&course.i18n.en||{};var card=document.createElement('article');card.className='annotation-card';var title=document.createElement('h4');title.textContent=overlay.title||(english?'Your learning plan':course.title||'برنامه آموزشی');var summary=document.createElement('p');summary.textContent='آزمون: '+(global.IntMedDateTime?global.IntMedDateTime.formatDate(course.examDate,{month:'short'}):course.examDate)+' · روزانه '+number(course.dailyMinutes||0)+' دقیقه';card.append(title,summary);
-      var pending=course.days.filter(function(day){return day.date>=today;}).slice(0,3);pending.forEach(function(day){var row=document.createElement('button');row.type='button';row.className='secondary-action';row.textContent=(global.IntMedDateTime?global.IntMedDateTime.formatDate(day.date,{month:'short'}):day.date)+' · '+learningDayTitle(course,day,overlay,english);row.addEventListener('click',function(){if(api.openClassroom)api.openClassroom({courseId:course.id,dayId:day.id});});card.append(row);});
-      var manage=document.createElement('button');manage.type='button';manage.className='profile-save-btn';manage.textContent='مدیریت تاریخ، زمان و برنامه';manage.addEventListener('click',function(){if(api.openClassroom)api.openClassroom({courseId:course.id,settings:true});});card.append(manage);classroom.append(card);
+    function builtin(course){return course.id==='nephro-20261129'||/^education-[a-z]+-[0-9]{8}$/.test(text(course.id));}
+    function subjectTitle(id,course){if(names[id])return names[id][english?1:0];var topic=Object.keys(topicMap).map(function(k){return topicMap[k];}).find(function(t){return t.catId===id;}),value=topic&&topic.categoryLabel;return value?(english&&global.IntMedI18n?global.IntMedI18n.t(value):value):title(course);}
+    function openButton(parent,caption,options,attribute){var button=document.createElement('button');button.type='button';button.className='secondary-action';button.textContent=caption;button.dataset[attribute]=options.courseId;button.addEventListener('click',function(){if(api.openClassroom)api.openClassroom(options);});parent.append(button);return button;}
+    classroom.setAttribute('data-i18n-content','');classroom.replaceChildren();var heading=document.createElement('h3');heading.textContent=label('آموزش','Learning');classroom.append(heading);
+    var courses=Object.keys(b.itemState).filter(function(key){return key.indexOf('classroom:course:')===0;}).map(function(key){return b.itemState[key];}).filter(function(course){return course&&course.id&&course.kind!=='reference'&&course.contentHome!=='workshop'&&Array.isArray(course.days);});
+    courses.forEach(function(course){var id=subject(course),group=groups[id]||(groups[id]={id:id,label:subjectTitle(id,course),curricula:[],plans:[]});(course.kind==='curriculum'?group.curricula:group.plans).push(course);});
+    var order=['nephro','gi','endo','pulm'];
+    Object.keys(groups).sort(function(a,c){var first=order.indexOf(a),second=order.indexOf(c);return (first<0?100:first)-(second<0?100:second)||a.localeCompare(c);}).forEach(function(id){
+      var group=groups[id],card=document.createElement('article');card.className='annotation-card';card.dataset.educationSubject=id;var heading=document.createElement('h4');heading.textContent=group.label;card.append(heading);
+      var library=group.curricula.find(function(c){return c.id.indexOf('education-'+id+'-')===0;})||group.curricula[0];
+      if(library){var summary=document.createElement('p');summary.className='classroom-library-summary';summary.textContent=count(list(library.units).length||library.days.length)+' '+label('بخش آموزشی','study units');card.append(summary);var actions=document.createElement('div');actions.className='study-tag-controls';openButton(actions,label('درس‌ها و مباحث','Lessons and topics'),{courseId:library.id},'educationLibrary');openButton(actions,label('برنامه‌ریزی این بخش','Plan this subject'),{courseId:library.id,planning:true},'educationSchedule');card.append(actions);}
+      group.plans.sort(function(a,c){return Number(c.id==='nephro-20261129')-Number(a.id==='nephro-20261129');}).forEach(function(course){
+        var section=document.createElement('section');section.className='classroom-dashboard-plan';section.dataset.educationPlan=course.id;var overlay=english&&course.i18n&&course.i18n.en||{};
+        if(!id.startsWith('plan:')||library){var name=document.createElement('h5');name.textContent=builtin(course)?label('برنامه فعلی','Current plan'):title(course);if(!builtin(course))name.setAttribute('data-user-content','');section.append(name);}
+        var summary=document.createElement('p'),parts=[];
+        if(date(course.examDate))parts.push(label('آزمون: ','Exam: ')+(global.IntMedDateTime?global.IntMedDateTime.formatDate(course.examDate,{month:'short'}):course.examDate));
+        if(Number(course.dailyMinutes)>0)parts.push(label('روزانه ','')+count(course.dailyMinutes)+label(' دقیقه',' min/day'));
+        summary.textContent=parts.join(' · ')||label('زمان‌بندی هنوز تنظیم نشده است.','A schedule has not been set yet.');section.append(summary);
+        var pending=course.days.filter(function(entry){return date(entry.date)&&entry.date>=today;}).slice(0,3);
+        pending.forEach(function(entry){var refs=entry.kind==='review'?entry.reviewUnitIds:entry.unitIds,dayTitle;
+          if(!english)dayTitle=entry.title;
+          else if(entry.kind==='consolidate')dayTitle='First-pass consolidation and mixed practice';
+          else if(list(refs).length)dayTitle=(entry.kind==='review'?'Targeted review: ':'')+refs.map(function(key){var unit=list(overlay.units).find(function(u){return u.id===key;});return unit&&unit.title&&!/[\u0600-\u06ff]/.test(unit.title)?unit.title:'Study section';}).join(' · ');
+          else{var translated=list(overlay.days).find(function(d){return d.id===entry.id;});dayTitle=translated&&translated.title&&!/[\u0600-\u06ff]/.test(translated.title)?translated.title:entry.kind==='review'?'Targeted review':'Scheduled study';}
+          openButton(section,(global.IntMedDateTime?global.IntMedDateTime.formatDate(entry.date,{month:'short'}):entry.date)+' · '+dayTitle,{courseId:course.id,dayId:entry.id},'educationDay');
+        });
+        openButton(section,label('مدیریت تاریخ، زمان و برنامه','Manage date, time and plan'),{courseId:course.id,settings:true},'educationManage');card.append(section);
+      });
+      if(!group.plans.length){var emptyPlan=document.createElement('p');emptyPlan.textContent=label('هنوز برنامه شخصی برای این بخش تنظیم نشده است.','No personal plan has been set for this subject yet.');card.append(emptyPlan);}
+      classroom.append(card);
     });
+    if(!courses.length)empty(classroom,label('دوره آموزشی شما پس از تنظیم در آموزش، اینجا نیز نمایش داده می‌شود.','Your learning plan will also appear here after you set it up in Learning.'));
   }
   function savePlan(event){
     event.preventDefault();if(!api.ready())return;

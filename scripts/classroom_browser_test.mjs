@@ -245,12 +245,49 @@ try{
  await root.locator('.cr-section-button').nth(2).click();assert.equal(await root.locator('.cr-question').count(),5,'Referenced source lesson remains fully usable');
  await page.evaluate(()=>window.IntMedI18n.setLanguage('en'));assert.match(await root.locator('.cr-question-stem').first().textContent(),/Synthetic scenario/);
  assert.equal(JSON.stringify(states[owner].itemState[sessionKey]),originalSession,'Cross-subject planning preserves source lesson bytes');
- await root.locator('.cr-course-select select').selectOption('fixture-gi');await root.locator('.cr-curriculum-hero').waitFor();
+ await root.locator('.cr-subject-select select').selectOption('gi');await root.locator('.cr-curriculum-hero').waitFor();
  assert.equal(await root.locator('.cr-settings,.cr-calendar-actions').count(),0,'An unscheduled curriculum cannot display exam settings or create calendar actions');
  assert(!/exam|days until|scheduled days|Tehran start/i.test(await root.locator('.cr-curriculum-hero').textContent()),'A template does not invent an exam or schedule');
  assert.match(await root.locator('.cr-day-heading h3').textContent(),/Ascites/);
  await root.getByRole('button',{name:'Images',exact:true}).click();assert.equal(await root.locator('.cr-related-workshop').count(),1,'Teaching images can be reviewed through the existing Workshop');
  await root.locator('.cr-related-workshop button').click();await page.locator('[data-topic-id="gi-ascites"] .learn-panel.open').waitFor();
+
+ // Duplicate stored nephrology records become one subject; source records and
+ // locked attempts remain addressable through their original IDs/deep links.
+ const renalLibrary={...course,id:'education-nephro-20261208',kind:'curriculum',title:'آموزش جامع نفرولوژی؛ از تصمیم بالینی تا تمرین',units:units.slice(0,2),days:[],sessionRefs:{'unit-1':{courseId:course.id,sessionId:session.id},'unit-2':{courseId:'fixture-renal-extra',sessionId:'renal-extra'}},i18n:{en:{title:'Comprehensive nephrology learning',units:course.i18n.en.units.slice(0,2)}}};
+ renalLibrary.days=renalLibrary.units.map(unit=>({id:unit.id,title:unit.title,unitIds:[unit.id],kind:'learn',sessionId:unit.sessionId,sessionIds:[unit.sessionId],topicIds:unit.topicIds,objectives:unit.objectives,date:null}));
+ states[owner].itemState['classroom:course:'+renalLibrary.id]=renalLibrary;
+ states[owner].itemState['classroom:session:fixture-renal-extra:renal-extra']={...session,id:'renal-extra',courseId:'fixture-renal-extra',title:'درس دوم نفرولوژی',i18n:{en:{...session.i18n.en,title:'Second nephrology lesson'}}};
+ const personalRenal={...course,id:'nephro-20261129',title:'آموزش نفرولوژی: دور اول ۱۰روزه',sessionRefs:{'unit-1':{courseId:course.id,sessionId:session.id}}};states[owner].itemState['classroom:course:'+personalRenal.id]=personalRenal;
+ const plainSubjects=[['nephro','نفرولوژی','Nephrology'],['gi','گوارش و کبد','Gastroenterology and hepatology'],['endo','غدد و متابولیسم','Endocrinology and metabolism'],['pulm','ریه','Pulmonology']];
+ for(const [category,titleFA,titleEN] of plainSubjects.filter(s=>['endo','pulm'].includes(s[0]))){const topic=category==='endo'?'endo-diabetes-tx':'pulm-asthma',id='education-'+category+'-20261208',unit={id:category+'-u1',sessionId:category+'-s1',title:titleFA,topicIds:[topic],objectives:[],chapters:[],estimatedMinutes:90};states[owner].itemState['classroom:course:'+id]={id,kind:'curriculum',title:'آموزش مفهومی '+titleFA,units:[unit],days:[{id:unit.id,title:titleFA,unitIds:[unit.id],kind:'learn',sessionId:unit.sessionId,sessionIds:[unit.sessionId],topicIds:unit.topicIds,objectives:[],date:null}],i18n:{en:{title:'Conceptual '+titleEN,units:[{id:unit.id,title:titleEN,objectives:[]}]}}};states[owner].itemState['classroom:session:'+id+':'+unit.sessionId]={...session,id:unit.sessionId,courseId:id,title:titleFA,i18n:{en:{...session.i18n.en,title:titleEN}}};}
+ // Use a built-in ID for the previously tested GI library too.
+ const builtInGI={...giCourse,id:'education-gi-20261208',sessionRefs:{[giUnit.sessionId]:{courseId:giCourse.id,sessionId:giUnit.sessionId},[giSecondUnit.sessionId]:{courseId:giCourse.id,sessionId:giSecondUnit.sessionId}}};states[owner].itemState['classroom:course:'+builtInGI.id]=builtInGI;
+ // Both GI source records remain available to the readiness resolver; the subject
+ // chooser still gets a single GI option, just like the two nephrology records.
+ await page.reload();await flush();await header();await page.locator('#tabBtnClassroom').click();await root.locator('.cr-curriculum-hero').waitFor();await page.evaluate(()=>window.IntMedI18n.setLanguage('fa'));
+ assert.equal(await root.locator('.cr-subject-select option[value="nephro"]').count(),1,'One nephrology subject combines the stored exam plan and curriculum');
+ assert.equal(await root.locator('.cr-curriculum-hero h2').textContent(),'نفرولوژی');assert.equal(await root.locator('.cr-day').count(),2,'The subject library includes the additional lesson');
+ const protectedRenal=JSON.stringify(states[owner].itemState['classroom:course:nephro-20261129']);
+ await root.locator('[data-study-view="plans"]').click();await root.locator('.cr-hero').waitFor();assert.equal(await root.locator('.cr-hero h2').textContent(),'نفرولوژی');assert.equal(await root.locator('.cr-day').count(),16,'Original scheduled learning and review days stay available');
+ await page.evaluate(()=>window.IntMedClassroom.open({courseId:'nephro-20261129',dayId:'day-01'}));assert.equal(await root.locator('.cr-hero').count(),1,'An existing plan deep link opens that plan');
+ await root.locator('[data-study-view="lessons"]').click();assert.equal(await root.locator('.cr-curriculum-hero h2').textContent(),'نفرولوژی');
+ assert.equal(JSON.stringify(states[owner].itemState['classroom:course:nephro-20261129']),protectedRenal,'Browsing the merged subject never rewrites the saved exam timetable');
+ for(const language of ['fa','en']){
+  await page.evaluate(lang=>window.IntMedI18n.setLanguage(lang),language);
+  for(const [category,titleFA,titleEN] of plainSubjects){await root.locator('.cr-subject-select select').selectOption(category);assert.equal(await root.locator('.cr-subject-select option[value="'+category+'"]').count(),1);assert.equal(await root.locator('.cr-subject-select option:checked').textContent(),language==='fa'?titleFA:titleEN);assert.equal(await root.locator('.cr-subject-plan').isEnabled(),true,'Every ready subject has its own planning entry');assert.equal(await root.locator('.cr-curriculum-hero h2').textContent(),language==='fa'?titleFA:titleEN);if(language==='en')assert(!/[\u0600-\u06ff]/.test(await root.locator('.cr-subject-navigation').innerText()),'Subject navigation is completely English');for(const width of [1440,390,320]){await page.setViewportSize({width,height:1000});await noOverflow('Subject navigation '+category+' '+language+' '+width);}}
+ }
+ await page.evaluate(()=>window.IntMedClassroom.open({courseId:'education-endo-20261208',planning:true}));assert.equal(await root.locator('.cr-catalogue').getAttribute('open'),'','A dashboard planning deep link opens the planner');assert((await root.locator('[data-teaching-topic]:checked').evaluateAll(nodes=>nodes.map(n=>n.dataset.teachingTopic))).every(id=>id.startsWith('endo-')),'A dashboard planning deep link preselects only the requested subject');
+ await page.evaluate(()=>window.IntMedI18n.setLanguage('fa'));await flush();const beforeScopedPlans=JSON.stringify(states[owner].itemState),priorScopedKeys=new Set(Object.keys(states[owner].itemState));
+ for(const [category,titleFA] of plainSubjects){
+  await root.locator('.cr-subject-select select').selectOption(category);await root.locator('.cr-subject-plan').click();
+  const selectedTopicIds=await root.locator('[data-teaching-topic]:checked').evaluateAll(nodes=>nodes.map(n=>n.dataset.teachingTopic));assert(selectedTopicIds.length>0);assert(selectedTopicIds.every(id=>id.startsWith(category+'-')||category==='nephro'&&id==='rhabdo-myopathy'),'Subject planning only preselects its own scope');
+  const scoped=root.locator('.cr-catalogue-planner');await scoped.locator('input[type="date"]').fill('2026-12-20');await scoped.locator('input[type="number"]').fill('120');await scoped.locator('input[type="time"]').fill('18:15');await scoped.locator('button[type="submit"]').click();await root.locator('.cr-hero').waitFor();await flush();
+  assert.equal(await root.locator('.cr-hero h2').textContent(),titleFA);
+ }
+ const addedScoped=Object.entries(states[owner].itemState).filter(([key])=>!priorScopedKeys.has(key));assert.equal(addedScoped.length,4,'Four subjects each create an independent plan');
+ for(const [key,value]of addedScoped){assert(key.startsWith('classroom:course:study-'));assert.equal(value.startTime,'18:15');assert.equal(value.dailyMinutes,120);assert.equal(value.examDate,'2026-12-20');assert(Object.keys(value.sessionRefs).length>0);assert(!JSON.stringify(value).includes('Synthetic text with no personal information'),'Only metadata and references are stored');}
+ const afterScoped=JSON.parse(beforeScopedPlans);for(const [key,value]of addedScoped)afterScoped[key]=value;assert.equal(JSON.stringify(states[owner].itemState),JSON.stringify(afterScoped),'Scoped scheduling preserves every prior lesson, timetable, frozen answer and note');
 
  assert.equal(JSON.stringify(states[other]),otherBefore,'Unrelated account changed');assert(writes>=4);assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);assert.deepEqual(audit,[],'Untranslated visible UI: '+JSON.stringify(audit));
  console.log('Learning browser passed: lazy assets, lower navigation, aligned bilingual plan fields/fonts, five bilingual questions and preserved choices, saved notes, replan/calendar export, dashboard links, profile controls, 320/390px layout and private source preservation.');

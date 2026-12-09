@@ -98,3 +98,18 @@ assert.deepEqual(Array.from(allAki.englishUnits,unit=>unit.title),['Kidney lesso
 assert.equal(JSON.stringify(multiState),multiBefore,'complete topic selection preserves every source course and session');
 assert.equal(JSON.stringify(catalogueState),multiBeforeBase,'shared baseline remains untouched');
 console.log('Multi-lesson topic coverage passed: all units and guideline updates included, alias deduplication and stable teaching sequence.');
+
+// A subject is a presentation group, never a destructive merge of persisted plans.
+const examCourse={...sourceCourse,id:'nephro-20261129',title:'آموزش نفرولوژی؛ دور اول',days:[{id:'d1',sessionId:'s1',topicIds:['nephro-aki']}]};
+const curriculumCourse={...sourceCourse,id:'education-nephro-20261208',kind:'curriculum',title:'آموزش جامع نفرولوژی',units:[...sourceCourse.units,secondUnit],days:[{id:'d1',sessionId:'s1',topicIds:['nephro-aki']},{id:'d3',sessionId:'s3',topicIds:['nephro-aki']}]};
+const subjectInput=[examCourse,curriculumCourse,giCourse,{id:'workshop-reference',kind:'reference',days:[],units:sourceCourse.units}];
+const subjectBefore=JSON.stringify(subjectInput),subjectMenu=model.subjectGroups(subjectInput,topicMap);
+assert.deepEqual(Array.from(subjectMenu,g=>g.id),['nephro','gi']);
+assert.equal(subjectMenu[0].courses.length,2,'one nephrology entry retains both underlying source records');
+assert.equal(subjectMenu[0].curricula.length,1);assert.equal(subjectMenu[0].plans[0].id,'nephro-20261129');
+assert.equal(model.displayCourseTitle(examCourse),'نفرولوژی');assert.equal(model.displayCourseTitle(curriculumCourse),'نفرولوژی');
+const localizedBuiltin=model.viewCourse(curriculumCourse);assert.equal(localizedBuiltin.title,'نفرولوژی');assert.equal(curriculumCourse.title,'آموزش جامع نفرولوژی','A plain display title never changes stored authoring metadata');
+language='en';assert.equal(model.displayCourseTitle(curriculumCourse),'Nephrology');assert.equal(model.displayCourseTitle({id:'education-gi-20261208',title:'long'}),'Gastroenterology and hepatology');language='fa';
+assert.equal(JSON.stringify(subjectInput),subjectBefore,'subject grouping does not rewrite IDs, lessons or saved timetables');
+assert.equal(model.subjectGroups([{...sourceCourse,id:'mixed',units:[...sourceCourse.units,...giCourse.units]}],topicMap)[0].id,'mixed','cross-subject plans remain available separately from subject libraries');
+console.log('Subject grouping passed: one visible nephrology subject, both persisted sources retained, plain bilingual names and mixed-plan preservation.');
