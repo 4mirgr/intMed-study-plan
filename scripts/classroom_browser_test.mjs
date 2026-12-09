@@ -158,7 +158,7 @@ try{
  for(const width of [320,390]){await page.setViewportSize({width,height:844});await noOverflow('Learning '+width);}
  await header();await page.locator('#tabBtnDashboard').click();await page.locator('#classroomDashboardPlans').waitFor();assert.match(await page.locator('#classroomDashboardPlans').textContent(),/Synthetic study course/);
  await page.locator('#classroomDashboardPlans .secondary-action').first().click();await root.locator('.cr-hero').waitFor({state:'visible'});
- await header();await page.locator('#tabBtnDashboard').click();await page.locator('#classroomDashboardPlans .profile-save-btn').click();assert.equal(await root.locator('.cr-settings').getAttribute('open'),'');
+ await header();await page.locator('#tabBtnDashboard').click();await page.locator('#classroomDashboardPlans [data-education-manage="'+course.id+'"]').click();assert.equal(await root.locator('.cr-settings').getAttribute('open'),'');
  await header();await page.locator('#accountQuickBtn').click();await page.locator('#learningProfession').waitFor({state:'visible'});assert.equal(await page.locator('#learningResidentYear option').count(),5);assert.equal(await page.locator('#learningProfession option[value="nurse"]').count(),1);
  await page.locator('#learningProfession').selectOption('other');assert.equal(await page.locator('#learningField').getAttribute('required'),'');assert.equal(await page.locator('#learningKnowledgeLevel').getAttribute('max'),'6');
  for(const width of [320,390]){await page.setViewportSize({width,height:844});await noOverflow('Profile '+width);}
