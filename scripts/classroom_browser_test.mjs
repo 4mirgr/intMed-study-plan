@@ -240,7 +240,7 @@ try{
  const customForm=root.locator('.cr-catalogue-planner');await customForm.locator('input[type="text"]').fill('برنامه ترکیبی من');await customForm.locator('input[type="date"]').fill('2026-12-15');await customForm.locator('button[type="submit"]').click();
  await page.waitForFunction(()=>document.querySelector('.cr-hero h2')?.textContent==='برنامه ترکیبی من');await flush();
  const newPlans=Object.entries(states[owner].itemState).filter(([key])=>key.startsWith('classroom:course:study-'));
- assert.equal(newPlans.length,1);const newPlan=newPlans[0][1];assert.equal(newPlan.units.length,3);assert.equal(Object.keys(newPlan.sessionRefs).length,3);assert(Object.values(newPlan.sessionRefs).some(ref=>ref.sessionId==='gi-session-two'),'Selecting one shared topic schedules its second lesson as well');
+ assert.equal(newPlans.length,1);const newPlan=newPlans[0][1];assert.equal(newPlan.i18n.en.title,'My selected learning plan','A user-edited Persian title keeps the existing English fallback');assert.equal(newPlan.units.length,3);assert.equal(Object.keys(newPlan.sessionRefs).length,3);assert(Object.values(newPlan.sessionRefs).some(ref=>ref.sessionId==='gi-session-two'),'Selecting one shared topic schedules its second lesson as well');
  const expectedAfter=JSON.parse(sourceBeforePlanning);expectedAfter[newPlans[0][0]]=newPlan;assert.equal(JSON.stringify(states[owner].itemState),JSON.stringify(expectedAfter),'Creating a mixed plan only adds its own course metadata');
  await root.locator('.cr-section-button').nth(2).click();assert.equal(await root.locator('.cr-question').count(),5,'Referenced source lesson remains fully usable');
  await page.evaluate(()=>window.IntMedI18n.setLanguage('en'));assert.match(await root.locator('.cr-question-stem').first().textContent(),/Synthetic scenario/);
@@ -286,7 +286,7 @@ try{
   assert.equal(await root.locator('.cr-hero h2').textContent(),titleFA);
  }
  const addedScoped=Object.entries(states[owner].itemState).filter(([key])=>!priorScopedKeys.has(key));assert.equal(addedScoped.length,4,'Four subjects each create an independent plan');
- for(const [key,value]of addedScoped){assert(key.startsWith('classroom:course:study-'));assert.equal(value.startTime,'18:15');assert.equal(value.dailyMinutes,120);assert.equal(value.examDate,'2026-12-20');assert(Object.keys(value.sessionRefs).length>0);assert(!JSON.stringify(value).includes('Synthetic text with no personal information'),'Only metadata and references are stored');}
+ for(const [key,value]of addedScoped){assert(key.startsWith('classroom:course:study-'));assert.equal(value.startTime,'18:15');assert.equal(value.dailyMinutes,120);assert.equal(value.examDate,'2026-12-20');assert.equal(value.i18n.en.title,plainSubjects.find(subject=>subject[1]===value.title)?.[2],'An unchanged Persian subject default keeps its canonical English subject name');assert(Object.keys(value.sessionRefs).length>0);assert(!JSON.stringify(value).includes('Synthetic text with no personal information'),'Only metadata and references are stored');}
  const afterScoped=JSON.parse(beforeScopedPlans);for(const [key,value]of addedScoped)afterScoped[key]=value;assert.equal(JSON.stringify(states[owner].itemState),JSON.stringify(afterScoped),'Scoped scheduling preserves every prior lesson, timetable, frozen answer and note');
 
  assert.equal(JSON.stringify(states[other]),otherBefore,'Unrelated account changed');assert(writes>=4);assert.deepEqual(unexpected,[]);assert.deepEqual(errors,[]);assert.deepEqual(audit,[],'Untranslated visible UI: '+JSON.stringify(audit));
